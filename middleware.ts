@@ -24,6 +24,18 @@ export async function middleware(request: NextRequest) {
   // crawler indexes it).
   const path = request.nextUrl.pathname;
 
+  // Skinlux's own domain (ceo.skinluxfaceandbody.com.au) serves Skinlux only:
+  // the root opens Skinlux HQ, Skinlux pages and APIs pass through to the gates
+  // below, and anything else on this site is a plain 404 there, so no other
+  // client or BVN page can ever show on the client's domain.
+  const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
+  if (host.endsWith("skinluxfaceandbody.com.au")) {
+    if (path === "/" || path === "/hq" || path === "/hq/") return NextResponse.redirect(new URL(SKINLUX_HQ_HOME, request.url));
+    if (path === "/staff" || path === "/staff/") return NextResponse.redirect(new URL(SKINLUX_STAFF_HOME, request.url));
+    const ok = path.startsWith("/clients/skinlux/") || /^\/api\/skinlux[a-z-]*(\/|$)/.test(path) || path.startsWith("/_next/") || path === "/favicon.ico";
+    if (!ok) return new NextResponse("Not found", { status: 404, headers: { "content-type": "text/plain", "x-robots-tag": "noindex, nofollow" } });
+  }
+
   // Password gate for Apex Quote, the Apex Gates internal quoting tool. Its
   // prices and margins are private, so every file under the path is gated.
   if (isApexQuoteGated(path)) {
