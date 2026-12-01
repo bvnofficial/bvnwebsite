@@ -22,6 +22,9 @@ export type BookingReq = {
   reason?: string;    // why it was declined
   by?: string; doneAt?: number;
   timely?: string;    // the matching Timely booking, once HQ sees it
+  pending?: boolean;  // Timely shows it as pending: the deposit isn't paid yet
+  paid?: boolean;     // the team marked the deposit as paid
+  deposit?: number;   // the deposit the Timely menu names for this treatment, 0 = not stated
   log: { at: number; by: string; text: string }[];
 };
 
@@ -76,6 +79,11 @@ export async function actOnBooking(a: BookingAction): Promise<{ ok: true; row: B
   } else if (a.action === "booked") {
     r.status = "booked"; r.by = by; r.doneAt = now;
     r.log.push({ at: now, by, text: "Booked in Timely" });
+  } else if (a.action === "paid") {
+    r.paid = true; r.pending = false;
+    r.log.push({ at: now, by, text: "Deposit paid" });
+  } else if (a.action === "deposit") {
+    r.deposit = Math.max(0, Math.round(Number(a.slot) || 0));
   } else if (a.action === "reopen") {
     r.status = r.assignedTo ? "assigned" : "new"; r.reason = undefined;
     r.log.push({ at: now, by, text: "Opened again" });
@@ -101,14 +109,19 @@ export async function matchTimely(all: BookingReq[], appts: TimelyAppt[]): Promi
   let n = 0;
   for (const r of all) {
     // a first name alone could match the wrong client, so only full names count
-    if (r.status === "booked" || r.status === "declined" || !r.last) continue;
+    // booked ones stay in the loop while Timely still shows them as pending (deposit not paid)
+    if (r.status === "declined" || !r.last || (r.status === "booked" && (!r.timely || !r.pending || r.paid))) continue;
     const k = key(`${r.first} ${r.last}`);
     const hit = appts.find((a) => a.at > Date.now() - 3600_000 && (!a.c || a.c === r.clinic) && a.n && key(a.n) === k);
     if (!hit) continue;
+    if (r.status === "booked" && r.timely) {
+      if (!hit.p) { r.pending = false; r.paid = true; r.log.push({ at: Date.now(), by: "Timely", text: "Confirmed in Timely (deposit paid)" }); n++; }
+      continue;
+    }
     const when = new Date(hit.at).toLocaleString("en-AU", { timeZone: "Australia/Perth", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
     r.timely = `${when} with ${hit.s}, ${hit.tr}`;
-    r.status = "booked"; r.doneAt = Date.now();
-    r.log.push({ at: Date.now(), by: "Timely", text: `Found in Timely: ${r.timely}` });
+    r.status = "booked"; r.doneAt = Date.now(); r.pending = hit.p; if (!hit.p) r.paid = true;
+    r.log.push({ at: Date.now(), by: "Timely", text: `Found in Timely: ${r.timely}${hit.p ? " (pending, deposit not paid yet)" : ""}` });
     n++;
   }
   if (n) await save(all);

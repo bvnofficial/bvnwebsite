@@ -29,7 +29,7 @@
 <div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>AI booking requests</span><span class="spacer"></span><a href="index.html" style="color:inherit">Back to HQ</a></div>
 <div class="wrap">
   <div class="top"><h1>Bookings</h1><div class="who">Deciding as <select id="me"></select></div><div id="seg"></div></div>
-  <div class="card soft">Every booking the AI phone receptionist and the website chat take lands here. Check the open times from Timely, then approve it with a time, give it to someone on the team, or decline it. Timely doesn't let other systems book, so whoever books it enters it in Timely and taps Booked. HQ also spots it in the Timely diary and ticks it off by itself.</div>
+  <div class="card soft">Every booking the AI phone receptionist and the website chat take lands here. Check the open times from Timely, then approve it with a time, give it to someone on the team, or decline it. Timely doesn't let other systems book, so whoever books it enters it in Timely and taps Booked. Every booking needs a non-refundable deposit before it's locked in, so it stays on the list until the deposit is paid. HQ also spots it in the Timely diary, and ticks the deposit off when Timely shows the booking as confirmed.</div>
   <div class="kpis sec" id="kpis"></div>
   <div class="card sec">
     <h2>Needs a decision</h2>
@@ -37,8 +37,8 @@
     <div id="newList"></div>
   </div>
   <div class="card sec">
-    <h2>Waiting to be booked in Timely</h2>
-    <p class="sub">Approved or assigned. The team sees these in the staff app under Messages.</p>
+    <h2>Waiting to be booked, or for the deposit</h2>
+    <p class="sub">Approved, assigned, or in Timely with the deposit still unpaid. The team sees these in the staff app under Messages.</p>
     <div id="todo"></div>
   </div>
   <div class="card sec">
@@ -72,8 +72,13 @@
   function mine(r) { return clinic === "both" || r.clinic === clinic; }
   function teamFor(c) { return TEAM.filter(function (m) { return !m.clinics || !m.clinics.length || m.clinics.indexOf(c) > -1; }).map(function (m) { return m.name; }); }
   function firstOf(r) { return r.first || "there"; }
+  function depAmt(r) { var t = TIMES[r.id]; return r.inj ? 0 : (r.deposit || (t && t.ok && t.deposit) || 0); }
   function confirmText(r) {
-    return "Hi " + firstOf(r) + ", it's Skinlux " + Q.CL[r.clinic] + ". You're booked in for " + r.what + " on " + (r.slot || r.when) + ". Reply to this text if you need to change it. See you then!";
+    var head = "Hi " + firstOf(r) + ", it's Skinlux " + Q.CL[r.clinic] + ". ";
+    if (r.paid) return head + "You're all set for " + r.what + " on " + (r.slot || r.when) + ". Reply to this text if you need to change it. See you then!";
+    var dep = depAmt(r);
+    return head + "We've got you down for " + r.what + " on " + (r.slot || r.when) + ". To lock it in we need a " + (dep ? "$" + dep + " " : "") +
+      "non-refundable deposit, which comes off your treatment. Reply here and we'll take it over the phone or send you a link to pay.";
   }
   function declineText(r) {
     var alt = PICK[r.id];
@@ -86,11 +91,11 @@
     if (!D) return;
     var list = D.filter(mine), now = Date.now();
     var nw = list.filter(function (r) { return r.status === "new"; });
-    var todo = list.filter(function (r) { return r.status === "approved" || r.status === "assigned"; });
-    var done = list.filter(function (r) { return r.status === "booked" || r.status === "declined"; });
+    var todo = list.filter(function (r) { return r.status === "approved" || r.status === "assigned" || (r.status === "booked" && !r.paid); });
+    var done = list.filter(function (r) { return (r.status === "booked" && r.paid) || r.status === "declined"; });
     var b30 = done.filter(function (r) { return r.status === "booked"; }).length;
     $("kpis").innerHTML = [[nw.length, "To decide", nw.length ? "Oldest " + Q.ago(nw[nw.length - 1].at) : "All caught up"],
-      [todo.length, "To book in Timely", "Approved or assigned"], [b30, "Booked, 30 days", "From the AI phone and chat"],
+      [todo.length, "To book or take deposit", todo.filter(function (r) { return r.status === "booked"; }).length + " in Timely, deposit unpaid"], [b30, "Booked, 30 days", "From the AI phone and chat"],
       [done.length - b30, "Declined, 30 days", "Client was offered another time"]]
       .map(function (k) { return '<div class="card kpi"><div class="l">' + k[1] + '</div><div class="v">' + k[0] + "</div><small>" + esc(k[2]) + "</small></div>"; }).join("");
 
@@ -98,7 +103,7 @@
     $("todo").innerHTML = todo.length ? todo.map(card).join("") : '<p class="empty">Nothing waiting to be booked.</p>';
     $("done").innerHTML = "<tr><th>Client</th><th>Treatment</th><th>Time</th><th>From</th><th>Result</th><th></th></tr>" +
       (done.length ? done.map(function (r) {
-        var res = r.status === "booked" ? '<span class="pill ok">Booked</span>' + (r.timely ? "<br><small class=\"muted\">Timely: " + esc(r.timely) + "</small>" : "")
+        var res = r.status === "booked" ? '<span class="pill ok">Booked, deposit paid</span>' + (r.timely ? "<br><small class=\"muted\">Timely: " + esc(r.timely) + "</small>" : "")
           : '<span class="pill bad">Declined</span>' + (r.reason ? "<br><small class=\"muted\">" + esc(r.reason) + "</small>" : "");
         return "<tr><td><b>" + esc(r.first + " " + r.last) + "</b><br><small class=\"muted\">" + Q.CL[r.clinic] + "</small></td><td>" + esc(r.what) + "</td><td>" + esc(r.slot || r.when) + "</td><td>" + (SRC[r.src] || "AI") + ", " + Q.ago(r.at) + "</td><td>" + res + "</td>" +
           '<td><button class="btn sm ghost" data-act="reopen" data-id="' + r.id + '">Open again</button></td></tr>';
@@ -108,10 +113,13 @@
 
   function card(r) {
     var sel = open === r.id, team = teamFor(r.clinic);
-    var pill = r.status === "approved" ? '<span class="pill ok">Approved</span>' : r.status === "assigned" ? '<span class="pill warn">With ' + esc(r.assignedTo) + "</span>" : '<span class="pill">New</span>';
+    var dep = depAmt(r);
+    var pill = r.status === "booked" ? '<span class="pill ok">In Timely</span>' + (r.pending ? ' <span class="pill bad">Pending in Timely</span>' : "") : r.status === "approved" ? '<span class="pill ok">Approved</span>' : r.status === "assigned" ? '<span class="pill warn">With ' + esc(r.assignedTo) + "</span>" : '<span class="pill">New</span>';
     var h = '<div class="req' + (sel ? " sel" : "") + '" data-open="' + r.id + '"><h3>' + esc(r.first + " " + r.last) + " " + pill +
       (r.status === "approved" && r.assignedTo ? ' <span class="pill warn">' + esc(r.assignedTo) + "</span>" : "") +
-      (r.inj ? ' <span class="pill bad">Injectable: nurse consult</span>' : "") + "</h3>" +
+      (r.inj ? ' <span class="pill bad">Injectable: nurse consult</span>' : "") +
+      (r.paid ? ' <span class="pill ok">Deposit paid</span>' : ' <span class="pill warn">' + (dep ? "$" + dep + " deposit" : "Deposit") + (r.status === "new" ? " needed" : " not paid") + "</span>") + "</h3>" +
+      (r.timely ? '<div class="meta">Timely: ' + esc(r.timely) + "</div>" : "") +
       '<div class="meta">' + (SRC[r.src] || "AI") + ", " + Q.ago(r.at) + ", " + Q.CL[r.clinic] + ' &nbsp; <a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + "</a>" + (r.email ? " &nbsp; " + esc(r.email) : "") + "</div>" +
       '<div class="ask"><b>' + esc(r.what) + "</b>" + (r.asked && r.asked !== r.what ? ' <span class="muted">(asked: ' + esc(r.asked) + ")</span>" : "") + "<br>Wants: " + esc(r.when) +
       (r.slot && r.slot !== r.when ? "<br>Approved time: <b>" + esc(r.slot) + "</b>" : "") + (r.notes ? '<br><span class="muted">' + esc(r.notes) + "</span>" : "") + "</div>";
@@ -127,10 +135,12 @@
           }).join("") : '<div class="muted" style="font-size:13px;margin-top:6px">Nothing free in the next few weeks.</div>')) + "</div>";
       h += '<label>Time to book</label><input data-slotin="' + r.id + '" value="' + esc(PICK[r.id] || r.slot || r.when) + '">';
       h += '<div class="acts">';
-      if (r.status !== "approved") h += '<button class="btn sm" data-act="approve" data-id="' + r.id + '">Approve this time</button>';
+      if (r.status === "new" || r.status === "assigned") h += '<button class="btn sm" data-act="approve" data-id="' + r.id + '">Approve this time</button>';
       h += '<select data-staff="' + r.id + '"><option value="">Give it to...</option>' + team.map(function (n) { return "<option" + (n === r.assignedTo ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select>" +
         '<button class="btn sm ghost" data-act="assign" data-id="' + r.id + '">Assign</button>';
-      if (r.status !== "new") h += '<a class="btn sm ghost" href="' + smsLink(r.phone, confirmText(r)) + '">Text confirmation</a><button class="btn sm" data-act="booked" data-id="' + r.id + '">Booked in Timely</button>';
+      if (r.status !== "new") h += '<a class="btn sm ghost" href="' + smsLink(r.phone, confirmText(r)) + '">' + (r.paid ? "Text confirmation" : "Text time and deposit") + "</a>" +
+        (r.status !== "booked" ? '<button class="btn sm" data-act="booked" data-id="' + r.id + '">Booked in Timely</button>' : "") +
+        (r.paid ? "" : '<button class="btn sm" data-act="paid" data-id="' + r.id + '">Deposit paid</button>');
       h += "</div>";
       h += '<div class="acts"><select data-reason="' + r.id + '"><option value="">Decline because...</option><option>No time that suits, offered another</option><option>Not suitable for this treatment</option><option>Needs a consult first</option><option>Couldn\'t reach them</option><option>Duplicate</option></select>' +
         '<button class="btn sm ghost" data-act="decline" data-id="' + r.id + '">Decline</button>' +
@@ -146,6 +156,7 @@
     var day = (r.when || "").replace(/\b(morning|afternoon|evening|arvo|any ?time|please|around|at|or)\b/gi, " ");
     Q.api("GET", "/api/skinlux-hq/bookings?times=1&clinic=" + r.clinic + "&treatment=" + encodeURIComponent(r.inj ? "consultation" : r.asked || r.what) + "&day=" + encodeURIComponent(day)).then(function (d) {
       TIMES[r.id] = d.ok ? d : { ok: false, error: d.error || "Couldn't check Timely" };
+      if (d.ok && d.deposit && !r.deposit && !r.inj) Q.api("POST", "/api/skinlux-hq/bookings", { action: "deposit", id: r.id, slot: String(d.deposit), by: me }).then(function () { r.deposit = d.deposit; draw(); });
       if (open === r.id) draw();
     });
   }
@@ -176,9 +187,9 @@
           b.disabled = false;
           if (!d.ok) { Q.toast(d.error || "Didn't save"); return; }
           var msg = { approve: "Approved. Book it in Timely, then text " + r.first + " to confirm.", assign: "Given to " + body.staff + ". They'll see it in the staff app.",
-            decline: "Declined. Text " + r.first + " another time if you haven't.", booked: "Marked as booked", reopen: "Opened again", remove: "Removed" }[a];
+            decline: "Declined. Text " + r.first + " another time if you haven't.", booked: "Marked as booked. Take the deposit, then tap Deposit paid.", paid: "Deposit marked as paid", reopen: "Opened again", remove: "Removed" }[a];
           Q.toast(msg);
-          if (a === "booked" || a === "decline" || a === "remove") open = null;
+          if (a === "paid" || a === "decline" || a === "remove") open = null;
           load();
         });
       };

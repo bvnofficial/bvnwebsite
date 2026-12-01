@@ -15,7 +15,7 @@ export const TIMELY_LOCATION: Record<string, string> = { booragoon: "24867", lee
 // Injectables: never show names or prices from the booking page (AHPRA, TGA).
 export const INJECTABLE_RE = /rejuran|polynucleotide|cosmetic (injection|treatment)|filler|wrinkle|anti.?wrinkle|botox|dysport|xeomin|relaxer|lip|skin booster|profhilo|bio.?stimulat/i;
 
-type Svc = { id: string; name: string; mins: number; price: string; injectable: boolean };
+type Svc = { id: string; name: string; mins: number; price: string; injectable: boolean; deposit: number };
 
 class Jar {
   m = new Map<string, string>();
@@ -82,11 +82,17 @@ export async function timelyServices(clinic: string): Promise<Svc[]> {
   const c = svcCache[clinic];
   if (c && Date.now() - c.at < 30 * 60_000) return c.list;
   const page = await openServicePage(new Jar(), clinic);
-  const list: Svc[] = Array.from(page.text.matchAll(/<input id="service\d+"[^>]*data-name="([^"]*)"[^>]*value="([^"]+)"[\s\S]*?select-list__item-attr">([\s\S]*?)<\/div>/g)).map((m) => {
+  const list: Svc[] = [];
+  // one chunk per service, so the description (with any deposit rule) stays with it
+  for (const chunk of page.text.split(/(?=<input id="service\d+")/).slice(1)) {
+    const m = /^<input id="service\d+"[^>]*data-name="([^"]*)"[^>]*value="([^"]+)"[\s\S]*?select-list__item-attr">([\s\S]*?)<\/div>/.exec(chunk);
+    if (!m) continue;
     const name = ent(m[1]).replace(/\s+/g, " ").trim(), attr = ent(m[3]).replace(/\s+/g, " ").trim();
     const price = (attr.split("·")[1] || "").trim();
-    return { id: m[2], name, mins: mins(attr), price, injectable: INJECTABLE_RE.test(name) };
-  });
+    const desc = ent(chunk.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+    const dep = /\$\s?(\d+)\s*(?:non.?refundable\s*)?(?:deposit|fee|consultation fee)|deposit of \$\s?(\d+)/i.exec(desc);
+    list.push({ id: m[2], name, mins: mins(attr), price, injectable: INJECTABLE_RE.test(name), deposit: dep ? Number(dep[1] || dep[2]) : 0 });
+  }
   if (!list.length) throw new Error("No services found");
   svcCache[clinic] = { at: Date.now(), list };
   return list;
@@ -175,7 +181,7 @@ export function startDay(text: string): string {
 }
 
 export type Availability = {
-  ok: boolean; clinic: string; treatment?: string; duration_minutes?: number; price?: string;
+  ok: boolean; clinic: string; treatment?: string; duration_minutes?: number; price?: string; deposit?: number;
   days?: { date: string; label: string; times: string[] }[]; other_matches?: string[]; error?: string;
 };
 
@@ -239,6 +245,6 @@ async function availabilityFresh(clinic: string, treatmentText: string, from: st
   }
   return {
     ok: true, clinic, treatment: best.injectable ? "Cosmetic consultation with a registered nurse" : best.name, duration_minutes: best.mins,
-    price: best.injectable ? "" : best.price, days, other_matches: others.map((x) => x.name),
+    price: best.injectable ? "" : best.price, deposit: best.deposit || 0, days, other_matches: others.map((x) => x.name),
   };
 }

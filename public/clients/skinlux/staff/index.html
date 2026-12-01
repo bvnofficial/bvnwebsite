@@ -90,7 +90,7 @@
 
   <div class="card" data-pane="msgs" hidden>
     <h2>Bookings to put in Timely</h2>
-    <p class="note">AI phone and chat bookings Jellie approved or gave to you in HQ. Book it in Timely, text the client, then tap Booked.</p>
+    <p class="note">AI phone and chat bookings Jellie approved or gave to you in HQ. Book it in Timely, take the deposit, text the client, then tap Booked and Deposit paid.</p>
     <div id="cbooks"><p class="note">Loading</p></div>
   </div>
   <div class="card" data-pane="msgs" hidden>
@@ -225,12 +225,12 @@
           '<button class="link" data-done="'+m.id+'">Done, I&#39;ve replied</button></div>'}).join(""):'<p class="note">No new messages from clients.</p>';
       var bk=(d.bookings||[]).slice().sort(function(a,b){return (b.to===me)-(a.to===me)||a.at-b.at});
       $("cbooks").innerHTML=bk.length?bk.map(function(r){
-        return '<div class="task"><b>'+escH(r.name)+(r.to?' <span class="chip">'+escH(r.to)+'</span>':'')+(r.status==="approved"?' <span class="chip">Approved</span>':'')+'</b><small>'+escH(r.what)+', '+escH(r.when)+'</small>'+
+        return '<div class="task"><b>'+escH(r.name)+(r.to?' <span class="chip">'+escH(r.to)+'</span>':'')+(r.status==="approved"?' <span class="chip">Approved</span>':'')+(r.status==="booked"?' <span class="chip">In Timely</span>':'')+(r.paid?' <span class="chip">Deposit paid</span>':' <span class="chip">'+(r.deposit&&!r.inj?'$'+r.deposit+' deposit due':'Deposit due')+'</span>')+'</b><small>'+escH(r.what)+', '+escH(r.when)+'</small>'+
           (r.notes?'<div style="margin:6px 0">'+escH(r.notes)+'</div>':'')+
           (r.phone?'<a href="tel:'+escH(r.phone)+'">Call '+escH(r.phone)+'</a> &nbsp; <a href="sms:'+escH(r.phone)+'">Text</a><br>':'')+
-          '<button class="link" data-booked="'+r.id+'">Booked in Timely</button></div>'}).join(""):'<p class="note">Nothing waiting to be booked.</p>';
-      $("cbooks").querySelectorAll("[data-booked]").forEach(function(b){b.onclick=function(){b.disabled=true;
-        api("/api/skinlux-staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"booking-booked",id:b.dataset.booked,by:$("therapist").value})}).then(function(x){toast(x.ok?"Marked as booked":(x.error||"Didn't save"),!x.ok);loadMsgs()})}});
+          (r.status!=="booked"?'<button class="link" data-booked="'+r.id+'">Booked in Timely</button> &nbsp; ':'')+(r.paid?'':'<button class="link" data-paid="'+r.id+'">Deposit paid</button>')+'</div>'}).join(""):'<p class="note">Nothing waiting to be booked.</p>';
+      $("cbooks").querySelectorAll("[data-booked],[data-paid]").forEach(function(b){b.onclick=function(){b.disabled=true;var paid=!!b.dataset.paid;
+        api("/api/skinlux-staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:paid?"booking-paid":"booking-booked",id:b.dataset.booked||b.dataset.paid,by:$("therapist").value})}).then(function(x){toast(x.ok?(paid?"Deposit marked as paid":"Marked as booked"):(x.error||"Didn't save"),!x.ok);loadMsgs()})}});
       $("cmsgs").querySelectorAll("[data-done]").forEach(function(b){b.onclick=function(){
         api("/api/skinlux-staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"msg-done",id:b.dataset.done,by:$("therapist").value})}).then(function(){loadMsgs()})}});
       $("tposts").innerHTML=d.posts.length?d.posts.map(function(p){return '<div class="task"><b>'+escH(p.from)+'</b><small>'+new Date(p.at).toLocaleString("en-AU",{timeZone:"Australia/Perth",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+'</small><div style="margin-top:4px;white-space:pre-wrap">'+escH(p.text)+'</div></div>'}).join(""):'<p class="note">Nothing posted yet.</p>';
