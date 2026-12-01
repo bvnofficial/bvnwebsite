@@ -64,6 +64,11 @@ export async function POST(req: NextRequest) {
       if (missing.length) return out({ ok: false, answer: `Before booking, ask for their ${missing.join(" and ")}.` });
       const time = parseTime(s(b.time, 20));
       if (!time) return out({ ok: false, answer: "Ask what time suits, for example 10:30am." });
+      // the same client asking again for the same booking (a retry, a repeat): say it's done
+      const ph9 = s(b.phone, 30).replace(/\D/g, "").slice(-9);
+      const dup = st.appts.find((x) => x.client.phone.replace(/\D/g, "").slice(-9) === ph9 && x.svc === svc.id && x.date === day && x.start === time && x.clinic === clinic && x.status !== "cancelled" && x.status !== "noshow");
+      if (dup) return out({ ok: true, booked: true, again: true, ref: dup.ref, date: dup.date, time: dup.start, staff: staffName(dup.staff), deposit: dup.deposit,
+        answer: `Already booked: ${what} at ${CLINIC_NAME[clinic]}, ${niceDay(dup.date)} at ${ampm(dup.start)} with ${staffName(dup.staff)}. Reference ${dup.ref}.` });
       const free = findSlots(st, clinic, svc, day, staff);
       if (!free.some((t) => t.start === time)) {
         const near = free.slice().sort((x, y) => Math.abs(toMin(x.start) - toMin(time)) - Math.abs(toMin(y.start) - toMin(time))).slice(0, 3);
@@ -99,7 +104,15 @@ export async function POST(req: NextRequest) {
       }
       const time = parseTime(s(b.time, 20)), day = dayFrom(s(b.day, 40));
       if (!time) return out({ ok: false, answer: "Ask which day and time they'd like instead." });
-      const x = await update(a.id, { date: day, time, by: src === "ai-phone" ? "AI phone" : "AI chat" });
+      const svc = st.services.find((x) => x.id === a.svc);
+      // same person if they're free then, otherwise anyone who can do it
+      const free = svc ? findSlots(st, a.clinic, svc, day, "", false, a.id) : [];
+      const pick = free.find((t) => t.start === time && t.staff === a.staff) || free.find((t) => t.start === time);
+      if (!pick) {
+        const near = free.slice().sort((x, y) => Math.abs(toMin(x.start) - toMin(time)) - Math.abs(toMin(y.start) - toMin(time))).slice(0, 3);
+        return out({ ok: false, answer: near.length ? `${ampm(time)} on ${niceDay(day)} isn't free. Closest that day: ${near.map((t) => `${ampm(t.start)} with ${staffName(t.staff)}`).join(", ")}. Offer these.` : `Nothing free on ${niceDay(day)}. Ask for another day.` });
+      }
+      const x = await update(a.id, { date: day, time, staff: pick.staff, by: src === "ai-phone" ? "AI phone" : "AI chat" });
       return out({ ok: true, answer: `Moved to ${niceDay(x.date)} at ${ampm(x.start)} with ${staffName(x.staff)}. Reference ${x.ref}.` });
     }
     return out({ ok: false, error: "Unknown op" }, 400);
