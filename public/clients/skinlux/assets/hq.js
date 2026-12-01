@@ -378,6 +378,7 @@
     }).join("");
   }
   function liveTasks() { return ((LIVE && LIVE.tasks) || []).filter(function (t) { return inClinic(t.clinic); }); }
+  function bookOpen(st) { return ((LIVE && LIVE.bookings) || []).filter(function (b) { return inClinic(b.c) && (st ? b.st === st : b.st === "new"); }); }
   function intakeOpen() { return ((LIVE && LIVE.intake) || []).filter(function (f) { return inClinic(f.c) && !f.cleared; }); }
   var ui_np = "month";
 
@@ -449,7 +450,7 @@
     var c = counts();
     var od = LIVE ? liveTasks().filter(function (t) { return t.overdue; }).length : document.querySelectorAll("#taskTable tr.overdue").length;
     var items = LIVE ? [[c.nurse, "Replies need a nurse", "inbox", "bad"], [c.inbox, "Unread messages", "inbox", ""], [c.leads, "New leads to call", "leads", ""],
-      [c.today, "Intake forms to check", "today", "warn"], [STOCK.filter(function (x) { return inClinic(x.c); }).length, "Stock running low", "apps", "warn"], [od, "Overdue team tasks", "team", "bad"]]
+      [bookOpen().length, "AI bookings to approve", "bookings.html", "warn"], [c.today, "Intake forms to check", "today", "warn"], [STOCK.filter(function (x) { return inClinic(x.c); }).length, "Stock running low", "apps", "warn"], [od, "Overdue team tasks", "team", "bad"]]
       : [[c.nurse, "Replies need a nurse", "inbox", "bad"], [c.inbox, "Unread messages", "inbox", ""], [c.leads, "New leads to call", "leads", ""],
       [c.today, "Diary issues today", "today", "warn"], [c.reviews, "Reviews to reply to", "reviews", ""], [od, "Overdue team tasks", "#team-tasks", "bad"]];
     if (LIVE) renderLiveNumbers();
@@ -934,6 +935,7 @@
       ["AI Skin Check", "../skin-check/index.html", "For clients", [[ld.filter(function (e) { return e.s === "skin-check"; }).length, "skin check leads, 30 days"], ["Live", "selfie checked on the phone"]], "leads"],
       ["Treatment finder quiz", "../quiz/index.html", "For clients", [[ld.filter(function (e) { return e.s === "quiz"; }).length, "quiz leads, 30 days"], ["Live", "your prices from Settings"]], "leads"],
       ["Intake and consent forms", "intake.html", "For clients", [[evs("intake", 7).length, "forms this week"], [intakeOpen().length, "waiting for a nurse"]], "today"],
+      ["AI booking requests", "bookings.html", "For you", [[bookOpen().length, "waiting for your OK"], [bookOpen("approved").length + bookOpen("assigned").length, "to book in Timely"]], ""],
       ["Waitlist slot filler", "waitlist.html", "For clients", [[wp, "people waiting"], [wf, "spots filled, 30 days"]], "today"],
       ["Training and protocols hub", "training.html", "For the team", [[tr.protocols.length, "treatment protocols"], [signed, "signed off"]], "team"],
       ["Therapist scorecard", "scorecard.html", "For the team", [[tap30, "treatments, 30 days"], (MGR ? [evs("product_sold", 30).length, "products sold, 30 days"] : [money(sumV(evs("product_sold", 30))), "retail, 30 days"])], "team"],
@@ -1044,6 +1046,7 @@
     REVIEWS.forEach(function (r) { if (inClinic(r.c) && !r.replied && r.s <= 3) out.push({ k: "r" + r.n, cls: "bad", t: "New " + r.s + " star review from <b>" + r.n + "</b>", go: ["reviews"] }); });
     STOCK.forEach(function (s) { if (inClinic(s.c) && !s.ordered) out.push({ k: "k" + s.n + s.c, cls: "", t: "<b>" + esc(s.n) + "</b> is low at " + LOC(s.c) + " (" + s.left + " left)", go: [LIVE ? "apps" : "connections"] }); });
     if (LIVE) CM.msgs.forEach(function (m) { if (m.status === "new" && inClinic(m.clinic)) out.push({ k: "cm" + m.id, cls: "warn", t: "<b>" + esc(m.name) + "</b> messaged from the My Skinlux app" + (m.photo ? " with a photo" : ""), go: ["team"] }); });
+    if (LIVE) bookOpen().forEach(function (b) { out.push({ k: "bk" + b.id, cls: "warn", t: "<b>" + esc(b.n) + "</b> asked the AI " + (b.src === "ai-call" ? "on the phone" : "in the chat") + " for " + esc(b.w) + ". Approve, assign or decline.", go: ["bookings.html"] }); });
     if (LIVE) intakeOpen().forEach(function (f) { out.push({ k: "i" + f.id, cls: f.flags.some(function (x) { return /^STOP/.test(x); }) ? "bad" : "warn", t: "<b>" + esc(f.n) + "</b>'s intake form needs a nurse: " + esc(f.flags.join(", ")), go: ["today"] }); });
     return out;
   }
@@ -1086,6 +1089,7 @@
     var g = t.closest("[data-go]");
     if (g) {
       var dest = g.getAttribute("data-go");
+      if (/\.html$/.test(dest)) { location.href = dest; return; }
       if (dest.charAt(0) === "#") { go("overview"); var el = document.querySelector(dest); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); }
       else go(dest);
       return;
@@ -1167,7 +1171,7 @@
       return;
     }
     var ni = t.closest("[data-ni]");
-    if (ni) { var n = $("bellPop")._list[+ni.getAttribute("data-ni")]; ui.read[n.k] = true; go(n.go[0], n.go[1]); return; }
+    if (ni) { var n = $("bellPop")._list[+ni.getAttribute("data-ni")]; ui.read[n.k] = true; if (/\.html$/.test(n.go[0])) { location.href = n.go[0]; return; } go(n.go[0], n.go[1]); return; }
     var act = t.closest("[data-act]");
     if (act) {
       var k = act.getAttribute("data-act"), v = convo(ui.convo);

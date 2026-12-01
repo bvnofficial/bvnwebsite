@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings | Skinlux HQ</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="hq-app.css?v=1">
+<script src="hq-app.js?v=1"></script>
+<style>
+  .req{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}
+  .req.sel{border-color:var(--ink)}
+  .req h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .req .meta{font-size:13px;color:var(--muted);margin-top:3px}
+  .req .ask{margin-top:8px;font-size:14.5px}
+  .req .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .req .acts select,.req .acts input{width:auto;min-width:150px}
+  .times{margin-top:10px}
+  .times .day{font-size:12.5px;font-weight:600;margin:10px 0 4px}
+  .slot{display:inline-block;font:inherit;font-size:12.5px;padding:5px 10px;margin:0 6px 6px 0;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .who{display:flex;gap:8px;align-items:center;font-size:13px}
+  .who select{width:auto}
+  .log{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>AI booking requests</span><span class="spacer"></span><a href="index.html" style="color:inherit">Back to HQ</a></div>
+<div class="wrap">
+  <div class="top"><h1>Bookings</h1><div class="who">Deciding as <select id="me"></select></div><div id="seg"></div></div>
+  <div class="card soft">Every booking the AI phone receptionist and the website chat take lands here. Check the open times from Timely, then approve it with a time, give it to someone on the team, or decline it. Timely doesn't let other systems book, so whoever books it enters it in Timely and taps Booked. HQ also spots it in the Timely diary and ticks it off by itself.</div>
+  <div class="kpis sec" id="kpis"></div>
+  <div class="card sec">
+    <h2>Needs a decision</h2>
+    <p class="sub">Newest first. Tap a request to see the open times for that treatment.</p>
+    <div id="newList"></div>
+  </div>
+  <div class="card sec">
+    <h2>Waiting to be booked in Timely</h2>
+    <p class="sub">Approved or assigned. The team sees these in the staff app under Messages.</p>
+    <div id="todo"></div>
+  </div>
+  <div class="card sec">
+    <h2>Done, last 30 days</h2>
+    <div class="scroll"><table id="done"></table></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var Q = window.HQ, $ = Q.$, esc = Q.esc;
+  var D = null, TEAM = [], clinic = "both", open = null, TIMES = {}, PICK = {};
+  var SRC = { "ai-call": "AI phone", "ai-chat": "AI chat" };
+  var me = "Jellie"; try { me = localStorage.getItem("skinluxhq-me") || "Jellie"; } catch (e) {}
+  clinic = Q.clinicSeg($("seg"), function (c) { clinic = c; draw(); }, true);
+
+  function load() {
+    Q.api("GET", "/api/skinlux-hq/bookings").then(function (d) {
+      if (!d.ok) { $("newList").innerHTML = '<p class="empty">' + esc(d.error || "Couldn't load the booking requests") + "</p>"; return; }
+      D = d.reqs; TEAM = d.team || [];
+      var names = ["Jellie"].concat(TEAM.map(function (m) { return m.name; }).filter(function (n) { return !/^jellie/i.test(n); }));
+      if (names.indexOf(me) < 0) names.push(me);
+      $("me").innerHTML = names.map(function (n) { return "<option" + (n === me ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("");
+      draw();
+    });
+  }
+  $("me").onchange = function () { me = $("me").value; try { localStorage.setItem("skinluxhq-me", me); } catch (e) {} };
+  load();
+  setInterval(function () { if (!document.hidden && !document.querySelector(".req input:focus")) load(); }, 90000);
+
+  function mine(r) { return clinic === "both" || r.clinic === clinic; }
+  function teamFor(c) { return TEAM.filter(function (m) { return !m.clinics || !m.clinics.length || m.clinics.indexOf(c) > -1; }).map(function (m) { return m.name; }); }
+  function firstOf(r) { return r.first || "there"; }
+  function confirmText(r) {
+    return "Hi " + firstOf(r) + ", it's Skinlux " + Q.CL[r.clinic] + ". You're booked in for " + r.what + " on " + (r.slot || r.when) + ". Reply to this text if you need to change it. See you then!";
+  }
+  function declineText(r) {
+    var alt = PICK[r.id];
+    return "Hi " + firstOf(r) + ", it's Skinlux " + Q.CL[r.clinic] + ". Sorry, " + r.when + " isn't free for " + r.what + "." +
+      (alt ? " Could you do " + alt + " instead? Reply YES and we'll lock it in." : " Reply with another day or time that suits and we'll find you a spot.");
+  }
+  function smsLink(phone, text) { return "sms:" + esc(phone) + "?&body=" + encodeURIComponent(text); }
+
+  function draw() {
+    if (!D) return;
+    var list = D.filter(mine), now = Date.now();
+    var nw = list.filter(function (r) { return r.status === "new"; });
+    var todo = list.filter(function (r) { return r.status === "approved" || r.status === "assigned"; });
+    var done = list.filter(function (r) { return r.status === "booked" || r.status === "declined"; });
+    var b30 = done.filter(function (r) { return r.status === "booked"; }).length;
+    $("kpis").innerHTML = [[nw.length, "To decide", nw.length ? "Oldest " + Q.ago(nw[nw.length - 1].at) : "All caught up"],
+      [todo.length, "To book in Timely", "Approved or assigned"], [b30, "Booked, 30 days", "From the AI phone and chat"],
+      [done.length - b30, "Declined, 30 days", "Client was offered another time"]]
+      .map(function (k) { return '<div class="card kpi"><div class="l">' + k[1] + '</div><div class="v">' + k[0] + "</div><small>" + esc(k[2]) + "</small></div>"; }).join("");
+
+    $("newList").innerHTML = nw.length ? nw.map(card).join("") : '<p class="empty">No new booking requests' + (clinic === "both" ? "" : " at " + Q.CL[clinic]) + ". When the AI takes one, it shows up here.</p>";
+    $("todo").innerHTML = todo.length ? todo.map(card).join("") : '<p class="empty">Nothing waiting to be booked.</p>';
+    $("done").innerHTML = "<tr><th>Client</th><th>Treatment</th><th>Time</th><th>From</th><th>Result</th><th></th></tr>" +
+      (done.length ? done.map(function (r) {
+        var res = r.status === "booked" ? '<span class="pill ok">Booked</span>' + (r.timely ? "<br><small class=\"muted\">Timely: " + esc(r.timely) + "</small>" : "")
+          : '<span class="pill bad">Declined</span>' + (r.reason ? "<br><small class=\"muted\">" + esc(r.reason) + "</small>" : "");
+        return "<tr><td><b>" + esc(r.first + " " + r.last) + "</b><br><small class=\"muted\">" + Q.CL[r.clinic] + "</small></td><td>" + esc(r.what) + "</td><td>" + esc(r.slot || r.when) + "</td><td>" + (SRC[r.src] || "AI") + ", " + Q.ago(r.at) + "</td><td>" + res + "</td>" +
+          '<td><button class="btn sm ghost" data-act="reopen" data-id="' + r.id + '">Open again</button></td></tr>';
+      }).join("") : '<tr><td colspan="6" class="empty">Nothing yet.</td></tr>');
+    wire();
+  }
+
+  function card(r) {
+    var sel = open === r.id, team = teamFor(r.clinic);
+    var pill = r.status === "approved" ? '<span class="pill ok">Approved</span>' : r.status === "assigned" ? '<span class="pill warn">With ' + esc(r.assignedTo) + "</span>" : '<span class="pill">New</span>';
+    var h = '<div class="req' + (sel ? " sel" : "") + '" data-open="' + r.id + '"><h3>' + esc(r.first + " " + r.last) + " " + pill +
+      (r.status === "approved" && r.assignedTo ? ' <span class="pill warn">' + esc(r.assignedTo) + "</span>" : "") +
+      (r.inj ? ' <span class="pill bad">Injectable: nurse consult</span>' : "") + "</h3>" +
+      '<div class="meta">' + (SRC[r.src] || "AI") + ", " + Q.ago(r.at) + ", " + Q.CL[r.clinic] + ' &nbsp; <a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + "</a>" + (r.email ? " &nbsp; " + esc(r.email) : "") + "</div>" +
+      '<div class="ask"><b>' + esc(r.what) + "</b>" + (r.asked && r.asked !== r.what ? ' <span class="muted">(asked: ' + esc(r.asked) + ")</span>" : "") + "<br>Wants: " + esc(r.when) +
+      (r.slot && r.slot !== r.when ? "<br>Approved time: <b>" + esc(r.slot) + "</b>" : "") + (r.notes ? '<br><span class="muted">' + esc(r.notes) + "</span>" : "") + "</div>";
+    if (sel) {
+      var t = TIMES[r.id];
+      h += '<div class="times">' + (!t ? '<span class="muted">Checking open times in Timely...</span>'
+        : !t.ok ? '<span class="muted">' + esc(t.error) + "</span>"
+        : "<b style=\"font-size:13px\">Open in Timely: " + esc(t.treatment) + (t.mins ? ", " + t.mins + " min" : "") + "</b>" +
+          (t.days.length ? t.days.map(function (d) {
+            return '<div class="day">' + esc(d.label) + "</div>" + d.times.map(function (x) {
+              var v = d.label + " " + x; return '<button class="slot' + (PICK[r.id] === v ? " on" : "") + '" data-slot="' + esc(v) + '" data-id="' + r.id + '">' + esc(x) + "</button>";
+            }).join("");
+          }).join("") : '<div class="muted" style="font-size:13px;margin-top:6px">Nothing free in the next few weeks.</div>')) + "</div>";
+      h += '<label>Time to book</label><input data-slotin="' + r.id + '" value="' + esc(PICK[r.id] || r.slot || r.when) + '">';
+      h += '<div class="acts">';
+      if (r.status !== "approved") h += '<button class="btn sm" data-act="approve" data-id="' + r.id + '">Approve this time</button>';
+      h += '<select data-staff="' + r.id + '"><option value="">Give it to...</option>' + team.map(function (n) { return "<option" + (n === r.assignedTo ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select>" +
+        '<button class="btn sm ghost" data-act="assign" data-id="' + r.id + '">Assign</button>';
+      if (r.status !== "new") h += '<a class="btn sm ghost" href="' + smsLink(r.phone, confirmText(r)) + '">Text confirmation</a><button class="btn sm" data-act="booked" data-id="' + r.id + '">Booked in Timely</button>';
+      h += "</div>";
+      h += '<div class="acts"><select data-reason="' + r.id + '"><option value="">Decline because...</option><option>No time that suits, offered another</option><option>Not suitable for this treatment</option><option>Needs a consult first</option><option>Couldn\'t reach them</option><option>Duplicate</option></select>' +
+        '<button class="btn sm ghost" data-act="decline" data-id="' + r.id + '">Decline</button>' +
+        '<a class="btn sm ghost" href="' + smsLink(r.phone, declineText(r)) + '">Text another time</a>' +
+        '<button class="btn sm ghost" data-act="remove" data-id="' + r.id + '" title="Spam or a test">Remove</button></div>';
+      if (r.log && r.log.length) h += '<div class="log">' + r.log.slice(-4).map(function (l) { return esc(Q.ago(l.at) + ", " + l.by + ": " + l.text); }).join("<br>") + "</div>";
+    }
+    return h + "</div>";
+  }
+
+  function loadTimes(r) {
+    if (TIMES[r.id]) return;
+    var day = (r.when || "").replace(/\b(morning|afternoon|evening|arvo|any ?time|please|around|at|or)\b/gi, " ");
+    Q.api("GET", "/api/skinlux-hq/bookings?times=1&clinic=" + r.clinic + "&treatment=" + encodeURIComponent(r.inj ? "consultation" : r.asked || r.what) + "&day=" + encodeURIComponent(day)).then(function (d) {
+      TIMES[r.id] = d.ok ? d : { ok: false, error: d.error || "Couldn't check Timely" };
+      if (open === r.id) draw();
+    });
+  }
+
+  function find(id) { return D.filter(function (x) { return x.id === id; })[0]; }
+  function wire() {
+    [].forEach.call(document.querySelectorAll("[data-open]"), function (el) {
+      el.onclick = function (e) {
+        if (e.target.closest("button,select,input,a")) return;
+        var r = find(el.dataset.open); open = open === r.id ? null : r.id; if (open) loadTimes(r); draw();
+      };
+    });
+    [].forEach.call(document.querySelectorAll("[data-slot]"), function (b) {
+      b.onclick = function () { PICK[b.dataset.id] = b.dataset.slot; draw(); };
+    });
+    [].forEach.call(document.querySelectorAll("[data-slotin]"), function (i) {
+      i.onchange = function () { PICK[i.dataset.slotin] = i.value.trim(); };
+    });
+    [].forEach.call(document.querySelectorAll("[data-act]"), function (b) {
+      b.onclick = function () {
+        var id = b.dataset.id, a = b.dataset.act, r = find(id), body = { action: a, id: id, by: me };
+        var si = document.querySelector('[data-slotin="' + id + '"]'); if (si && si.value.trim()) body.slot = si.value.trim();
+        if (a === "assign") { body.staff = (document.querySelector('[data-staff="' + id + '"]') || {}).value; if (!body.staff) { Q.toast("Pick who should book it"); return; } }
+        if (a === "decline") { body.reason = (document.querySelector('[data-reason="' + id + '"]') || {}).value; if (!body.reason) { Q.toast("Pick a reason first"); return; } }
+        if (a === "remove" && !confirm("Remove " + r.first + "'s request? Only for spam, tests or duplicates.")) return;
+        b.disabled = true;
+        Q.api("POST", "/api/skinlux-hq/bookings", body).then(function (d) {
+          b.disabled = false;
+          if (!d.ok) { Q.toast(d.error || "Didn't save"); return; }
+          var msg = { approve: "Approved. Book it in Timely, then text " + r.first + " to confirm.", assign: "Given to " + body.staff + ". They'll see it in the staff app.",
+            decline: "Declined. Text " + r.first + " another time if you haven't.", booked: "Marked as booked", reopen: "Opened again", remove: "Removed" }[a];
+          Q.toast(msg);
+          if (a === "booked" || a === "decline" || a === "remove") open = null;
+          load();
+        });
+      };
+    });
+  }
+})();
+</script>
+</body>
+</html>

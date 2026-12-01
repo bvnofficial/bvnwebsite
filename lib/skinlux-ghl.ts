@@ -110,6 +110,11 @@ export async function addNote(clinic: Clinic, contactId: string, text: string): 
   return !!d;
 }
 
+export async function addTags(clinic: Clinic, contactId: string, tags: string[]): Promise<boolean> {
+  const d = await ghl(clinic, `/contacts/${contactId}/tags`, { method: "POST", body: { tags } });
+  return !!d;
+}
+
 export async function addTask(clinic: Clinic, contactId: string, title: string, body: string, dueInHours = 2): Promise<boolean> {
   const due = new Date(Date.now() + dueInHours * 3600_000).toISOString();
   const d = await ghl(clinic, `/contacts/${contactId}/tasks`, { method: "POST", body: { title: title.slice(0, 200), body: body.slice(0, 2000), dueDate: due, completed: false } });

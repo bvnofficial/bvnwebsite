@@ -3,6 +3,7 @@ import { skinluxHqReqOk, skinluxHqRole } from "@/lib/skinlux-hq-gate";
 import { loadSettings } from "@/lib/skinlux-settings";
 import { logEvent, readEvents, storeConfigured } from "@/lib/skinlux-store";
 import { loadIntake, loadStock, loadTraining, loadWaitlist } from "@/lib/skinlux-apps";
+import { loadBookings } from "@/lib/skinlux-bookings";
 import { timelyDiary } from "@/lib/skinlux-timely-feed";
 import { oneAccount } from "@/lib/skinlux-ghl";
 
@@ -289,10 +290,13 @@ let lastSiteLog = 0;
 async function appsSummary(errors: string[]): Promise<J> {
   if (!storeConfigured()) return { store: false, events: [] };
   try {
-    const [events, stock, wait, intake, training] = await Promise.all([readEvents(62), loadStock(), loadWaitlist(), loadIntake(), loadTraining()]);
+    const [events, stock, wait, intake, training, breqs] = await Promise.all([readEvents(62), loadStock(), loadWaitlist(), loadIntake(), loadTraining(), loadBookings().catch(() => [])]);
     return {
       store: true,
       events: events.slice(0, 4000),
+      // AI phone and chat booking requests (HQ Bookings): open ones, plus 30 days of results for the Apps card
+      bookings: breqs.filter((r) => r.status !== "booked" && r.status !== "declined" || Date.now() - (r.doneAt || r.at) < 30 * 86400_000)
+        .slice(0, 300).map((r) => ({ id: r.id, at: r.at, c: r.clinic, n: `${r.first} ${r.last.slice(0, 1)}`.trim(), w: r.what, st: r.status, src: r.src })),
       stock: stock.items.map((i) => ({ n: i.name, c: i.clinic, kind: i.kind, left: i.left, min: i.min, order: i.order })),
       waitlist: { people: wait.people.filter((p) => p.status === "waiting").map((p) => ({ c: p.clinic, t: p.treatment, n: `${p.first} ${p.last.slice(0, 1)}`.trim(), at: p.at, times: p.times })),
         slots: wait.slots.filter((s) => s.status === "open").map((s) => ({ c: s.clinic, t: s.treatment, when: s.when })),

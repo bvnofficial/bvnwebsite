@@ -6,6 +6,8 @@ import { loadSettings } from "@/lib/skinlux-settings";
 import { loadTraining, markRead } from "@/lib/skinlux-apps";
 import { addStaffDoc, addTeamPost, closeClientMsg, loadClientMsgs, loadTeamBoard } from "@/lib/skinlux-team";
 import { getFile } from "@/lib/skinlux-store";
+import { actOnBooking, loadBookings } from "@/lib/skinlux-bookings";
+import { addNote, addTags } from "@/lib/skinlux-ghl";
 
 /**
  * Skinlux staff app data, per clinic, from GoHighLevel:
@@ -33,8 +35,11 @@ export async function GET(req: NextRequest) {
   }
   if (u.get("view") === "msgs") {
     const clinic = (u.get("clinic") || "").toLowerCase();
-    const [msgs, posts] = await Promise.all([loadClientMsgs(), loadTeamBoard()]);
-    return out(200, { ok: true,
+    const [msgs, posts, reqs] = await Promise.all([loadClientMsgs(), loadTeamBoard(), loadBookings().catch(() => [])]);
+    // bookings Jellie approved or assigned in HQ, waiting to be entered in Timely
+    const bookings = reqs.filter((r) => (r.status === "approved" || r.status === "assigned") && (!clinic || r.clinic === clinic))
+      .map((r) => ({ id: r.id, at: r.at, name: `${r.first} ${r.last}`.trim(), phone: r.phone, what: r.what, when: r.slot || r.when, status: r.status, to: r.assignedTo || "", notes: r.notes, inj: r.inj }));
+    return out(200, { ok: true, bookings,
       msgs: msgs.filter((m) => !clinic || m.clinic === clinic).slice(0, 80),
       posts: posts.filter((p) => !clinic || p.clinic === "both" || p.clinic === clinic).slice(0, 60) });
   }
@@ -90,6 +95,15 @@ export async function POST(req: NextRequest) {
   if (x.action === "msg-done") {
     const ok = await closeClientMsg(String(x.id || ""), String(x.by || "")).catch(() => false);
     return ok ? out(200, { ok: true }) : out(400, { ok: false, error: "Couldn't update that" });
+  }
+  if (x.action === "booking-booked") {
+    const r = await actOnBooking({ action: "booked", id: String(x.id || ""), by: String(x.by || "") || "Staff app" }).catch(() => null);
+    if (!r || !r.ok) return out(400, { ok: false, error: "Couldn't update that" });
+    if (r.row.contactId) {
+      await Promise.all([addNote(r.row.clinic, r.row.contactId, `Booked in Timely by ${x.by || "the team"} (staff app): ${r.row.what}, ${r.row.slot || r.row.when}.`),
+        addTags(r.row.clinic, r.row.contactId, ["booking-booked"])]).catch(() => null);
+    }
+    return out(200, { ok: true });
   }
   if (x.action === "team-post") {
     const p = await addTeamPost(String(x.from || ""), String(x.clinic || ""), String(x.text || "")).catch(() => null);

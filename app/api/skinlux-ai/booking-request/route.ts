@@ -4,6 +4,7 @@ import { normPhone } from "@/lib/skinlux-events";
 import { addNote, addTask, openLead, upsertContact, clinicFields } from "@/lib/skinlux-ghl";
 import { logEvent } from "@/lib/skinlux-store";
 import { INJECTABLE_RE } from "@/lib/skinlux-timely-public";
+import { addBooking } from "@/lib/skinlux-bookings";
 
 /**
  * Skinlux chat agent: a client wants a time. Files it properly in GoHighLevel:
@@ -39,6 +40,11 @@ export async function POST(req: NextRequest) {
   await addNote(clinic, id, `Booking request from ${from}: ${what}, wants ${when}.${inj ? ` (Asked about: ${treatment})` : ""}${email ? ` Email ${email}.` : ""}${notes ? ` Notes: ${notes}` : ""}`);
   await addTask(clinic, id, `Book ${first} ${last} in Timely: ${what}, ${when}`.slice(0, 200),
     `From ${from}. Book it in Timely, then text ${first} to confirm the time and any deposit.${notes ? ` Notes: ${notes}` : ""}`, 1);
+  try {
+    await addBooking({ clinic, src, contactId: id, first, last, phone, email, asked: treatment, what, when, notes, inj });
+  } catch (e) {
+    console.error("skinlux booking queue:", e instanceof Error ? e.message : e); // the GHL task above still has it
+  }
   await logEvent({ k: "new_lead", c: clinic, n: `${first} ${last.slice(0, 1)}`.trim(), i: what, s: src, inj: inj ? 1 : undefined });
 
   return aiOut(200, { ok: true,
