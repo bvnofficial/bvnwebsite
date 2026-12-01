@@ -7,6 +7,7 @@
 // clinic online orders belong to), and the public quiz, skin check and offer
 // pages through /api/skinlux-settings (prices, booking link, routine products).
 import { PRODUCTS, THERAPISTS, TREATMENTS } from "@/lib/skinlux-data";
+import { hashPin, validPin } from "@/lib/skinlux-staff-pin";
 
 const GHL = "https://services.leadconnectorhq.com";
 const NAME = "skinlux_settings";
@@ -15,7 +16,7 @@ export type ClinicKey = "booragoon" | "leederville";
 export type AutoKey = "abandoned" | "treatment" | "product" | "booked";
 export type TreatmentSetting = { id: string; name: string; injectable: boolean; online: boolean; price: string; from: number; rebookDays: number; checkinDay: 2 | 3 };
 export type ProductSetting = { name: string; price: string; use: string; lifeDays: number; routine: "" | "everyone" | "tone" | "texture" | "clear" };
-export type TeamMember = { name: string; clinics: ClinicKey[] };
+export type TeamMember = { name: string; clinics: ClinicKey[]; pin?: string }; // pin: salted hash, never the PIN
 export type Settings = {
   booking: string;
   phones: Record<ClinicKey, string>;
@@ -170,7 +171,14 @@ export function cleanSettings(raw: Record<string, unknown>): { ok: true; s: Sett
     .filter((p) => p.name).slice(0, 200);
   if (!products.length) return { ok: false, error: "Keep at least one product" };
   const team = (Array.isArray(raw.team) ? (raw.team as Record<string, unknown>[]) : [])
-    .map((m) => ({ name: str(m.name, 60), clinics: (Array.isArray(m.clinics) ? m.clinics : []).filter((c): c is ClinicKey => c === "booragoon" || c === "leederville") }))
+    .map((m) => {
+      const name = str(m.name, 60);
+      const clinics = (Array.isArray(m.clinics) ? m.clinics : []).filter((c): c is ClinicKey => c === "booragoon" || c === "leederville");
+      // a new 4 digit PIN from HQ is hashed here; otherwise the stored hash is kept (cleared when pinClear is set)
+      const nw = String(m.pinNew ?? "");
+      const pin = validPin(nw) ? hashPin(name, nw) : m.pinClear ? undefined : (typeof m.pin === "string" && /^[a-f0-9]{64}$/.test(m.pin) ? m.pin : undefined);
+      return pin ? { name, clinics, pin } : { name, clinics };
+    })
     .filter((m) => m.name).slice(0, 60);
   if (!team.length) return { ok: false, error: "Keep at least one team member" };
   return { ok: true, s: {

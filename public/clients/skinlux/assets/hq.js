@@ -883,7 +883,7 @@
     var posts = CM.posts.filter(function (p) { return p.clinic === "both" || inClinic(p.clinic); });
     h += '<div class="grid g2 mt"><div class="card"><h3>Message the team</h3><p class="muted">Shows on the staff app Team board for the clinic picked at the top.</p>' +
       '<textarea id="teamMsg" placeholder="For example: HIFU offer has 6 spots left, mention it at checkout today"></textarea><button class="btn sm" style="margin-top:8px" data-act="teammsg">Post to the team</button>' +
-      (posts.length ? '<div style="margin-top:12px">' + posts.slice(0, 8).map(function (p) { return '<div class="rev"><b>' + esc(p.from) + '</b> <small class="muted">' + agoTxt(p.at) + "</small><div style=\"white-space:pre-wrap\">" + esc(p.text) + "</div></div>"; }).join("") + "</div>" : "") + "</div>" +
+      (posts.length ? '<div style="margin-top:12px">' + posts.slice(0, 8).map(function (p) { return '<div class="rev"><b>' + esc(p.from) + '</b> <small class="muted">' + agoTxt(p.at) + '</small> <button class="lnk" data-tpdel="' + p.id + '" style="float:right">Remove</button><div style="white-space:pre-wrap">' + esc(p.text) + "</div></div>"; }).join("") + "</div>" : "") + "</div>" +
       '<div class="card"><div class="section-title"><h3>Messages from clients</h3><span class="muted">Routed to the therapist who last treated them</span></div>' + cmHtml(10) + "</div></div>";
     $("v-team").innerHTML = h;
   }
@@ -1098,6 +1098,8 @@
     }
     var gc = t.closest("[data-goconvo]");
     if (gc) { closeClient(); go("inbox", gc.getAttribute("data-goconvo")); return; }
+    var tpd = t.closest("[data-tpdel]");
+    if (tpd) { if (confirm("Remove this post from the team board?")) hqApi("POST", "/api/skinlux-hq/apps", { action: "team-post-delete", id: tpd.getAttribute("data-tpdel") }).then(function () { loadCM(); }); return; }
     var cmd = t.closest("[data-cmdone]");
     if (cmd) { hqApi("POST", "/api/skinlux-hq/apps", { action: "msg-done", id: cmd.getAttribute("data-cmdone"), by: MGR ? "Manager" : "Jellie" }).then(function () { loadCM(); }); return; }
     var fl0 = t.closest("[data-file]");

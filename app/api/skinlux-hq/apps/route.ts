@@ -4,7 +4,7 @@ import { getFile, writeDoc, storeConfigured, purgeTestEvents, isTestName } from 
 import { cleanStock, cleanTraining, cleanWaitlist, loadIntake, loadStock, loadTraining, loadWaitlist } from "@/lib/skinlux-apps";
 import { loadSettings } from "@/lib/skinlux-settings";
 import { ghl, setAppLink } from "@/lib/skinlux-ghl";
-import { addTeamPost, closeClientMsg, loadClientMsgs, loadStaffDocs, loadTeamBoard } from "@/lib/skinlux-team";
+import { addTeamPost, removeTeamPost, closeClientMsg, loadClientMsgs, loadStaffDocs, loadTeamBoard } from "@/lib/skinlux-team";
 
 /**
  * Skinlux HQ app data (HQ password only):
@@ -109,6 +109,10 @@ export async function POST(req: NextRequest) {
     const x = b as unknown as { text?: string; clinic?: string; from?: string };
     const p = await addTeamPost(String(x.from || "Jellie"), String(x.clinic || "both"), String(x.text || "")).catch(() => null);
     return p ? out(200, { ok: true }) : out(400, { ok: false, error: "Type a message first" });
+  }
+  if (b.action === "team-post-delete") {
+    const ok = await removeTeamPost(String(b.id || "")).catch(() => false);
+    return ok ? out(200, { ok: true }) : out(400, { ok: false, error: "That post isn't there any more" });
   }
   if (b.action === "msg-done") {
     const ok = await closeClientMsg(String(b.id || ""), String(b.by || "HQ")).catch(() => false);

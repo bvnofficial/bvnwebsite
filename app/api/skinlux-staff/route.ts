@@ -1,6 +1,6 @@
 import { accountOf } from "@/lib/skinlux-ghl";
 import { NextRequest, NextResponse } from "next/server";
-import { skinluxStaffReqOk } from "@/lib/skinlux-staff-gate";
+import { skinluxStaffMember, skinluxStaffReqOk } from "@/lib/skinlux-staff-gate";
 import { TREATMENTS } from "@/lib/skinlux-data";
 import { loadSettings } from "@/lib/skinlux-settings";
 import { loadTraining, markRead } from "@/lib/skinlux-apps";
@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
     const want = (u.get("clinic") || "").toLowerCase();
     const team = st.team.filter((m) => !want || m.clinics.length === 0 || m.clinics.includes(want as "booragoon" | "leederville"));
     return out(200, { ok: true, treatments: TREATMENTS.map((t) => ({ name: t.name, injectable: t.injectable })),
-      therapists: team.map((m) => m.name), team: st.team, products: st.products.map((p) => p.name) });
+      therapists: team.map((m) => m.name), team: st.team.map((m) => ({ name: m.name, clinics: m.clinics })), me: await skinluxStaffMember(req), products: st.products.map((p) => p.name) });
   }
   const clinic = (u.get("clinic") || "").toLowerCase();
   if (clinic !== "booragoon" && clinic !== "leederville") return out(400, { ok: false, error: "Pick a clinic" });

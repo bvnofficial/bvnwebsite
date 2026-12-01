@@ -79,7 +79,7 @@
     // products
     h+='<div class="card sec"><h2>Products</h2><p class="sub">The list the staff app shows for Product sold. Lasts (days) sets the restock reminder, 10 days before it runs out. Skin check: which plans suggest it in the home routine.</p><div class="scroll"><table id="ptab"><tr><th>Product</th><th>Price</th><th>How to use</th><th>Lasts (days)</th><th>Skin check</th><th></th></tr></table></div><button class="btn sm ghost" id="addP" style="margin-top:10px">Add a product</button></div>';
     // team
-    h+='<div class="card sec"><h2>Team</h2><p class="sub">Names in the staff app under "Who are you?".</p><table id="mtab"><tr><th>Name</th><th>Booragoon</th><th>Leederville</th><th></th></tr></table><button class="btn sm ghost" id="addM" style="margin-top:10px">Add a team member</button></div><div class="err" id="serr"></div>';
+    h+='<div class="card sec"><h2>Team</h2><p class="sub">Each person signs in to the staff app by tapping their name and typing their 4 digit PIN, like Timely. Type a new PIN to set or change it, then Save. PINs are stored scrambled; nobody can read them back.</p><table id="mtab"><tr><th>Name</th><th>Booragoon</th><th>Leederville</th><th>PIN</th><th></th></tr></table><button class="btn sm ghost" id="addM" style="margin-top:10px">Add a team member</button></div><div class="err" id="serr"></div>';
     $("app").innerHTML=h;
     $("shopc").value=S.shopifyClinic;
     S.products.forEach(addProd);S.team.forEach(addMem);
@@ -99,7 +99,10 @@
   }
   function addMem(m){
     var tr=document.createElement("tr");
-    tr.innerHTML='<td><input class="m-n" value="'+esc(m.name)+'"></td><td><input type="checkbox" class="m-b"'+(m.clinics.indexOf("booragoon")>-1?" checked":"")+'></td><td><input type="checkbox" class="m-l"'+(m.clinics.indexOf("leederville")>-1?" checked":"")+'></td><td><button class="x" title="Remove">&times;</button></td>';
+    tr.innerHTML='<td><input class="m-n" value="'+esc(m.name)+'"></td><td><input type="checkbox" class="m-b"'+(m.clinics.indexOf("booragoon")>-1?" checked":"")+'></td><td><input type="checkbox" class="m-l"'+(m.clinics.indexOf("leederville")>-1?" checked":"")+'></td><td style="white-space:nowrap"><input class="m-p" inputmode="numeric" maxlength="4" placeholder="'+(m.pin?"Set, type to change":"No PIN yet")+'" style="width:150px">'+(m.pin?' <button class="lnk m-c" type="button">Clear</button>':'')+'</td><td><button class="x" title="Remove">&times;</button></td>';
+    tr.dataset.pin=m.pin||"";
+    tr.querySelector(".m-p").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,4);dirty()};
+    var mc=tr.querySelector(".m-c");if(mc)mc.onclick=function(){tr.dataset.pin="";tr.dataset.clear="1";tr.querySelector(".m-p").placeholder="Cleared, Save to confirm";mc.remove();dirty()};
     tr.querySelector(".x").onclick=function(){tr.remove();dirty()};
     $("mtab").appendChild(tr);
   }
@@ -123,7 +126,7 @@
     [].forEach.call(document.querySelectorAll("[data-auto]"),function(i){var k=i.dataset.auto.split(".");au[k[0]][k[1]]=i.checked});
     var tr=[].map.call(document.querySelectorAll("[data-t]"),function(r){var t=S.treatments[+r.dataset.t];return{id:t.id,online:r.querySelector(".t-on").checked,price:r.querySelector(".t-price").value,from:+r.querySelector(".t-from").value||0,rebookDays:+r.querySelector(".t-days").value||0,checkinDay:+r.querySelector(".t-ci").value}});
     var pr=[].map.call(document.querySelectorAll("#ptab tr"),function(r){if(!r.querySelector(".p-n"))return null;return{name:r.querySelector(".p-n").value,price:r.querySelector(".p-pr").value,use:r.querySelector(".p-u").value,lifeDays:+r.querySelector(".p-l").value||85,routine:r.querySelector(".p-r").value}}).filter(Boolean);
-    var tm=[].map.call(document.querySelectorAll("#mtab tr"),function(r){if(!r.querySelector(".m-n"))return null;var c=[];if(r.querySelector(".m-b").checked)c.push("booragoon");if(r.querySelector(".m-l").checked)c.push("leederville");return{name:r.querySelector(".m-n").value,clinics:c}}).filter(Boolean);
+    var tm=[].map.call(document.querySelectorAll("#mtab tr"),function(r){if(!r.querySelector(".m-n"))return null;var c=[];if(r.querySelector(".m-b").checked)c.push("booragoon");if(r.querySelector(".m-l").checked)c.push("leederville");var np=r.querySelector(".m-p").value;return{name:r.querySelector(".m-n").value,clinics:c,pin:r.dataset.pin||undefined,pinNew:np.length===4?np:undefined,pinClear:r.dataset.clear==="1"||undefined}}).filter(Boolean);
     return{booking:$("booking").value,phones:S.phones,automations:au,treatments:tr,products:pr,team:tm,shopifyClinic:$("shopc").value};
   }
   function saveSettings(quiet){

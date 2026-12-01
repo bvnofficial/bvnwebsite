@@ -38,6 +38,13 @@ export async function loadTeamBoard(): Promise<TeamPost[]> {
   const d = await readDoc<{ posts: TeamPost[] }>("teamboard").catch(() => null);
   return d && Array.isArray(d.posts) ? d.posts : [];
 }
+export async function removeTeamPost(id: string): Promise<boolean> {
+  const all = await loadTeamBoard();
+  const left = all.filter((p) => p.id !== id);
+  if (left.length === all.length) return false;
+  await writeDoc("teamboard", { posts: left });
+  return true;
+}
 export async function addTeamPost(from: string, clinic: string, text: string): Promise<TeamPost | null> {
   const t = String(text || "").trim().slice(0, 1000);
   if (t.length < 2) return null;
