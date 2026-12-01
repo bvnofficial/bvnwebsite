@@ -384,8 +384,9 @@
 
   var ui = { view: "overview", convo: LIVE ? (CONVOS[0] ? CONVOS[0].id : "") : "c1", ibf: "all", ibch: "", q: "", cf: "all", warn: null, read: {} };
 
-  var NAV = [["grp", "Run the day"], ["overview", "Overview", "home"], ["inbox", "Inbox", "inbox"], ["today", "Today", "cal"], ["clients", "Clients", "users"],
+  var NAV = [["grp", "Run the day"], ["overview", "Overview", "home"], ["inbox", "Inbox", "inbox"], ["today", "Today", "cal"], ["bookings.html", "AI booking requests", "inbox"], ["clients", "Clients", "users"],
     ["grp", "Grow"], ["leads", "Leads", "leads"], ["flows", "Workflows", "flow"], ["reviews", "Reviews", "star"], ["apps", "Apps", "grid"],
+    ["grp", "Coming next"], ["booking.html", "Booking system DEMO", "cal"],
     ["grp", "Team and setup"], ["team", "Team", "team"], ["connections", "Connections", "plug"]];
   var TITLES = { overview: "Overview", inbox: "Inbox", today: "Today", clients: "Clients", leads: "Leads", flows: "Workflows", reviews: "Reviews", apps: "Apps", team: "Team", connections: "Connections" };
   var SUBS = {
@@ -417,7 +418,7 @@
     $("side").innerHTML = '<div class="logo">Skinlux <span>HQ</span></div><div class="logo-sub">Booragoon and Leederville</div>' +
       NAV.map(function (n) {
         if (n[0] === "grp") return '<div class="grp">' + n[1] + "</div>";
-        var ct = c[n[0]], red = n[0] === "inbox" && c.nurse;
+        var ct = n[0] === "bookings.html" ? (LIVE ? bookOpen().length : 0) : n[0] === "booking.html" ? "DEMO" : c[n[0]], red = n[0] === "inbox" && c.nurse;
         return '<button class="nav' + (ui.view === n[0] ? " on" : "") + '" data-go="' + n[0] + '">' + I(n[2]) + "<span>" + n[1] + "</span>" +
           (ct ? '<span class="ct' + (red ? " red" : "") + '">' + ct + "</span>" : "") + "</button>";
       }).join("") +
@@ -935,6 +936,7 @@
       ["AI Skin Check", "../skin-check/index.html", "For clients", [[ld.filter(function (e) { return e.s === "skin-check"; }).length, "skin check leads, 30 days"], ["Live", "selfie checked on the phone"]], "leads"],
       ["Treatment finder quiz", "../quiz/index.html", "For clients", [[ld.filter(function (e) { return e.s === "quiz"; }).length, "quiz leads, 30 days"], ["Live", "your prices from Settings"]], "leads"],
       ["Intake and consent forms", "intake.html", "For clients", [[evs("intake", 7).length, "forms this week"], [intakeOpen().length, "waiting for a nurse"]], "today"],
+      ["Skinlux Bookings (DEMO)", "booking.html", "Coming next", [["DEMO", "replaces Timely: diary, online booking, deposits"], ["AI", "the receptionist books straight in"]], ""],
       ["AI booking requests", "bookings.html", "For you", [[bookOpen().length, "waiting for your OK"], [bookOpen("approved").length + bookOpen("assigned").length, "to book in Timely"]], ""],
       ["Waitlist slot filler", "waitlist.html", "For clients", [[wp, "people waiting"], [wf, "spots filled, 30 days"]], "today"],
       ["Training and protocols hub", "training.html", "For the team", [[tr.protocols.length, "treatment protocols"], [signed, "signed off"]], "team"],

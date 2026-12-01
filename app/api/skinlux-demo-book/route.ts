@@ -1,0 +1,128 @@
+import { NextRequest, NextResponse } from "next/server";
+import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
+import { storeConfigured } from "@/lib/skinlux-store";
+import {
+  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, findService, findSlots, loadState, mutate, nextOpen, publicView, resetDemo, update, ampm,
+} from "@/lib/skinlux-demobook";
+
+/**
+ * Skinlux Bookings DEMO (the booking platform offered as a Timely replacement).
+ * Public (the online booking page):
+ *   GET  ?view=public                                  menu, team, hours
+ *   GET  ?view=slots&clinic=&service=&date=&staff=     free times that day, plus the next open days
+ *   POST { action: "book", clinic, service, date, time, staff?, first, last?, phone, email?, notes? }
+ *   POST { action: "pay", ref, phone }                 demo deposit payment, no card involved
+ *   POST { action: "cancel", ref, phone }
+ * HQ password:
+ *   GET  ?view=all                                     everything (diary, clients, settings)
+ *   POST { action: "desk-book" | "update" | "service" | "staff" | "settings" | "reset", ... }
+ */
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+const out = (status: number, body: object) => NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
+type B = Record<string, unknown>;
+const str = (v: unknown, n = 120) => String(v ?? "").trim().slice(0, n);
+
+export async function GET(req: NextRequest) {
+  if (!storeConfigured()) return out(503, { ok: false, error: "Storage isn't set up" });
+  const u = req.nextUrl.searchParams, view = u.get("view") || "public";
+  try {
+    const st = await loadState();
+    if (view === "public") return out(200, { ok: true, ...publicView(st) });
+    if (view === "slots") {
+      const clinic = u.get("clinic") as DClinic;
+      if (!CLINICS.includes(clinic)) return out(400, { ok: false, error: "Pick a clinic" });
+      const svc = findService(st, str(u.get("service"))).best;
+      if (!svc) return out(400, { ok: false, error: "Pick a treatment" });
+      const date = dayFrom(str(u.get("date"), 20)), staff = str(u.get("staff"), 20);
+      const name = (id: string) => st.staff.find((p) => p.id === id)?.name || "";
+      const times = findSlots(st, clinic, svc, date, staff);
+      // one row per start time: the first free person, plus how many others
+      const byStart: Record<string, { start: string; staff: string; name: string; more: number }> = {};
+      for (const t of times) { if (byStart[t.start]) byStart[t.start].more++; else byStart[t.start] = { start: t.start, staff: t.staff, name: name(t.staff), more: 0 }; }
+      const next = nextOpen(st, clinic, svc, date, 6, staff).map((d) => ({ date: d.date, n: d.times.length }));
+      return out(200, { ok: true, date, service: svc, times: Object.values(byStart), next });
+    }
+    if (view === "all") {
+      if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
+      return out(200, { ok: true, state: st });
+    }
+  } catch (e) {
+    return out(502, { ok: false, error: e instanceof Error ? e.message : "Couldn't load the diary" });
+  }
+  return out(400, { ok: false, error: "Unknown view" });
+}
+
+export async function POST(req: NextRequest) {
+  if (!storeConfigured()) return out(503, { ok: false, error: "Storage isn't set up" });
+  const b = (await req.json().catch(() => null)) as B | null;
+  if (!b) return out(400, { ok: false, error: "Bad request" });
+  const action = str(b.action, 20);
+  try {
+    if (action === "book" || action === "desk-book") {
+      const desk = action === "desk-book";
+      if (desk && !(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
+      if (!desk && b.website) return out(200, { ok: true }); // honeypot
+      const r = await book({ clinic: str(b.clinic, 20), service: str(b.service), date: dayFrom(str(b.date, 20)), time: str(b.time, 5), staff: str(b.staff, 30) || undefined,
+        first: str(b.first, 40), last: str(b.last, 40), phone: str(b.phone, 30), email: str(b.email), notes: str(b.notes, 400), src: desk ? "desk" : "online" });
+      return out(200, { ok: true, appt: r.appt, again: r.again,
+        message: `${r.svc.name}, ${ampm(r.appt.start)} on ${r.appt.date}. Ref ${r.appt.ref}.${r.appt.deposit ? ` A $${r.appt.deposit} deposit secures it.` : ""}` });
+    }
+    if (action === "pay" || action === "cancel") {
+      const refId = str(b.ref, 10).toUpperCase(), phone = str(b.phone, 30).replace(/\D/g, "").slice(-9);
+      const st = await loadState();
+      const a = st.appts.find((x) => x.ref === refId);
+      if (!a || a.client.phone.replace(/\D/g, "").slice(-9) !== phone) return out(404, { ok: false, error: "We couldn't find that booking" });
+      const x = action === "pay" ? await update(a.id, { paid: true, by: "Client (demo payment)" }) : await update(a.id, { status: "cancelled", by: "Client online" });
+      return out(200, { ok: true, appt: x });
+    }
+
+    if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
+    if (action === "update") {
+      const st = ["pending", "confirmed", "arrived", "done", "noshow", "cancelled"].includes(str(b.status, 12)) ? (str(b.status, 12) as DStatus) : undefined;
+      const x = await update(str(b.id, 30), { status: st, paid: typeof b.paid === "boolean" ? b.paid : undefined, date: str(b.date, 10) || undefined, time: str(b.time, 5) || undefined,
+        staff: str(b.staff, 20) || undefined, notes: typeof b.notes === "string" ? b.notes : undefined, by: str(b.by, 30) });
+      return out(200, { ok: true, appt: x });
+    }
+    if (action === "service") {
+      const id = str(b.id, 20);
+      const s = await mutate((st) => {
+        const x = st.services.find((y) => y.id === id);
+        if (!x) throw new BookErr("No such service");
+        if (typeof b.online === "boolean") x.online = b.online;
+        if (b.deposit !== undefined) x.deposit = Math.max(0, Math.min(2000, Math.round(Number(b.deposit) || 0)));
+        if (b.mins !== undefined) x.mins = Math.max(15, Math.min(480, Math.round((Number(b.mins) || 15) / 15) * 15));
+        if (b.price !== undefined && !x.injectable) { const p = Number(b.price); x.price = p > 0 ? Math.round(p) : null; x.priceText = p > 0 ? `$${Math.round(p)}` : "Varies"; }
+        return x;
+      });
+      return out(200, { ok: true, service: s });
+    }
+    if (action === "staff") {
+      const id = str(b.id, 20);
+      const p = await mutate((st) => {
+        const x = st.staff.find((y) => y.id === id);
+        if (!x) throw new BookErr("No such team member");
+        const days = b.days as Record<string, number[]> | undefined;
+        if (days) for (const c of CLINICS) if (Array.isArray(days[c])) x.days[c] = days[c].map(Number).filter((d) => d >= 0 && d <= 6);
+        if (/^\d{2}:\d{2}$/.test(str(b.start, 5))) x.start = str(b.start, 5);
+        if (/^\d{2}:\d{2}$/.test(str(b.end, 5))) x.end = str(b.end, 5);
+        return x;
+      });
+      return out(200, { ok: true, staff: p });
+    }
+    if (action === "settings") {
+      const s = await mutate((st) => {
+        if (typeof b.ghlSync === "boolean") st.settings.ghlSync = b.ghlSync;
+        if (b.leadMins !== undefined) st.settings.leadMins = Math.max(0, Math.min(2880, Number(b.leadMins) || 0));
+        return st.settings;
+      });
+      return out(200, { ok: true, settings: s });
+    }
+    if (action === "reset") { await resetDemo(); return out(200, { ok: true }); }
+  } catch (e) {
+    if (e instanceof BookErr) return out(409, { ok: false, error: e.message });
+    console.error("skinlux demo book:", e instanceof Error ? e.message : e);
+    return out(502, { ok: false, error: "Something went wrong. Please try again." });
+  }
+  return out(400, { ok: false, error: "Unknown action" });
+}

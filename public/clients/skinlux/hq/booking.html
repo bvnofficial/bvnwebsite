@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinlux Bookings (DEMO) | Skinlux HQ</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="hq-app.css?v=1">
+<script src="hq-app.js?v=1"></script>
+<style>
+  .demo-flag{background:#2b2420;color:#fff;text-align:center;font-size:13px;padding:8px 14px;letter-spacing:.3px}
+  .demo-flag b{background:#e0b25b;color:#2b2420;border-radius:6px;padding:1px 8px;margin-right:8px}
+  .wrap{max-width:1320px}
+  .tabsx{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+  .tabsx button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .tabsx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .bar2 .grow{flex:1}
+  .bar2 input[type=date]{width:auto}
+  .cal{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .cal .head{display:contents}
+  .cal .hc{padding:9px 8px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:#faf7f4;position:sticky;top:0;z-index:2}
+  .cal .hc small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+  .cal .times{position:relative;border-right:1px solid var(--line)}
+  .cal .times div{position:absolute;right:6px;font-size:11px;color:var(--muted);transform:translateY(-6px)}
+  .cal .col{position:relative;border-left:1px solid var(--line);cursor:copy}
+  .cal .col .ln{position:absolute;left:0;right:0;border-top:1px solid #f1ece7}
+  .cal .col .ln.h{border-top-color:#e4ddd5}
+  .cal .off{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#f6f3f0,#f6f3f0 6px,#efebe6 6px,#efebe6 12px)}
+  .appt{position:absolute;left:4px;right:4px;border-radius:9px;padding:4px 7px;font-size:11.5px;line-height:1.25;color:#fff;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .appt b{display:block;font-size:12px}
+  .appt.pending{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px)}
+  .appt.cancelled,.appt.noshow{opacity:.35;text-decoration:line-through}
+  .appt.done{filter:saturate(.45)}
+  .appt .tag{position:absolute;right:5px;top:4px;font-size:10px;background:rgba(0,0,0,.25);border-radius:5px;padding:0 4px}
+  .now{position:absolute;left:0;right:0;border-top:2px solid #c0392b;z-index:3}
+  .panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.18);z-index:20;padding:20px 22px;overflow:auto;transform:translateX(105%);transition:transform .2s}
+  .panel.open{transform:none}
+  .panel h2{font-size:22px}
+  .panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .panel .close{position:absolute;right:16px;top:14px;border:0;background:none;font-size:22px;cursor:pointer}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13.5px;margin-top:10px}
+  .kv span{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip2{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .chip2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .svcrow td input{width:80px}
+  .daypick{display:flex;gap:4px;flex-wrap:wrap}
+  .daypick button{font:inherit;font-size:12px;width:34px;padding:5px 0;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .daypick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chat{height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#faf7f4}
+  .msg{max-width:80%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.4;white-space:pre-wrap}
+  .msg.me{margin-left:auto;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+  .msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .apilog{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#1f1a17;color:#e9e2da;border-radius:12px;padding:12px;height:420px;overflow:auto;white-space:pre-wrap}
+  .apilog .k{color:#e0b25b}
+  .bars .b{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+  .bars .b span:first-child{width:170px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bars .b .meter{flex:1}
+</style>
+</head>
+<body>
+<div class="demo-flag"><b>DEMO</b>Skinlux Bookings: a booking platform built for Skinlux to replace Timely. Sample diary, nothing here changes Timely, no card is charged and no client is texted.</div>
+<div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>Skinlux Bookings (demo)</span><span class="spacer"></span><a href="index.html" style="color:inherit">Back to HQ</a></div>
+<div class="wrap">
+  <div class="top"><h1>Skinlux Bookings <span class="pill warn" style="vertical-align:middle">DEMO</span></h1><div id="seg"></div></div>
+  <div class="tabsx" id="tabs"></div>
+  <div id="view"></div>
+</div>
+<div class="panel" id="panel"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var Q = window.HQ, $ = Q.$, esc = Q.esc;
+  var S = null, clinic = "booragoon", tab = "diary", day = null, panelAppt = null;
+  var START = 8 * 60, END = 20 * 60, PX = 1.05; // pixels per minute
+  var TABS = [["diary", "Diary"], ["new", "New booking"], ["clients", "Clients"], ["team", "Team"], ["services", "Services"], ["rooms", "Rooms and machines"], ["reports", "Reports"], ["ai", "AI receptionist"], ["online", "Online booking"], ["settings", "Settings"]];
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var SRC = { online: "Online", "ai-phone": "AI phone", "ai-chat": "AI chat", desk: "Desk", sample: "Sample" };
+  var STAT = { pending: "Deposit due", confirmed: "Confirmed", arrived: "Arrived", done: "Completed", noshow: "No show", cancelled: "Cancelled" };
+  clinic = Q.clinicSeg($("seg"), function (c) { clinic = c; render(); }, false);
+  $("tabs").innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("");
+  [].forEach.call($("tabs").querySelectorAll("button"), function (b) { b.onclick = function () { tab = b.dataset.t; location.hash = tab; render(); }; });
+  if (location.hash && TABS.some(function (t) { return "#" + t[0] === location.hash; })) tab = location.hash.slice(1);
+
+  function load(cb) {
+    Q.api("GET", "/api/skinlux-demo-book?view=all").then(function (d) {
+      if (!d.ok) { $("view").innerHTML = '<div class="card empty">' + esc(d.error || "Couldn't load the demo diary") + "</div>"; return; }
+      S = d.state; if (!day) day = todayStr(); render(); if (cb) cb();
+    });
+  }
+  function post(body) { return Q.api("POST", "/api/skinlux-demo-book", body); }
+  function todayStr() { return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); }
+  function addD(d, n) { var t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function wd(d) { return new Date(d + "T00:00:00Z").getUTCDay(); }
+  function niceD(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }); }
+  function shortD(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }); }
+  function toMin(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+  function toHM(m) { return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+  function ampm(t) { var h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + (m !== "00" ? ":" + m : "") + (h < 12 ? "am" : "pm"); }
+  function svc(id) { return S.services.filter(function (s) { return s.id === id; })[0] || { name: "Treatment", mins: 30, price: null, res: "Room" }; }
+  function staff(id) { return S.staff.filter(function (p) { return p.id === id; })[0] || { name: "Team", color: "#999" }; }
+  function room(id) { return S.resources.filter(function (r) { return r.id === id; })[0] || { name: "" }; }
+  function money(n) { return "$" + Math.round(n || 0).toLocaleString("en-AU"); }
+  function cname(a) { return (a.client.first + " " + (a.client.last || "")).trim(); }
+  function live(a) { return a.status !== "cancelled" && a.status !== "noshow"; }
+  function closedWhy(d) {
+    var c = S.closures.filter(function (x) { return d >= x.from && d <= x.to; })[0];
+    if (c) return c.label; return S.hours[clinic][wd(d)] ? "" : "Closed";
+  }
+
+  function render() {
+    [].forEach.call($("tabs").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.dataset.t === tab); });
+    if (!S) return;
+    ({ diary: diary, "new": newBooking, clients: clients, team: team, services: services, rooms: rooms, reports: reports, ai: aiTab, online: online, settings: settings })[tab]();
+  }
+
+  /* ---------- Diary ---------- */
+  function diary() {
+    var why = closedWhy(day);
+    var people = S.staff.filter(function (p) { return p.days[clinic].indexOf(wd(day)) > -1; });
+    var list = S.appts.filter(function (a) { return a.clinic === clinic && a.date === day; });
+    var booked = list.filter(live), rev = booked.reduce(function (s, a) { return s + (a.price || 0); }, 0), due = booked.filter(function (a) { return a.deposit && !a.paid; }).length;
+    var h = '<div class="bar2"><button class="btn sm ghost" id="prev">&larr;</button><button class="btn sm ghost" id="tdy">Today</button><button class="btn sm ghost" id="next">&rarr;</button>' +
+      '<input type="date" id="dpick" value="' + day + '"><b style="font-size:16px">' + niceD(day) + "</b><span class=\"grow\"></span>" +
+      '<span class="pill">' + booked.length + " booked</span><span class=\"pill ok\">" + money(rev) + " in the diary</span>" + (due ? '<span class="pill warn">' + due + " deposits due</span>" : "") +
+      '<button class="btn sm" id="nb">New booking</button></div>';
+    if (why) h += '<div class="card empty">' + esc(Q.CL[clinic]) + " is closed on " + niceD(day) + " (" + esc(why) + ").</div>";
+    else if (!people.length) h += '<div class="card empty">Nobody is rostered at ' + esc(Q.CL[clinic]) + " on " + niceD(day) + ". Change the roster under Team.</div>";
+    else {
+      var open = S.hours[clinic][wd(day)], H = (END - START) * PX;
+      h += '<div class="cal" style="grid-template-columns:60px repeat(' + people.length + ',minmax(150px,1fr))"><div class="hc"></div>' +
+        people.map(function (p) { var n = list.filter(function (a) { return a.staff === p.id && live(a); }).length; return '<div class="hc"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + p.color + ';margin-right:6px"></span>' + esc(p.name) + "<small>" + esc(p.role) + ", " + n + " booked, " + ampm(p.start) + " to " + ampm(p.end) + "</small></div>"; }).join("");
+      h += '<div class="times" style="height:' + H + 'px">';
+      for (var m = START; m <= END; m += 60) h += '<div style="top:' + (m - START) * PX + 'px">' + ampm(toHM(m)) + "</div>";
+      h += "</div>";
+      people.forEach(function (p) {
+        h += '<div class="col" data-staff="' + p.id + '" style="height:' + H + 'px">';
+        for (var m2 = START; m2 < END; m2 += 15) h += '<div class="ln' + (m2 % 60 ? "" : " h") + '" style="top:' + (m2 - START) * PX + 'px"></div>';
+        var from = Math.max(toMin(open[0]), toMin(p.start)), to = Math.min(toMin(open[1]), toMin(p.end));
+        if (from > START) h += '<div class="off" style="top:0;height:' + (from - START) * PX + 'px"></div>';
+        if (to < END) h += '<div class="off" style="top:' + (to - START) * PX + 'px;height:' + (END - to) * PX + 'px"></div>';
+        list.filter(function (a) { return a.staff === p.id; }).forEach(function (a) {
+          var s = svc(a.svc);
+          h += '<div class="appt ' + a.status + '" data-a="' + a.id + '" style="top:' + (toMin(a.start) - START) * PX + "px;height:" + Math.max(18, a.mins * PX - 2) + "px;background:" + p.color + '">' +
+            (a.src !== "sample" ? '<span class="tag">' + esc(SRC[a.src]) + "</span>" : a.deposit && !a.paid ? '<span class="tag">Deposit</span>' : "") +
+            "<b>" + ampm(a.start) + " " + esc(cname(a)) + "</b>" + esc(s.name) + "<br><span style=\"opacity:.8\">" + esc(room(a.res).name) + "</span></div>";
+        });
+        if (day === todayStr()) { var nm = toMin(new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16)); if (nm > START && nm < END) h += '<div class="now" style="top:' + (nm - START) * PX + 'px"></div>'; }
+        h += "</div>";
+      });
+      h += "</div><p class=\"sub\" style=\"margin-top:8px\">Click an empty spot to book that person at that time. Striped bookings still owe their deposit. Grey areas are outside opening hours or the person's roster.</p>";
+    }
+    $("view").innerHTML = h;
+    $("prev").onclick = function () { day = addD(day, -1); render(); };
+    $("next").onclick = function () { day = addD(day, 1); render(); };
+    $("tdy").onclick = function () { day = todayStr(); render(); };
+    $("dpick").onchange = function (e) { if (e.target.value) { day = e.target.value; render(); } };
+    $("nb").onclick = function () { draft = { date: day }; tab = "new"; render(); };
+    [].forEach.call(document.querySelectorAll(".appt"), function (el) { el.onclick = function (e) { e.stopPropagation(); openAppt(el.dataset.a); }; });
+    [].forEach.call(document.querySelectorAll(".col"), function (col) {
+      col.onclick = function (e) {
+        var r = col.getBoundingClientRect(), m3 = Math.floor(((e.clientY - r.top) / PX + START) / 15) * 15;
+        draft = { date: day, staff: col.dataset.staff, time: toHM(m3) }; tab = "new"; render();
+      };
+    });
+  }
+
+  function openAppt(id) {
+    var a = S.appts.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+    panelAppt = a; var s = svc(a.svc), p = staff(a.staff);
+    var h = '<button class="close" id="pc">&times;</button><h2>' + esc(cname(a)) + '</h2><span class="pill ' + (a.status === "pending" ? "warn" : a.status === "cancelled" || a.status === "noshow" ? "bad" : "ok") + '">' + STAT[a.status] + "</span> <span class=\"pill\">" + esc(SRC[a.src]) + "</span>" +
+      '<div class="kv"><span>Treatment</span><b>' + esc(s.name) + "</b><span>When</span><b>" + niceD(a.date) + ", " + ampm(a.start) + " (" + a.mins + " min)</b><span>With</span><b>" + esc(p.name) + "</b><span>Room</span><b>" + esc(room(a.res).name) + "</b>" +
+      "<span>Price</span><b>" + (s.injectable ? "At consult" : a.price ? money(a.price) : "Varies") + "</b><span>Deposit</span><b>" + (a.deposit ? money(a.deposit) + (a.paid ? " paid" : " due") : "None") + "</b>" +
+      "<span>Mobile</span><b>" + (a.client.phone ? '<a href="tel:' + esc(a.client.phone) + '">' + esc(a.client.phone) + "</a>" : "Sample client") + "</b><span>Reference</span><b>" + esc(a.ref) + "</b>" +
+      (a.ghl ? "<span>GoHighLevel</span><b>Synced to the contact</b>" : "") + "</div>";
+    h += '<div class="row">' + [["arrived", "Arrived"], ["done", "Completed"], ["noshow", "No show"], ["cancelled", "Cancel"]].map(function (x) { return '<button class="btn sm ' + (x[0] === "cancelled" || x[0] === "noshow" ? "ghost" : "") + '" data-st="' + x[0] + '">' + x[1] + "</button>"; }).join("") +
+      (a.deposit && !a.paid ? '<button class="btn sm" data-paid="1">Deposit paid</button>' : "") + "</div>";
+    h += '<h3 style="margin-top:18px;font-size:15px">Move it</h3><div class="row"><input type="date" id="mvD" value="' + a.date + '" style="width:auto"><select id="mvS" style="width:auto">' + S.staff.map(function (x) { return "<option value=\"" + x.id + "\"" + (x.id === a.staff ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("") + '</select></div><div class="chips" id="mvT"></div>';
+    h += '<label>Notes</label><textarea id="nt">' + esc(a.notes || "") + '</textarea><div class="row"><button class="btn sm ghost" id="svN">Save notes</button></div>';
+    h += '<p class="sub" style="margin-top:14px">' + a.log.map(esc).join("<br>") + "</p>";
+    $("panel").innerHTML = h; $("panel").classList.add("open");
+    $("pc").onclick = closePanel;
+    [].forEach.call($("panel").querySelectorAll("[data-st]"), function (b) { b.onclick = function () { act({ action: "update", id: a.id, status: b.dataset.st, by: "Desk" }, STAT[b.dataset.st]); }; });
+    var pb = $("panel").querySelector("[data-paid]"); if (pb) pb.onclick = function () { act({ action: "update", id: a.id, paid: true, by: "Desk" }, "Deposit paid"); };
+    $("svN").onclick = function () { act({ action: "update", id: a.id, notes: $("nt").value, by: "Desk" }, "Notes saved"); };
+    function times() {
+      Q.api("GET", "/api/skinlux-demo-book?view=slots&clinic=" + a.clinic + "&service=" + a.svc + "&date=" + $("mvD").value + "&staff=" + $("mvS").value).then(function (d) {
+        $("mvT").innerHTML = d.ok && d.times.length ? d.times.slice(0, 24).map(function (t) { return '<button class="chip2" data-mv="' + t.start + '">' + ampm(t.start) + "</button>"; }).join("") : '<span class="sub">No free times for that person that day.</span>';
+        [].forEach.call($("mvT").querySelectorAll("[data-mv]"), function (b) { b.onclick = function () { act({ action: "update", id: a.id, date: $("mvD").value, time: b.dataset.mv, staff: $("mvS").value, by: "Desk" }, "Moved"); }; });
+      });
+    }
+    $("mvD").onchange = times; $("mvS").onchange = times; times();
+  }
+  function closePanel() { $("panel").classList.remove("open"); panelAppt = null; }
+  function act(body, msg) {
+    post(body).then(function (d) {
+      if (!d.ok) { Q.toast(d.error || "Didn't save"); return; }
+      Q.toast(msg); var id = body.id; load(function () { if (panelAppt || id) openAppt(id); });
+    });
+  }
+
+  /* ---------- New booking ---------- */
+  var draft = {};
+  function newBooking() {
+    draft = draft || {}; draft.date = draft.date || day;
+    var cats = {}; S.services.forEach(function (s) { (cats[s.cat] = cats[s.cat] || []).push(s); });
+    var h = '<div class="row2"><div class="card"><h2>New booking</h2><p class="sub">At ' + esc(Q.CL[clinic]) + ". Free times come from the roster, opening hours, the other bookings and which rooms and machines are free.</p>" +
+      '<label>Treatment</label><select id="nS"><option value="">Pick a treatment</option>' + Object.keys(cats).sort().map(function (c) { return '<optgroup label="' + esc(c) + '">' + cats[c].map(function (s) { return '<option value="' + s.id + '"' + (draft.svc === s.id ? " selected" : "") + ">" + esc(s.name) + " (" + s.mins + " min, " + esc(s.priceText) + (s.deposit ? ", $" + s.deposit + " deposit" : "") + ")</option>"; }).join("") + "</optgroup>"; }).join("") + "</select>" +
+      '<label>With</label><select id="nP"><option value="">Anyone free</option>' + S.staff.filter(function (p) { return p.days[clinic].length; }).map(function (p) { return '<option value="' + p.id + '"' + (draft.staff === p.id ? " selected" : "") + ">" + esc(p.name) + "</option>"; }).join("") + "</select>" +
+      '<label>Day</label><input type="date" id="nD" value="' + draft.date + '"><div class="chips" id="nT"></div><div class="chips" id="nN"></div></div>' +
+      '<div class="card"><h2>Client</h2><label>First name</label><input id="cF"><label>Last name</label><input id="cL"><label>Mobile</label><input id="cP" inputmode="tel"><label>Email</label><input id="cE"><label>Notes</label><textarea id="cN"></textarea>' +
+      '<div style="margin-top:12px"><b id="pickTxt" class="muted">Pick a treatment and a time</b></div><button class="btn" id="go" style="margin-top:10px" disabled>Book it</button>' +
+      '<p class="sub" style="margin-top:10px">The booking is written to GoHighLevel too (tag demo-booking-app, with a note marked DEMO) when GoHighLevel sync is on in Settings.</p></div></div>';
+    $("view").innerHTML = h;
+    function slots() {
+      draft.svc = $("nS").value; draft.staff = $("nP").value; draft.date = $("nD").value;
+      if (!draft.svc) { $("nT").innerHTML = ""; return; }
+      $("nT").innerHTML = '<span class="sub">Checking...</span>';
+      Q.api("GET", "/api/skinlux-demo-book?view=slots&clinic=" + clinic + "&service=" + draft.svc + "&date=" + draft.date + "&staff=" + draft.staff).then(function (d) {
+        if (!d.ok) { $("nT").innerHTML = '<span class="sub">' + esc(d.error) + "</span>"; return; }
+        $("nT").innerHTML = d.times.length ? d.times.map(function (t) { return '<button class="chip2' + (draft.time === t.start && draft.pick === t.staff ? " on" : "") + '" data-t="' + t.start + '" data-p="' + t.staff + '">' + ampm(t.start) + " " + esc(t.name.replace("Nurse ", "")) + (t.more ? " +" + t.more : "") + "</button>"; }).join("") : '<span class="sub">Nothing free that day.</span>';
+        $("nN").innerHTML = d.next.filter(function (x) { return x.date !== draft.date; }).slice(0, 5).map(function (x) { return '<button class="chip2" data-d="' + x.date + '">' + shortD(x.date) + " (" + x.n + ")</button>"; }).join("");
+        [].forEach.call($("nT").querySelectorAll("[data-t]"), function (b) { b.onclick = function () { draft.time = b.dataset.t; draft.pick = b.dataset.p; slots(); pick(); }; });
+        [].forEach.call($("nN").querySelectorAll("[data-d]"), function (b) { b.onclick = function () { $("nD").value = b.dataset.d; draft.time = ""; slots(); }; });
+      });
+    }
+    function pick() {
+      var ok = draft.svc && draft.time;
+      $("pickTxt").textContent = ok ? svc(draft.svc).name + ", " + shortD(draft.date) + " " + ampm(draft.time) + " with " + staff(draft.pick).name : "Pick a treatment and a time";
+      $("go").disabled = !ok;
+    }
+    $("nS").onchange = function () { draft.time = ""; slots(); pick(); }; $("nP").onchange = slots; $("nD").onchange = function () { draft.time = ""; slots(); pick(); };
+    slots(); pick();
+    $("go").onclick = function () {
+      $("go").disabled = true;
+      post({ action: "desk-book", clinic: clinic, service: draft.svc, date: draft.date, time: draft.time, staff: draft.pick, first: $("cF").value, last: $("cL").value, phone: $("cP").value, email: $("cE").value, notes: $("cN").value }).then(function (d) {
+        $("go").disabled = false;
+        if (!d.ok) { Q.toast(d.error || "Didn't book"); slots(); return; }
+        Q.toast("Booked. " + d.message); day = draft.date; draft = {}; tab = "diary"; load(function () { openAppt(d.appt.id); });
+      });
+    };
+  }
+
+  /* ---------- Clients ---------- */
+  function clients() {
+    var map = {};
+    S.appts.forEach(function (a) {
+      var k = a.client.phone || cname(a); var c = map[k] = map[k] || { name: cname(a), phone: a.client.phone, email: a.client.email, visits: 0, spend: 0, noshow: 0, last: "", next: "", clinics: {}, list: [] };
+      c.list.push(a); c.clinics[a.clinic] = 1;
+      if (a.status === "done") { c.visits++; c.spend += a.price || 0; if (a.date > c.last) c.last = a.date; }
+      if (a.status === "noshow") c.noshow++;
+      if (live(a) && a.date >= todayStr() && (!c.next || a.date < c.next)) c.next = a.date;
+    });
+    var rows = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.spend - a.spend; });
+    $("view").innerHTML = '<div class="card"><div class="bar2"><h2 style="margin:0">Clients</h2><span class="grow"></span><input id="q" placeholder="Search name or mobile" style="max-width:260px"></div>' +
+      '<p class="sub">Built from every booking: visits, spend, no shows, next visit. In the full version each client also has forms, notes, photos and packages, and lives in GoHighLevel.</p><div class="scroll"><table id="ct"></table></div></div>';
+    function draw() {
+      var q = $("q").value.toLowerCase();
+      var r = rows.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) > -1 || (c.phone || "").indexOf(q) > -1; });
+      $("ct").innerHTML = "<tr><th>Client</th><th>Clinics</th><th>Visits</th><th>Spend</th><th>No shows</th><th>Last visit</th><th>Next visit</th><th>Rebooked</th></tr>" + r.slice(0, 200).map(function (c) {
+        return "<tr><td><b>" + esc(c.name) + "</b><br><small class=\"muted\">" + esc(c.phone || "Sample client") + "</small></td><td>" + Object.keys(c.clinics).map(function (x) { return Q.CL[x]; }).join(", ") + "</td><td>" + c.visits + "</td><td>" + money(c.spend) + "</td><td>" + (c.noshow ? '<span class="pill bad">' + c.noshow + "</span>" : "0") + "</td><td>" + (c.last ? shortD(c.last) : "") + "</td><td>" + (c.next ? shortD(c.next) : "") + "</td><td>" + (c.next ? '<span class="pill ok">Yes</span>' : '<span class="pill warn">No</span>') + "</td></tr>";
+      }).join("");
+    }
+    $("q").oninput = draw; draw();
+  }
+
+  /* ---------- Team ---------- */
+  function team() {
+    var wk = []; for (var i = 0; i < 7; i++) wk.push(addD(todayStr(), i));
+    $("view").innerHTML = '<p class="sub">Who works where and when. Free times online and for the AI come straight from this roster. Nurses also take cosmetic injectable consults.</p><div class="row2">' + S.staff.map(function (p) {
+      var mins = S.appts.filter(function (a) { return a.staff === p.id && live(a) && wk.indexOf(a.date) > -1; }).reduce(function (s, a) { return s + a.mins; }, 0);
+      var avail = 0; wk.forEach(function (d) { ["booragoon", "leederville"].forEach(function (c) { if (p.days[c].indexOf(wd(d)) > -1 && S.hours[c][wd(d)]) avail += toMin(p.end) - toMin(p.start); }); });
+      var pct = avail ? Math.round(mins / avail * 100) : 0;
+      return '<div class="card"><h2><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + p.color + ';margin-right:8px"></span>' + esc(p.name) + '</h2><p class="sub">' + esc(p.role) + "</p>" +
+        ["booragoon", "leederville"].map(function (c) { return '<label>' + Q.CL[c] + '</label><div class="daypick">' + DOW.map(function (n, d) { return '<button data-p="' + p.id + '" data-c="' + c + '" data-d="' + d + '" class="' + (p.days[c].indexOf(d) > -1 ? "on" : "") + '">' + n + "</button>"; }).join("") + "</div>"; }).join("") +
+        '<div class="bar2" style="margin-top:10px"><input type="time" data-h="start" data-p="' + p.id + '" value="' + p.start + '" style="width:auto"> to <input type="time" data-h="end" data-p="' + p.id + '" value="' + p.end + '" style="width:auto"></div>' +
+        '<div class="meter"><span style="width:' + Math.min(100, pct) + '%"></span></div><small class="muted">' + pct + "% booked over the next 7 days (" + Math.round(mins / 60) + " of " + Math.round(avail / 60) + " hours)</small></div>";
+    }).join("") + "</div>";
+    [].forEach.call(document.querySelectorAll(".daypick button"), function (b) {
+      b.onclick = function () {
+        var p = staff(b.dataset.p), c = b.dataset.c, d = +b.dataset.d, days = JSON.parse(JSON.stringify(p.days));
+        var i = days[c].indexOf(d); if (i > -1) days[c].splice(i, 1); else days[c].push(d);
+        post({ action: "staff", id: p.id, days: days }).then(function (r) { if (r.ok) { Q.toast("Roster saved"); load(); } else Q.toast(r.error); });
+      };
+    });
+    [].forEach.call(document.querySelectorAll("[data-h]"), function (i) { i.onchange = function () { var b = { action: "staff", id: i.dataset.p }; b[i.dataset.h] = i.value; post(b).then(function (r) { Q.toast(r.ok ? "Hours saved" : r.error); load(); }); }; });
+  }
+
+  /* ---------- Services ---------- */
+  function services() {
+    var cats = {}; S.services.forEach(function (s) { (cats[s.cat] = cats[s.cat] || []).push(s); });
+    $("view").innerHTML = '<p class="sub">Your full menu, copied from your Timely online booking: names, times, prices and the deposits written in each description. Change a price, time or deposit and it applies to new bookings straight away. Injectable prices are never shown online (TGA).</p>' +
+      Object.keys(cats).sort().map(function (c) {
+        return '<div class="card sec"><h2>' + esc(c) + ' <small class="muted" style="font-size:13px">' + cats[c].length + "</small></h2><div class=\"scroll\"><table><tr><th>Treatment</th><th>Minutes</th><th>Price</th><th>Deposit</th><th>Machine or room</th><th>Online</th></tr>" +
+          cats[c].map(function (s) {
+            return '<tr class="svcrow" data-id="' + s.id + '"><td>' + esc(s.name) + '</td><td><input type="number" step="15" min="15" data-f="mins" value="' + s.mins + '"></td><td>' + (s.injectable ? "At consult" : '<input type="number" data-f="price" value="' + (s.price || "") + '" placeholder="Varies">') + '</td><td><input type="number" data-f="deposit" value="' + (s.deposit || 0) + '"></td><td>' + esc(s.res) + '</td><td><input type="checkbox" data-f="online"' + (s.online ? " checked" : "") + ' style="width:auto"></td></tr>';
+          }).join("") + "</table></div></div>";
+      }).join("");
+    [].forEach.call(document.querySelectorAll(".svcrow input"), function (i) {
+      i.onchange = function () { var b = { action: "service", id: i.closest("tr").dataset.id }; b[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; post(b).then(function (r) { Q.toast(r.ok ? "Saved" : r.error); if (r.ok) load(); }); };
+    });
+  }
+
+  /* ---------- Rooms ---------- */
+  function rooms() {
+    var list = S.resources.filter(function (r) { return r.clinic === clinic; });
+    $("view").innerHTML = '<div class="card"><h2>Rooms and machines at ' + esc(Q.CL[clinic]) + '</h2><p class="sub">Two bookings can never share a machine at the same time: HIFU, IPL, Diamond Polar, needling and the laser are checked like people are.</p><div class="list">' +
+      list.map(function (r) {
+        var today = S.appts.filter(function (a) { return a.res === r.id && a.date === day && live(a); });
+        var mins = today.reduce(function (s, a) { return s + a.mins; }, 0);
+        return '<div class="it"><div class="grow"><b>' + esc(r.name) + "</b><small>" + esc(r.type) + ", " + today.length + " bookings on " + shortD(day) + "</small></div><div style=\"width:200px\"><div class=\"meter\"><span style=\"width:" + Math.min(100, Math.round(mins / 540 * 100)) + "%\"></span></div></div></div>";
+      }).join("") + "</div></div>";
+  }
+
+  /* ---------- Reports ---------- */
+  var rp = 30;
+  function reports() {
+    var t = todayStr(), from = addD(t, -rp);
+    var past = S.appts.filter(function (a) { return a.clinic === clinic && a.date >= from && a.date < t; });
+    var ahead = S.appts.filter(function (a) { return a.clinic === clinic && a.date >= t && a.date <= addD(t, 14) && live(a); });
+    var done = past.filter(function (a) { return a.status === "done"; }), ns = past.filter(function (a) { return a.status === "noshow"; });
+    var rev = done.reduce(function (s, a) { return s + (a.price || 0); }, 0), due = ahead.filter(function (a) { return a.deposit && !a.paid; });
+    function bars(list, key, val) {
+      var m = {}; list.forEach(function (a) { var k = key(a); m[k] = (m[k] || 0) + (val ? val(a) : 1); });
+      var ks = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 8), max = Math.max.apply(null, ks.map(function (k) { return m[k]; }).concat([1]));
+      return '<div class="bars">' + ks.map(function (k) { return '<div class="b"><span>' + esc(k) + '</span><div class="meter"><span style="width:' + Math.round(m[k] / max * 100) + '%"></span></div><b>' + (val ? money(m[k]) : m[k]) + "</b></div>"; }).join("") + "</div>";
+    }
+    $("view").innerHTML = '<div class="bar2"><div class="seg" id="rpS">' + [[7, "7 days"], [30, "30 days"]].map(function (x) { return '<button data-r="' + x[0] + '"' + (rp === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") + "</div><span class=\"sub\" style=\"margin:0\">" + esc(Q.CL[clinic]) + ", sample data plus anything booked in the demo</span></div>" +
+      '<div class="kpis">' + [[done.length, "Treatments done", "Last " + rp + " days"], [money(rev), "Revenue done", "At menu prices"], [past.length ? Math.round(ns.length / past.length * 100) + "%" : "0%", "No show rate", ns.length + " no shows"], [ahead.length, "Booked next 14 days", due.length + " deposits still due"]]
+        .map(function (k) { return '<div class="card kpi"><div class="l">' + k[1] + '</div><div class="v">' + k[0] + "</div><small>" + esc(k[2]) + "</small></div>"; }).join("") + "</div>" +
+      '<div class="row2 sec"><div class="card"><h2>Revenue by treatment</h2>' + bars(done, function (a) { return svc(a.svc).name; }, function (a) { return a.price || 0; }) + '</div><div class="card"><h2>Treatments by team member</h2>' + bars(done, function (a) { return staff(a.staff).name; }) + "</div></div>" +
+      '<div class="row2 sec"><div class="card"><h2>Where bookings come from</h2>' + bars(S.appts.filter(function (a) { return a.clinic === clinic && a.src !== "sample"; }), function (a) { return SRC[a.src]; }) + '<p class="sub">Only bookings made in the demo count here, not the sample diary.</p></div><div class="card"><h2>Deposits still due</h2><div class="list">' +
+      (due.length ? due.slice(0, 10).map(function (a) { return '<div class="it"><div class="grow"><b>' + esc(cname(a)) + "</b><small>" + esc(svc(a.svc).name) + ", " + shortD(a.date) + " " + ampm(a.start) + "</small></div><b>" + money(a.deposit) + "</b></div>"; }).join("") : '<p class="empty">All paid.</p>') + "</div></div></div>";
+    [].forEach.call(document.querySelectorAll("#rpS button"), function (b) { b.onclick = function () { rp = +b.dataset.r; render(); }; });
+  }
+
+  /* ---------- AI receptionist test ---------- */
+  var chat = null;
+  function aiTab() {
+    $("view").innerHTML = '<div class="card soft">This is the booking brain the Skinlux AI receptionist uses on the phone and in the chat, pointed at the demo diary. Type like a client would. Every step calls the same API a GoHighLevel AI agent calls, shown on the right, and real bookings land in the diary. The live receptionist still sends requests to the Bookings page, because the real diary is in Timely.</div>' +
+      '<div class="row2 sec"><div class="card"><h2>Talk to the receptionist</h2><div class="chat" id="chat"></div><div class="bar2" style="margin-top:10px"><input id="say" placeholder="Hi, can I book a carbon laser peel on Friday?"><button class="btn sm" id="send">Send</button><button class="btn sm ghost" id="restart">Start again</button></div></div>' +
+      '<div class="card"><h2>What the AI sends</h2><div class="apilog" id="log"></div><p class="sub" style="margin-top:8px">GoHighLevel agent actions: POST ' + location.origin + '/api/skinlux-demo-book/ai?op=availability, ?op=book, ?op=find, ?op=reschedule, ?op=cancel. Auth: the Skinlux AI key.</p></div></div>';
+    if (!chat) restart(); else drawChat();
+    $("send").onclick = send; $("say").onkeydown = function (e) { if (e.key === "Enter") send(); };
+    $("restart").onclick = function () { restart(); };
+  }
+  function restart() { chat = { msgs: [], log: [], f: { clinic: clinic } }; say("ai", "Hi, you've reached Skinlux. I can check free times and book you in at Booragoon or Leederville. What would you like to book?"); drawChat(); }
+  function say(who, text) { chat.msgs.push([who, text]); }
+  function drawChat() {
+    if (!$("chat")) return;
+    $("chat").innerHTML = chat.msgs.map(function (m) { return '<div class="msg ' + m[0] + '">' + esc(m[1]) + "</div>"; }).join("");
+    $("chat").scrollTop = 1e6;
+    $("log").innerHTML = chat.log.map(function (l) { return '<span class="k">' + esc(l[0]) + "</span>\n" + esc(l[1]) + "\n"; }).join("\n");
+    $("log").scrollTop = 1e6;
+  }
+  function ai(op, body) {
+    chat.log.push(["POST ?op=" + op, JSON.stringify(body, null, 1)]); drawChat();
+    return Q.api("POST", "/api/skinlux-demo-book/ai?op=" + op, body).then(function (d) { chat.log.push(["answer", d.answer || d.error || JSON.stringify(d)]); return d; });
+  }
+  // a small rule based listener, standing in for the AI model in this demo (no AI credits used)
+  function send() {
+    var t = $("say").value.trim(); if (!t) return; $("say").value = ""; say("me", t); drawChat();
+    var f = chat.f, low = t.toLowerCase();
+    if (/leeder/.test(low)) f.clinic = "leederville"; else if (/boora/.test(low)) f.clinic = "booragoon";
+    var svcHit = S.services.filter(function (s) { return s.online; }).map(function (s) { var n = s.name.toLowerCase(), sc = 0; low.split(/[^a-z]+/).forEach(function (w) { if (w.length > 3 && n.indexOf(w) > -1) sc++; }); return [s, sc]; }).sort(function (a, b) { return b[1] - a[1]; })[0];
+    if (/hifu|carbon|needl|peel|ipl|led|consult|facial|laser|dermaplan|polar|bright|inject|filler|wrinkle|hair/.test(low) && !f.ready) f.treatment = svcHit && svcHit[1] ? (/carbon/.test(low) ? "carbon laser peel" : /hifu|double chin/.test(low) ? "hifu double chin" : svcHit[0].name) : t;
+    var dm = /(today|tomorrow|mon|tue|wed|thu|fri|sat|sun|next week|\d{1,2}(st|nd|rd|th)?\s*(of\s*)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))[a-z]*/i.exec(t); if (dm) f.day = dm[0];
+    var tm = /\b(\d{1,2}(:\d{2})?\s*(am|pm)|\d{1,2}:\d{2})\b/i.exec(t); if (tm) f.time = tm[0];
+    var ph = /(\+?61|0)4[\d\s]{8,}/.exec(t.replace(/[()-]/g, "")); if (ph) f.phone = ph[0];
+    var nm = /(?:[Mm]y name is|[Tt]his is|I'm|I am|[Ii]t's|[Nn]ame's)\s+([A-Z][a-z]+)(?:\s+([A-Z][a-z]+))?/.exec(t);
+    if (!nm && ph && f.time) nm = /^\s*([A-Za-z]+)\s+([A-Za-z]+)/.exec(t.replace(/^(hi|hey|yes|ok|sure)[, ]+/i, ""));
+    if (nm && !/^(and|with|book|can|the|for)$/i.test(nm[1])) { f.first = cap(nm[1]); if (nm[2] && !/^(and|my|on|at|is|mobile|number|phone)$/i.test(nm[2])) f.last = cap(nm[2]); }
+    if (/^(with|and)?\s*(sharon|jellie|shakira|maria|leo|anyone)\b/i.test(low) || /\bwith (sharon|jellie|shakira|maria|leo)\b/i.test(low)) f.staff = (/(sharon|jellie|shakira|maria|leo)/i.exec(low) || [""])[0];
+    if (/cancel/.test(low)) { if (!f.phone) { say("ai", "Sure. What's the mobile number the booking is under?"); f.want = "cancel"; drawChat(); return; } }
+    if (f.want === "cancel" && f.phone) { ai("find", { phone: f.phone }).then(function (d) { if (d.bookings && d.bookings[0]) return ai("cancel", { phone: f.phone, ref: d.bookings[0].ref }).then(function (x) { say("ai", x.answer); f.want = ""; reload(); }); say("ai", d.answer); }).then(drawChat); return; }
+    if (!f.treatment) { say("ai", "Which treatment are you after? For example HIFU, a carbon laser peel, skin needling or a skin consult."); drawChat(); return; }
+    if (!f.time) {
+      ai("availability", { clinic: f.clinic, treatment: f.treatment, day: f.day || "", staff: f.staff || "" }).then(function (d) {
+        say("ai", d.ok ? d.answer.replace(/^Free times/, "Here's what's free") + " Which time suits you?" : d.answer); drawChat();
+      });
+      return;
+    }
+    if (!f.first || !f.phone) { say("ai", "Lovely. Can I grab your first and last name and the best mobile number?"); drawChat(); return; }
+    ai("book", { clinic: f.clinic, treatment: f.treatment, day: f.day || "", time: f.time, staff: f.staff || "", first_name: f.first, last_name: f.last || "", phone: f.phone }).then(function (d) {
+      if (d.booked) { say("ai", d.answer.replace(/^Booked: /, "You're booked in: ").replace(/ Tell them /, " ").replace(/the clinic sends/, "we'll send") + " Anything else?"); chat.f = { clinic: f.clinic }; reload(); }
+      else { say("ai", d.answer.replace(/ Offer these, then book the one they pick\./, " Would one of those work?")); f.time = ""; }
+      drawChat();
+    });
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+  function reload() { Q.api("GET", "/api/skinlux-demo-book?view=all").then(function (d) { if (d.ok) S = d.state; }); }
+
+  /* ---------- Online booking ---------- */
+  function online() {
+    var url = location.origin + "/clients/skinlux/book-demo/index.html";
+    $("view").innerHTML = '<div class="card"><h2>Online booking page (demo)</h2><p class="sub">What clients see: pick a clinic, a treatment from the menu, a person or anyone, a time that is really free, then their details and the deposit. Bookings land in this diary and in GoHighLevel.</p>' +
+      '<div class="bar2"><a class="btn sm" href="' + url + '" target="_blank" rel="noopener">Open the booking page</a><button class="btn sm ghost" id="cp">Copy link</button><code style="font-size:12px">' + esc(url) + '</code></div>' +
+      '<iframe src="' + url + '" style="width:100%;height:760px;border:1px solid var(--line);border-radius:14px;margin-top:12px" title="Online booking demo"></iframe></div>';
+    $("cp").onclick = function () { navigator.clipboard.writeText(url).then(function () { Q.toast("Link copied"); }); };
+  }
+
+  /* ---------- Settings ---------- */
+  function settings() {
+    $("view").innerHTML = '<div class="row2"><div class="card"><h2>Connections</h2>' +
+      '<label><input type="checkbox" id="gs" style="width:auto"' + (S.settings.ghlSync ? " checked" : "") + '> Write bookings to GoHighLevel</label><p class="sub">Each booking made here (online, desk or AI) updates the GoHighLevel contact with tag demo-booking-app and a note marked DEMO. Sample bookings are never sent.</p>' +
+      '<label>Earliest online booking (minutes from now)</label><input type="number" id="lm" value="' + S.settings.leadMins + '"><p class="sub">Cancelling or moving online or through the AI stops ' + S.settings.cancelHours + ' hours before; after that the team handles it.</p></div>' +
+      '<div class="card"><h2>Opening hours and closures</h2><div class="scroll"><table><tr><th></th><th>Booragoon</th><th>Leederville</th></tr>' + DOW.map(function (n, d) { return "<tr><td>" + n + "</td>" + ["booragoon", "leederville"].map(function (c) { var h = S.hours[c][d]; return "<td>" + (h ? ampm(h[0]) + " to " + ampm(h[1]) : "Closed") + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>" +
+      '<p class="sub" style="margin-top:8px">' + S.closures.map(function (c) { return esc(c.label) + ": " + shortD(c.from) + " to " + shortD(c.to); }).join("<br>") + '</p><p class="sub">Sample hours and rosters: Jellie sets the real ones.</p></div></div>' +
+      '<div class="card sec"><h2>Start the demo again</h2><p class="sub">Clears every demo booking, reloads the menu from Timely and makes a fresh sample diary. GoHighLevel notes already written stay there.</p><button class="btn sm ghost" id="rs">Reset the demo</button></div>';
+    $("gs").onchange = function () { post({ action: "settings", ghlSync: $("gs").checked }).then(function (r) { Q.toast(r.ok ? "Saved" : r.error); load(); }); };
+    $("lm").onchange = function () { post({ action: "settings", leadMins: $("lm").value }).then(function (r) { Q.toast(r.ok ? "Saved" : r.error); load(); }); };
+    $("rs").onclick = function () { if (!confirm("Reset the whole demo diary?")) return; post({ action: "reset" }).then(function (r) { Q.toast(r.ok ? "Fresh demo ready" : r.error); load(); }); };
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

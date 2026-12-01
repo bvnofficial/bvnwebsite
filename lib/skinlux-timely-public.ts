@@ -15,7 +15,7 @@ export const TIMELY_LOCATION: Record<string, string> = { booragoon: "24867", lee
 // Injectables: never show names or prices from the booking page (AHPRA, TGA).
 export const INJECTABLE_RE = /rejuran|polynucleotide|cosmetic (injection|treatment)|filler|wrinkle|anti.?wrinkle|botox|dysport|xeomin|relaxer|lip|skin booster|profhilo|bio.?stimulat/i;
 
-type Svc = { id: string; name: string; mins: number; price: string; injectable: boolean; deposit: number };
+export type Svc = { id: string; name: string; mins: number; price: string; injectable: boolean; deposit: number };
 
 class Jar {
   m = new Map<string, string>();
@@ -107,8 +107,12 @@ const SYN: [RegExp, string][] = [
   [/^\s*(a\s+)?(chemical\s+|skin\s+)?peels?\s*$/i, "resurfacing peel led"], [/peel/i, "peel"], [/hifu|ultherapy|double chin/i, "hifu"], [/^\s*(a\s+|free\s+|skin\s+)*consult(ation)?\s*$/i, "advanced skin consultation treatment"], [/consult/i, "consultation"], [/bright/i, "bright tight"], [/dermaplan/i, "dermaplaning"],
 ];
 
-export function matchService(list: Svc[], text: string): { best: Svc | null; others: Svc[] } {
+export function matchService<T extends Svc>(list: T[], text: string): { best: T | null; others: T[] } {
   const q = text.toLowerCase();
+  // the exact menu name (HQ and the booking demo pass it as written) wins outright
+  const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const exact = list.find((s) => norm(s.name) === norm(text));
+  if (exact) return { best: exact, others: [] };
   if (INJECTABLE_RE.test(q) || /inject|nurse consult/i.test(q)) {
     const consult = list.find((s) => /cosmetic treatment consultation/i.test(s.name)) || null;
     return { best: consult, others: [] };
