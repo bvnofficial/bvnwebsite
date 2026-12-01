@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
 import { storeConfigured } from "@/lib/skinlux-store";
 import {
-  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, findService, findSlots, loadState, mutate, nextOpen, publicView, resetDemo, update, ampm,
+  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, findService, findSlots, loadState, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo,
 } from "@/lib/skinlux-demobook";
 
 /**
@@ -42,6 +42,24 @@ export async function GET(req: NextRequest) {
       for (const t of times) { if (byStart[t.start]) byStart[t.start].more++; else byStart[t.start] = { start: t.start, staff: t.staff, name: name(t.staff), more: 0 }; }
       const next = nextOpen(st, clinic, svc, date, 6, staff).map((d) => ({ date: d.date, n: d.times.length }));
       return out(200, { ok: true, date, service: svc, times: Object.values(byStart), next });
+    }
+    if (view === "plan") {
+      // the next 4 weeks at a glance: free times per day (any or one therapist), and each therapist's next free time
+      const clinic = u.get("clinic") as DClinic;
+      if (!CLINICS.includes(clinic)) return out(400, { ok: false, error: "Pick a clinic" });
+      const svc = findService(st, str(u.get("service"))).best;
+      if (!svc) return out(400, { ok: false, error: "Pick a treatment" });
+      const staff = str(u.get("staff"), 20), t0 = dayFrom("");
+      const days: { date: string; n: number; am: number; pm: number }[] = [];
+      for (let i = 0; i < 28; i++) {
+        const d = addDays(t0, i), list = findSlots(st, clinic, svc, d, staff);
+        days.push({ date: d, n: list.length, am: list.filter((x) => x.start < "12:00").length, pm: list.filter((x) => x.start >= "12:00").length });
+      }
+      const team = st.staff.filter((p) => p.days[clinic].length && canDo(p, svc)).map((p) => {
+        const nx = nextOpen(st, clinic, svc, t0, 1, p.id)[0];
+        return { id: p.id, name: p.name, role: p.role, color: p.color, next: nx ? { date: nx.date, time: nx.times[0].start } : null };
+      });
+      return out(200, { ok: true, days, team });
     }
     if (view === "all") {
       if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
