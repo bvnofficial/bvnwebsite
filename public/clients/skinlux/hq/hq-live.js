@@ -11,7 +11,8 @@
     b.textContent = text;
     document.body.insertBefore(b, document.body.firstChild);
   }
-  function load() { var s = document.createElement("script"); s.src = HQ; document.body.appendChild(s); }
+  function done() { setTimeout(function () { if (window.slLoaded) window.slLoaded(); }, 250); }
+  function load() { var s = document.createElement("script"); s.src = HQ; s.onload = done; s.onerror = done; document.body.appendChild(s); }
   function liveOverview() {
     // The numbers panel on the overview is sample data in the demo. In live mode it
     // makes way for a note until Timely and the workflow numbers are connected.
