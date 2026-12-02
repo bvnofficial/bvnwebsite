@@ -221,7 +221,7 @@
       if(dview==="list"){d.list.forEach(function(a){box.appendChild(row(a))});return}
       grid(d,row,box)});
   }
-  // Day view: a time grid like Timely's calendar. Tap a booking to see it and mark it.
+  // Day view: a time grid of the day. Tap a booking to see it and mark it.
   function grid(d,row,box){
     var toM=function(t){var p=t.split(":");return +p[0]*60+ +p[1]},hm=function(m){return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)};
     var lab=function(m){var h=Math.floor(m/60);return (h%12||12)+(h<12?"am":"pm")};
