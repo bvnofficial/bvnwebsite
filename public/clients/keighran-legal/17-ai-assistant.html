@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assistant | Keighran demo</title><link rel="stylesheet" href="assets/app.css"><script src="assets/app.js"></script>
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.mail{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fff}
+.mail:hover{border-color:var(--gold2)}.mail.sel{border-color:var(--gold);box-shadow:0 0 0 2px #F5EAD6}
+.mail .f{font-weight:600}.mail .s{font-size:13px;margin:2px 0}.mail small{color:var(--muted)}
+.mail .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.mail.done{opacity:.55}
+.box{background:#FBF9F4;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;line-height:1.55}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-family:var(--sans)}
+.orig{white-space:pre-wrap;font-size:13px;color:#333}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ins{background:#E3F1E8;color:#1F5C38;text-decoration:none;padding:0 2px}
+del{background:#F6E3DF;color:var(--bad);padding:0 2px}
+.clause{line-height:1.7;font-size:14px}
+.safe li{margin-bottom:10px;line-height:1.55}
+.phase{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin-bottom:14px}
+.phase b{font-family:var(--serif);font-size:16px}
+.urg{color:var(--bad);font-weight:700}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="note"><b>How this works:</b> each person's assistant reads their Outlook mail and calendar inside the firm's own Microsoft 365. It sorts, summarises and drafts. <b>Nothing is sent or booked until that person approves it in Outlook.</b> Duane also gets one view of everyone's key dates and urgent items.</div>
+  <div class="tabs">
+    <button class="tab on" data-p="inbox">1. Personal assistant</button>
+    <button class="tab" data-p="over">2. Duane's overview</button>
+    <button class="tab" data-p="prec">3. Precedents assistant (later phase)</button>
+    <button class="tab" data-p="safe">4. Data and privilege</button>
+  </div>
+
+  <!-- 1. Personal assistant -->
+  <div class="pane on" id="p-inbox">
+    <div class="who" id="who"></div>
+    <div class="grid g12">
+      <div class="card"><h3 id="inboxTitle">This morning</h3><div id="list"></div></div>
+      <div class="card" id="detail"><div class="muted">Pick an email on the left.</div></div>
+    </div>
+  </div>
+
+  <!-- 2. Duane's overview -->
+  <div class="pane" id="p-over">
+    <div class="grid g4" id="kpis"></div>
+    <div class="card mt">
+      <div class="row" style="justify-content:space-between"><h3>Key dates and urgent items, whole team</h3>
+        <div class="row" style="width:auto"><select id="fWho" style="width:auto"><option value="">Everyone</option></select>
+        <select id="fDays" style="width:auto"><option value="7">Next 7 days</option><option value="14" selected>Next 14 days</option><option value="45">Next 45 days</option></select></div></div>
+      <table><thead><tr><th>Due</th><th>What</th><th>Matter</th><th>Who</th><th>Found in</th><th>Status</th></tr></thead><tbody id="dates"></tbody></table>
+    </div>
+    <div class="card mt"><h3>Morning summary for Duane</h3><div id="brief" class="box" style="margin:0"></div></div>
+  </div>
+
+  <!-- 3. Precedents -->
+  <div class="pane" id="p-prec">
+    <div class="note">Later phase. The assistant reads only the precedents the firm chooses (hotels first). When an operator's draft comes in, it compares each clause with the firm's precedent and suggests a markup for the lawyer to review. It never sends anything.</div>
+    <div class="grid g12">
+      <div class="card"><h3>Operator's draft</h3>
+        <label>Hotel management agreement, incoming draft</label>
+        <select id="cl"></select>
+        <div class="box"><h4>Firm precedent position</h4><div id="pos"></div></div>
+      </div>
+      <div class="card"><h3>Suggested markup</h3><div id="mark" class="clause"></div>
+        <div class="box"><h4>Why</h4><div id="why"></div></div>
+        <div class="row"><button class="btn pri" onclick="toast('Markup saved to the matter folder for the lawyer to review')">Send to lawyer for review</button><button class="btn" onclick="toast('Suggestion dismissed')">Dismiss</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Safe -->
+  <div class="pane" id="p-safe">
+    <div class="grid g2">
+      <div class="card"><h3>How the firm's data is protected</h3><ol class="safe">
+        <li><b>It never sends.</b> It has no permission to send email. It saves drafts in Outlook and the person presses Send.</li>
+        <li><b>Only the mailboxes you choose.</b> Your IT admin grants access to named mailboxes only, starting with a pilot group.</li>
+        <li><b>Your tenant, your Azure account, in Australia.</b> It runs inside your own Microsoft 365 and Azure, with the AI processed in Australia East. Nothing is stored on my systems.</li>
+        <li><b>Not used for training.</b> Your emails are not used to train any AI model.</li>
+        <li><b>Off in one click.</b> IT can remove its access at any time, and every action is logged in your tenant.</li>
+        <li><b>No link to LEAP.</b> Clio can be added later if you want it.</li>
+      </ol></div>
+      <div class="card"><h3>Suggested phases</h3>
+        <div class="phase"><b>Phase 1: pilot</b><br>Duane and Cindy. Inbox sorting, draft replies, suggested calendar entries, and Duane's overview.</div>
+        <div class="phase"><b>Phase 2: whole team</b><br>Each lawyer gets their own assistant and rules. Duane's overview covers everyone.</div>
+        <div class="phase"><b>Phase 3: precedents</b><br>Hotels first. Suggested markups against the firm's own precedents.</div>
+        <div class="phase"><b>Phase 4: Clio</b><br>When the firm moves to Clio.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+shell("17","AI assistant for every team member","A sample of the assistant Cindy described: it reads each person's email and calendar, sorts what matters, drafts replies and calendar entries for them to approve, and gives Duane one view of the whole team's key dates.","inbox overload, missed dates, Duane as the bottleneck");
+
+const PEOPLE={
+ Duane:{title:"Duane, this morning",mails:[
+  {id:1,from:"Priya Natarajan, Harbourline Hotel Advisory",subj:"Introduction: buyer for a Byron Bay hotel",time:"7:42am",pri:"urgent",cat:"New enquiry",
+   body:"Hi Duane,\nI'd like to introduce Marcus Chen of Lumen Hospitality Group. They're looking at acquiring a 96 key hotel in Byron Bay and need advice on the contract and the management agreement. They'd like to speak this week if possible.\nRegards, Priya",
+   sum:"Referral from a hotel agent. Buyer wants advice on a hotel purchase and management agreement, and asks to talk this week.",
+   draft:"Hi Priya,\n\nThank you for thinking of us, much appreciated.\n\nMarcus, it's good to meet you. I'd be glad to talk through the Byron Bay acquisition. Would Thursday at 2pm or Friday at 10am suit you for a 30 minute call?\n\nKind regards,\nDuane",
+   cal:"Tentative: call with Marcus Chen (Lumen Hospitality), Fri 10:00am, 30 min",
+   extra:"Logged as a new enquiry with Priya as the referrer. Caitlin is copied so it goes into the pipeline."},
+  {id:2,from:"Tom Becker, Becker Lawyers",subj:"RE: Ocean Street Hotel, HMA novation markup",time:"7:15am",pri:"date",cat:"Matter",
+   body:"Duane,\nAttached is our client's markup of the novation deed. We need comments by 5pm Friday 4 December to keep the exchange date.\nTom",
+   sum:"Other side's markup of the novation deed. Comments due 5pm Friday 4 Dec to hold the exchange date.",
+   draft:"Hi Tom,\n\nThanks, received. We'll come back to you with comments by 5pm Friday.\n\nRegards,\nDuane",
+   cal:"Key date: comments on novation deed due, Fri 4 Dec, 5:00pm (Ocean Street Hotel)",
+   extra:"Added to Duane's overview as a key date. Suggest Georgia reviews first."},
+  {id:3,from:"Sarah Whitlock, Ironbark Property Trust",subj:"Can we move settlement?",time:"6:58am",pri:"urgent",cat:"Client",
+   body:"Hi Duane, our lender has asked whether settlement on Lot 14 can move from 11 December to 18 December. Is that possible and is there any cost to us?\nSarah",
+   sum:"Client asks to move settlement on Lot 14 from 11 Dec to 18 Dec, and whether it costs anything.",
+   draft:"Hi Sarah,\n\nThanks for letting me know. Moving settlement needs the vendor's agreement, and they may ask for interest or a fee for the delay. I'll ask the vendor's solicitor today and let you know their answer by tomorrow.\n\nKind regards,\nDuane",
+   cal:"Reminder: follow up the vendor's solicitor on the Lot 14 settlement date, today 3:00pm",
+   extra:"Flagged as urgent: settlement is in 8 days."},
+  {id:4,from:"Cindy Fuller",subj:"New starter on Monday",time:"6:30am",pri:"fyi",cat:"Internal",
+   body:"Hi, just a reminder the new paralegal starts Monday 7 December. Could you do a 15 minute welcome at 9:30?",
+   sum:"New paralegal starts Monday 7 Dec. Cindy asks for a 15 minute welcome at 9:30am.",
+   draft:"Yes, I'll be there at 9:30. Thanks Cindy.",
+   cal:"Tentative: welcome new paralegal, Mon 7 Dec, 9:30am, 15 min",extra:""},
+  {id:5,from:"Property Council newsletter",subj:"This week in property",time:"5:00am",pri:"low",cat:"Newsletter",
+   body:"Weekly news roundup.",sum:"Newsletter. No action needed.",draft:"",cal:"",extra:"Moved to Read later."}
+ ]},
+ Cindy:{title:"Cindy, this morning",mails:[
+  {id:11,from:"Insurance broker",subj:"Professional indemnity renewal",time:"8:05am",pri:"date",cat:"Operations",
+   body:"Hi Cindy, the firm's PI renewal is due 31 December. Please send the completed proposal form by 15 December.",
+   sum:"PI insurance renewal. Proposal form due 15 Dec, policy renews 31 Dec.",
+   draft:"Hi, thanks for the reminder. I'll send the completed proposal form by 15 December.\n\nKind regards,\nCindy",
+   cal:"Key date: PI proposal form due, Tue 15 Dec",extra:"Added to Duane's overview."},
+  {id:12,from:"Caitlin",subj:"Two new enquiries from yesterday",time:"7:50am",pri:"fyi",cat:"Internal",
+   body:"Hi Cindy, I've logged two new enquiries from Duane's calls yesterday. Both need a capability statement.",
+   sum:"Caitlin logged two new enquiries. Both need a capability statement.",
+   draft:"Thanks Caitlin. I'll send both capability statements today.",cal:"",extra:""},
+  {id:13,from:"Coastrek team",subj:"Training walk this Saturday",time:"7:10am",pri:"low",cat:"Personal",
+   body:"Training walk Saturday 7am, Manly.",sum:"Coastrek training walk, Saturday 7am at Manly.",draft:"",cal:"Tentative: Coastrek training walk, Sat 7:00am",extra:""}
+ ]},
+ Georgia:{title:"Georgia, this morning",mails:[
+  {id:21,from:"Operator legal team, Coastline Hotels",subj:"Revised HMA for the Ocean Street Hotel",time:"8:20am",pri:"date",cat:"Matter",
+   body:"Please find attached our revised hotel management agreement. We'd appreciate comments within 5 business days.",
+   sum:"Revised hotel management agreement from the operator. Comments asked for within 5 business days (by Thu 10 Dec).",
+   draft:"Thanks, received. We'll review and come back to you by Thursday 10 December.\n\nRegards,\nGeorgia",
+   cal:"Key date: HMA comments due, Thu 10 Dec",extra:"The precedents assistant can compare this draft with the firm's hotel precedent (see tab 3)."}
+ ]}
+};
+let who="Duane",sel=null;
+const P={urgent:["bad","Urgent"],date:["warn","Has a date"],fyi:["","FYI"],low:["","Low"]};
+
+function renderWho(){$("#who").innerHTML=Object.keys(PEOPLE).map(p=>`<button class="tab ${p===who?"on":""}" onclick="pick('${p}')">${p}'s assistant</button>`).join("")}
+function pick(p){who=p;sel=null;renderWho();renderList();$("#detail").innerHTML='<div class="muted">Pick an email on the left.</div>'}
+function renderList(){
+ $("#inboxTitle").textContent=PEOPLE[who].title;
+ $("#list").innerHTML=PEOPLE[who].mails.map(m=>`<div class="mail ${sel===m.id?"sel":""} ${m.done?"done":""}" onclick="openM(${m.id})"><div class="row" style="justify-content:space-between"><span class="f">${m.from}</span><small>${m.time}</small></div><div class="s">${m.subj}</div><div class="tags"><span class="pill ${P[m.pri][0]}">${P[m.pri][1]}</span><span class="pill gold">${m.cat}</span>${m.done?'<span class="pill good">Done</span>':""}</div></div>`).join("");
+}
+function openM(id){
+ sel=id;renderList();const m=PEOPLE[who].mails.find(x=>x.id===id);
+ $("#detail").innerHTML=`<h3>${m.subj}</h3><div class="muted">From ${m.from}, ${m.time}</div>
+ <div class="box"><h4>Summary</h4>${m.sum}</div>
+ ${m.extra?`<div class="box"><h4>What the assistant did</h4>${m.extra}</div>`:""}
+ ${m.draft?`<div class="box"><h4>Suggested reply (draft only)</h4><textarea id="dr" style="min-height:150px">${m.draft}</textarea></div>
+ <div class="row"><button class="btn pri" onclick="approve(${m.id})">Approve: save to Outlook drafts</button><button class="btn" onclick="toast('Edit the text above, then approve')">Edit</button><button class="btn" onclick="dismiss(${m.id})">Dismiss</button></div>`:'<div class="box"><h4>Suggested reply</h4>No reply needed.</div>'}
+ ${m.cal?`<div class="box"><h4>Suggested calendar entry</h4>${m.cal}<div class="row mt"><button class="btn dark" onclick="toast('Added to Outlook as tentative. Change it any time.')">Add as tentative</button><button class="btn" onclick="toast('Calendar suggestion dismissed')">Skip</button></div></div>`:""}
+ <details class="mt"><summary class="muted" style="cursor:pointer">Show original email</summary><div class="box orig">${m.body}</div></details>`;
+}
+function approve(id){const m=PEOPLE[who].mails.find(x=>x.id===id);m.done=true;renderList();toast(`Saved to ${who}'s Outlook drafts. Nothing has been sent.`)}
+function dismiss(id){const m=PEOPLE[who].mails.find(x=>x.id===id);m.done=true;renderList();toast("Dismissed")}
+
+// Overview
+const T=new Date(2026,11,3);
+const D=(d,mo=11,y=2026)=>new Date(y,mo,d);
+const DATES=[
+ {d:D(4),what:"Comments on novation deed due 5pm",matter:"Ocean Street Hotel",who:"Duane",src:"Email, Becker Lawyers",st:"Not started"},
+ {d:D(7),what:"Welcome new paralegal 9:30am",matter:"Internal",who:"Duane",src:"Email, Cindy",st:"Booked"},
+ {d:D(8),what:"Exchange of contracts",matter:"Bluegum Hospitality, Port Macquarie",who:"Meri",src:"Calendar",st:"On track"},
+ {d:D(10),what:"HMA comments due",matter:"Ocean Street Hotel",who:"Georgia",src:"Email, Coastline Hotels",st:"Not started"},
+ {d:D(11),what:"Settlement (client asking to move to 18 Dec)",matter:"Ironbark Property Trust, Lot 14",who:"Duane",src:"Email, client",st:"At risk"},
+ {d:D(14),what:"Payment claim response due (SOPA)",matter:"Northgate Builders",who:"John",src:"Email, other side",st:"Drafting"},
+ {d:D(15),what:"PI insurance proposal form due",matter:"Firm",who:"Cindy",src:"Email, broker",st:"Not started"},
+ {d:D(18),what:"Sunset date notice period starts",matter:"Kestrel Apartments, Lot 9",who:"Meri",src:"Calendar",st:"On track"},
+ {d:D(22),what:"Board resolution needed from client",matter:"Bluegum Hospitality",who:"Georgia",src:"Email, client",st:"Waiting on client"},
+ {d:D(31),what:"PI insurance renews",matter:"Firm",who:"Cindy",src:"Email, broker",st:"On track"},
+ {d:D(8,0,2027),what:"Lease option exercise window closes",matter:"Harbour Lane retail lease",who:"John",src:"Email, client",st:"On track"}
+];
+const days=d=>Math.round((d-T)/864e5);
+const stP=s=>s==="At risk"?"bad":s==="Not started"?"warn":s==="Waiting on client"?"warn":"good";
+function renderOver(){
+ const w=$("#fWho").value,n=+$("#fDays").value;
+ const rows=DATES.filter(x=>(!w||x.who===w)&&days(x.d)>=0&&days(x.d)<=n).sort((a,b)=>a.d-b.d);
+ $("#dates").innerHTML=rows.map(x=>{const k=days(x.d);return `<tr><td><b>${x.d.toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})}</b><br><small class="${k<=2?"urg":"muted"}">${k===1?"tomorrow":"in "+k+" days"}</small></td><td>${x.what}</td><td>${x.matter}</td><td>${x.who}</td><td class="muted">${x.src}</td><td><span class="pill ${stP(x.st)}">${x.st}</span></td></tr>`}).join("")||'<tr><td colspan="6" class="muted">Nothing in this window.</td></tr>';
+ const all7=DATES.filter(x=>days(x.d)<=7);
+ $("#kpis").innerHTML=[["Due in 7 days",all7.length,""],["At risk",DATES.filter(x=>x.st==="At risk").length,"bad"],["Not started",DATES.filter(x=>x.st==="Not started"&&days(x.d)<=14).length,"bad"],["Urgent emails today",2,""]].map(([l,v,c])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${c}">${c?"needs attention":"across the team"}</div></div>`).join("");
+}
+$("#brief").innerHTML=`<b>Good morning Duane. Three things need you today:</b><ol style="margin:8px 0 0;padding-left:18px;line-height:1.7">
+<li><b>Ironbark, Lot 14:</b> client wants settlement moved from 11 to 18 Dec. Draft reply ready for you to approve.</li>
+<li><b>Ocean Street Hotel:</b> novation deed comments due 5pm tomorrow and not started. Georgia also has the HMA due 10 Dec.</li>
+<li><b>New referral:</b> Priya at Harbourline introduced a Byron Bay hotel buyer. Draft reply offers Thursday or Friday.</li></ol>
+<div class="mt muted">Also this week: Bluegum exchange on 8 Dec (Meri, on track). New paralegal starts Monday.</div>`;
+["Duane","Cindy","Georgia","Meri","John"].forEach(p=>$("#fWho").insertAdjacentHTML("beforeend",`<option>${p}</option>`));
+$("#fWho").onchange=renderOver;$("#fDays").onchange=renderOver;
+
+// Precedents
+const CL=[
+ {n:"Clause 14.2, Termination for poor performance",pos:"Owner can terminate if the hotel fails the performance test in 2 consecutive years. Operator cure right limited to one payment, once in the term.",
+  mark:"The Owner may terminate this Agreement if the Hotel fails the Performance Test in <del>three</del> <ins>two</ins> consecutive Operating Years, <del>provided that the Operator may avoid termination by paying the shortfall in each such year</del> <ins>provided that the Operator may avoid termination by paying the shortfall on one occasion only during the Term</ins>.",
+  why:"Operator's draft needs three failed years and gives an unlimited cure right. The firm's hotel precedent sets two years and one cure payment over the term."},
+ {n:"Clause 9.4, Key money repayment",pos:"Key money is written down evenly over the initial term. No repayment if the owner terminates for operator default.",
+  mark:"If this Agreement is terminated before the expiry of the Initial Term, the Owner must repay the unamortised portion of the Key Money<ins>, calculated on a straight line basis over the Initial Term, except where the Agreement is terminated by the Owner for the Operator's default</ins>.",
+  why:"The draft makes the owner repay key money on any early termination, including the operator's own default."},
+ {n:"Clause 21.1, Sale of the hotel",pos:"Owner can sell with the agreement novated to the buyer. Operator consent not to be unreasonably withheld. No right of first refusal for the operator.",
+  mark:"The Owner must not sell the Hotel without the Operator's <del>prior written consent, which the Operator may give or withhold in its absolute discretion</del> <ins>prior written consent, which must not be unreasonably withheld or delayed</ins>. <del>The Operator has a right of first refusal on any sale.</del>",
+  why:"Absolute discretion consent and a first refusal right would limit the owner's exit. The precedent removes both."}
+];
+$("#cl").innerHTML=CL.map((c,i)=>`<option value="${i}">${c.n}</option>`).join("");
+function renderCl(){const c=CL[+$("#cl").value];$("#pos").textContent=c.pos;$("#mark").innerHTML=c.mark;$("#why").textContent=c.why}
+$("#cl").onchange=renderCl;
+
+$$(".tab[data-p]").forEach(b=>b.onclick=()=>{$$(".tab[data-p]").forEach(x=>x.classList.toggle("on",x===b));$$(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.p))});
+renderWho();renderList();openM(1);renderOver();renderCl();
+</script>
+</body></html>
