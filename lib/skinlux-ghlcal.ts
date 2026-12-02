@@ -17,7 +17,7 @@ type J = Record<string, any>;
 const BUILT_IN: Record<string, string> = {
   "sharon|booragoon": "oK1bwOwExvezUC91T5gk", "jellie|booragoon": "EwP12yReLsu3X6YANNPD", "jellie|leederville": "1x2kbS9R36NpC5SISbYH",
   "shakira|booragoon": "57Y77947b4jqhgHU4j8D", "shakira|leederville": "KmDi1Pge6PBTas9w6H5s", "maria|booragoon": "paJRb0mslTXZfwudujpl",
-  "maria|leederville": "ZAWrRq5FdiJ2PHcR6FqE", "leo|booragoon": "Dfxfbar7bkZm4ZOp6wgN",
+  "maria|leederville": "ZAWrRq5FdiJ2PHcR6FqE", "leo|booragoon": "Dfxfbar7bkZm4ZOp6wgN", "sharon|leederville": "I0A4OlsOcRI7J2vjuZqr",
 };
 export function calendars(): Record<string, string> {
   try { const e = process.env.SKINLUX_GHL_CALENDARS; if (e) return { ...BUILT_IN, ...JSON.parse(e) }; } catch { /* bad env: use built in */ }
