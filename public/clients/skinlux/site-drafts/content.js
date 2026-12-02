@@ -23,11 +23,18 @@ window.SL = {
   ],
   closure: "Both clinics close 20 Dec to 5 Jan and open again Wednesday 6 January.",
   team: [
-    { name: "Jellie", role: "Founder and Advanced Skin Therapist" },
-    { name: "Nurse Leo", role: "Registered Nurse, Cosmetic Injector" },
-    { name: "Nurse Maria", role: "Registered Nurse" },
-    { name: "Sharon", role: "Advanced Skin Therapist" },
-    { name: "Shakira", role: "Advanced Skin Therapist" }
+    { name: "Jellie", role: "Founder and Director", img: "media/jellie.jpg", line: "Passionate about skin health since her teens. Her favourites are Rejuran and regular skin needling for smooth, strong skin." },
+    { name: "Leo", role: "Registered Nurse and Cosmetic Injector", img: "media/leo.jpg", line: "Loves helping busy people look refreshed and rested, with collagen boosting treatments and wrinkle relaxers." },
+    { name: "Narelle", role: "Dermal Therapist", img: "media/narelle.jpg", line: "Over 20 years in the industry and 8 at Skinlux. Her favourites are peels, Nano Fractional RF, needling, HIFU and Diamond Polar." },
+    { name: "Kirsty", role: "Dermal Therapist", img: "media/kirsty.jpg", line: "Fractional RF is her go to: safe for all skin types, with clear results on texture." }
+  ],
+  reviews: [
+    { n: "Claudia B.", t: "Very friendly, caring and flexible. I appreciate their honesty and level of knowledge. Their store can get busy, yet they always look relaxed and willing to help." },
+    { n: "Claire B.", t: "I was given great consultation and guidance as I prepared for my wedding, and had a beautiful, glowing complexion on the day. The Diamond Polar RF effects last months!" },
+    { n: "Ally", t: "I have been coming here for years for various IPL treatments. Everyone is always so welcoming, knowledgeable and respectful, and makes the process a breeze." },
+    { n: "Danniell S.", t: "I had the best facial of my life at Skinlux. I walked in with tired, dry skin and came out fresh as a daisy and relaxed as well." },
+    { n: "Rachel", t: "I love how the ladies have personal experience with the treatments offered. It gives me confidence in my treatment choices." },
+    { n: "Sorelle M.", t: "A regular since 2019. What I appreciate most is the consistency of excellent service, attention to detail and the care in every treatment." }
   ],
   offers: [
     { id: "hifu", name: "Double chin HIFU", from: "$174", line: "Lift and tighten under the chin in one session. No needles, no downtime." },

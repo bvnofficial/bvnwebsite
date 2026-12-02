@@ -32,15 +32,15 @@ a.d:hover{transform:translateY(-8px);box-shadow:0 40px 70px -35px rgba(43,36,32,
 <div class="w">
   <div class="logo">SKINLUX<small>FACE &amp; BODY</small></div>
   <h1>Five website <em>drafts</em></h1>
-  <p class="l">Every draft follows the same page order: offer bar, centred logo, a big hero, device strip, about, founder, concerns, consultations, offers, treatments, shop, technology and both clinics. Each draft has its own colours, type and a moving hero. Real clinic photos drop straight into the image spaces.</p>
+  <p class="l">Every draft follows the same page order: offer bar, centred logo, a big hero, device strip, about, founder, concerns, consultations, offers, treatments, shop, technology and both clinics. All five use Skinlux's own clinic photos, a hero film cut from them, the real team, client reviews, the Skincare Doctor range from the online shop and the live chat. Each has its own colours, type and hero effect.</p>
   <div class="grid" id="g"></div>
 </div>
 <script>
-var D=[["1-atelier","Atelier","Cream, espresso and gold. Light follows your cursor across the hero.",["#F7F2EC","#2B2420","#B8925A"]],
-["2-noir","Noir","Dark and dramatic. A slow aurora of gold and rose behind the headline.",["#110d0b","#D9B27A","#e6a99a"]],
+var D=[["1-atelier","Atelier","Cream, espresso and gold. Warm light follows your cursor over the hero film.",["#F7F2EC","#2B2420","#B8925A"]],
+["2-noir","Noir","Dark and dramatic. A slow gold and rose glow drifts over the hero film.",["#110d0b","#D9B27A","#e6a99a"]],
 ["3-blush","Blush","Soft blush. Includes a face map you tap to see the treatments for each area.",["#F6EDE6","#B5735F","#E8C9BD"]],
-["4-classic","Classic","Quiet luxury. Warm grey, fine serif, rotating hero scenes.",["#F5F3F0","#3a3633","#9C8467"]],
-["5-sage","Sage","Calm sage and linen. The hero ripples like water, plus a downtime planner.",["#F4F2EC","#28302A","#7B8B6F"]]];
+["4-classic","Classic","Quiet luxury. Warm grey, fine serif and a soft light sweep.",["#F5F3F0","#3a3633","#9C8467"]],
+["5-sage","Sage","Calm sage and linen. Touch the hero and it ripples like water, plus a downtime planner.",["#F4F2EC","#28302A","#7B8B6F"]]];
 document.getElementById("g").innerHTML=D.map(function(d,i){return'<a class="d" href="'+d[0]+'.html"><div class="pv"><iframe src="'+d[0]+'.html" loading="lazy" tabindex="-1" title="'+d[1]+' preview"></iframe></div><div class="bd"><span>Draft '+(i+1)+'</span><b>'+d[1]+'</b><p>'+d[2]+'</p><div class="sw">'+d[3].map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+'</div></div></a>'}).join("");
 </script>
 </body>

@@ -30,6 +30,8 @@
 .hero .tabs button.on:after{animation:prog 6s linear forwards}
 @keyframes prog{to{transform:scaleX(1)}}
 @media(max-width:700px){.hero .tabs{display:none}}
+.sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,250,242,.16) 50%,transparent 65%);background-size:250% 100%;animation:sw 9s ease-in-out infinite}
+@keyframes sw{from{background-position:150% 0}to{background-position:-100% 0}}
 </style>
 </head>
 <body>
@@ -38,15 +40,7 @@
 window.SITE={n:4,name:"Classic",
   headline:"Perth's skin clinic for <em>lifted, clear</em> and calm skin.",
   hero:function(el){
-    var names=["HIFU","CARBON LASER","IPL"],arts=["art-b","art-a","art-c"];
-    el.innerHTML=names.map(function(n,i){return'<div class="scene'+(i?"":" on")+'"><div class="k grain '+arts[i]+'"><svg class="profile" viewBox="0 0 300 400" aria-hidden="true"><path d="M180 20 C120 20 92 70 96 130 C98 150 88 160 78 178 C70 192 80 196 92 198 C90 212 94 222 100 226 C96 236 100 244 110 246 C108 262 116 276 140 278 C160 280 172 290 176 310 C180 336 176 370 168 400"/></svg></div></div>'}).join("");
-    var tabs=document.createElement("div");tabs.className="tabs";
-    tabs.innerHTML=names.map(function(n,i){return'<button'+(i?"":' class="on"')+'>'+n+'</button>'}).join("");
-    el.parentNode.appendChild(tabs);
-    var sc=el.querySelectorAll(".scene"),bt=tabs.querySelectorAll("button"),i=0,tm;
-    function go(n){i=n;sc.forEach(function(s,k){s.classList.toggle("on",k===i)});bt.forEach(function(b,k){b.classList.remove("on");void b.offsetWidth;if(k===i)b.classList.add("on")})}
-    function auto(){clearInterval(tm);if(!SLh.calm())tm=setInterval(function(){go((i+1)%sc.length)},6000)}
-    bt.forEach(function(b,k){b.onclick=function(){go(k);auto()}});auto();
+    var l=document.createElement("div");l.className="sweep";el.appendChild(l);
   }};
 </script>
 <script src="site.js"></script>

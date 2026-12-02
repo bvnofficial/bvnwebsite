@@ -26,7 +26,6 @@
 window.SITE={n:1,name:"Atelier",
   headline:"Skin that looks rested, <em>never</em> overdone.",
   hero:function(el){
-    el.className+=" grain art-a";
     var cv=document.createElement("canvas");cv.id="glow";el.appendChild(cv);
     var g=cv.getContext("2d"),W,H,P=[],mx=.6,my=.35;
     function sz(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=el.clientWidth*d;H=cv.height=el.clientHeight*d}
@@ -35,7 +34,7 @@ window.SITE={n:1,name:"Atelier",
     for(var i=0;i<120;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.4,v:Math.random()*.0009+.0002,a:Math.random()*6.3});
     var lx=mx,ly=my;
     (function draw(){g.clearRect(0,0,W,H);lx+=(mx-lx)*.06;ly+=(my-ly)*.06;
-      var gr=g.createRadialGradient(lx*W,ly*H,0,lx*W,ly*H,Math.max(W,H)*.55);gr.addColorStop(0,"rgba(255,246,232,.55)");gr.addColorStop(1,"rgba(255,246,232,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
+      var gr=g.createRadialGradient(lx*W,ly*H,0,lx*W,ly*H,Math.max(W,H)*.55);gr.addColorStop(0,"rgba(255,240,215,.30)");gr.addColorStop(1,"rgba(255,246,232,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
       P.forEach(function(p){p.y-=p.v;p.a+=.012;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
         var dx=p.x-lx,dy=p.y-ly,d=Math.sqrt(dx*dx+dy*dy),boost=Math.max(0,.25-d)*4;
         g.beginPath();g.arc((p.x+Math.sin(p.a)*.01)*W,p.y*H,p.r*(1+boost)*(W/900),0,6.3);g.fillStyle="rgba(255,248,236,"+(.25+.3*Math.sin(p.a*2)+boost*.4)+")";g.fill()});
