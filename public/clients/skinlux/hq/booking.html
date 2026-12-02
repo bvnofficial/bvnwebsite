@@ -30,6 +30,9 @@
   .cal .off{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#f6f3f0,#f6f3f0 6px,#efebe6 6px,#efebe6 12px)}
   .appt{position:absolute;left:4px;right:4px;border-radius:9px;padding:4px 7px;font-size:11.5px;line-height:1.25;color:#fff;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)}
   .appt b{display:block;font-size:12px}
+  .appt.dragging{z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:.92;cursor:grabbing}
+  .appt.saving{opacity:.6}
+  .dragtip{position:fixed;z-index:99;background:#2b2420;color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;pointer-events:none}
   .appt.pending{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 6px,transparent 6px 12px)}
   .appt.cancelled,.appt.noshow{opacity:.35;text-decoration:line-through}
   .appt.done{filter:saturate(.45)}
@@ -153,7 +156,7 @@
         if (day === todayStr()) { var nm = toMin(new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16)); if (nm > START && nm < END) h += '<div class="now" style="top:' + (nm - START) * PX + 'px"></div>'; }
         h += "</div>";
       });
-      h += "</div><p class=\"sub\" style=\"margin-top:8px\">Click an empty spot to book that person at that time. Striped bookings still owe their deposit. Grey areas are outside opening hours or the person's roster." + (S.gcal ? " Every booking here is also on that person's own GoHighLevel calendar; grey GoHighLevel blocks were added straight in GoHighLevel and block that time." : "") + "</p>";
+      h += "</div><p class=\"sub\" style=\"margin-top:8px\">Click an empty spot to book that person at that time. Drag a booking to move it to another time or person. Striped bookings still owe their deposit. Grey areas are outside opening hours or the person's roster." + (S.gcal ? " Every booking here is also on that person's own GoHighLevel calendar; grey GoHighLevel blocks were added straight in GoHighLevel and block that time." : "") + "</p>";
     }
     $("view").innerHTML = h;
     $("prev").onclick = function () { day = addD(day, -1); render(); };
@@ -162,13 +165,51 @@
     $("dpick").onchange = function (e) { if (e.target.value) { day = e.target.value; render(); } };
     $("nb").onclick = function () { draft = { date: day }; tab = "new"; render(); };
     [].forEach.call(document.querySelectorAll(".appt.ext"), function (el) { el.onclick = function (e) { e.stopPropagation(); }; });
-    [].forEach.call(document.querySelectorAll(".appt:not(.ext)"), function (el) { el.onclick = function (e) { e.stopPropagation(); openAppt(el.dataset.a); }; });
+    [].forEach.call(document.querySelectorAll(".appt:not(.ext)"), function (el) { el.onclick = function (e) { e.stopPropagation(); if (!el._moved) openAppt(el.dataset.a); }; dragMove(el); });
     [].forEach.call(document.querySelectorAll(".col"), function (col) {
       col.onclick = function (e) {
         var r = col.getBoundingClientRect(), m3 = Math.floor(((e.clientY - r.top) / PX + START) / 15) * 15;
         draft = { date: day, staff: col.dataset.staff, time: toHM(m3) }; tab = "new"; render();
       };
     });
+  }
+
+  /* Drag a booking to another time or person, like Timely. Snaps to 15 minutes; the server checks the person, room and machine are free. */
+  function dragMove(el) {
+    var a = S.appts.filter(function (x) { return x.id === el.dataset.a; })[0];
+    if (!a || !live(a) || a.status === "done") return;
+    el.style.touchAction = "none";
+    el.onpointerdown = function (e) {
+      if (e.button) return;
+      var y0 = e.clientY, x0 = e.clientX, top0 = parseFloat(el.style.top), drag = false, tip = null, target = el.parentNode, m = toMin(a.start);
+      el._moved = false;
+      var grab = e.clientY - el.getBoundingClientRect().top; // keep the spot you grabbed under the pointer
+      function mv(ev) {
+        if (!drag && Math.abs(ev.clientY - y0) + Math.abs(ev.clientX - x0) < 6) return;
+        if (!drag) { drag = true; el._moved = true; el.classList.add("dragging"); el.setPointerCapture(e.pointerId); tip = document.createElement("div"); tip.className = "dragtip"; document.body.appendChild(tip); }
+        var under = document.elementsFromPoint(ev.clientX, ev.clientY).filter(function (n) { return n.classList && n.classList.contains("col"); })[0];
+        if (under && under !== target) { target = under; target.appendChild(el); }
+        m = Math.max(START, Math.min(END - a.mins, Math.round(((ev.clientY - grab - target.getBoundingClientRect().top) / PX + START) / 15) * 15));
+        el.style.top = (m - START) * PX + "px";
+        tip.textContent = ampm(toHM(m)) + " with " + staff(target.dataset.staff).name;
+        tip.style.left = ev.clientX + 14 + "px"; tip.style.top = ev.clientY + 14 + "px";
+      }
+      function up() {
+        document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+        if (!drag) return;
+        if (tip) tip.remove();
+        el.classList.remove("dragging");
+        var to = toHM(m), who = target.dataset.staff;
+        setTimeout(function () { el._moved = false; }, 50);
+        if (to === a.start && who === a.staff) { el.style.top = top0 + "px"; return; }
+        el.classList.add("saving");
+        post({ action: "update", id: a.id, time: to, staff: who, by: "Desk" }).then(function (d) {
+          if (!d.ok) { Q.toast(d.error || "Couldn't move it there"); render(); return; }
+          Q.toast("Moved " + cname(a) + " to " + ampm(to) + " with " + staff(who).name); load();
+        });
+      }
+      document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+    };
   }
 
   function openAppt(id) {
