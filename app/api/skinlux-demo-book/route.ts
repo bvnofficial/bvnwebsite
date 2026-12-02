@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
 import { storeConfigured } from "@/lib/skinlux-store";
 import {
-  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, findService, findSlots, loadState, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo,
+  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo,
 } from "@/lib/skinlux-demobook";
+import { calOn } from "@/lib/skinlux-ghlcal";
 
 /**
  * Skinlux Bookings DEMO (the booking platform offered as a Timely replacement).
@@ -63,7 +64,8 @@ export async function GET(req: NextRequest) {
     }
     if (view === "all") {
       if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
-      return out(200, { ok: true, state: st });
+      if (u.get("fresh")) await primeCalendars(true);
+      return out(200, { ok: true, state: { ...st, ext: externalEvents(st), gcal: calOn() } });
     }
   } catch (e) {
     return out(502, { ok: false, error: e instanceof Error ? e.message : "Couldn't load the diary" });

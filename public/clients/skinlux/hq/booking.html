@@ -147,10 +147,13 @@
             (a.src !== "sample" ? '<span class="tag">' + esc(SRC[a.src]) + "</span>" : a.deposit && !a.paid ? '<span class="tag">Deposit</span>' : "") +
             "<b>" + ampm(a.start) + " " + esc(cname(a)) + "</b>" + esc(s.name) + "<br><span style=\"opacity:.8\">" + esc(room(a.res).name) + "</span></div>";
         });
+        (S.ext || []).filter(function (x) { return x.staff === p.id && x.clinic === clinic && x.date === day; }).forEach(function (x) {
+          h += '<div class="appt ext" title="Booked straight in GoHighLevel" style="top:' + (toMin(x.start) - START) * PX + "px;height:" + Math.max(18, x.mins * PX - 2) + 'px;background:#8a8580"><span class="tag">GoHighLevel</span><b>' + ampm(x.start) + "</b>" + esc(x.title) + "</div>";
+        });
         if (day === todayStr()) { var nm = toMin(new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16)); if (nm > START && nm < END) h += '<div class="now" style="top:' + (nm - START) * PX + 'px"></div>'; }
         h += "</div>";
       });
-      h += "</div><p class=\"sub\" style=\"margin-top:8px\">Click an empty spot to book that person at that time. Striped bookings still owe their deposit. Grey areas are outside opening hours or the person's roster.</p>";
+      h += "</div><p class=\"sub\" style=\"margin-top:8px\">Click an empty spot to book that person at that time. Striped bookings still owe their deposit. Grey areas are outside opening hours or the person's roster." + (S.gcal ? " Every booking here is also on that person's own GoHighLevel calendar; grey GoHighLevel blocks were added straight in GoHighLevel and block that time." : "") + "</p>";
     }
     $("view").innerHTML = h;
     $("prev").onclick = function () { day = addD(day, -1); render(); };
@@ -158,7 +161,8 @@
     $("tdy").onclick = function () { day = todayStr(); render(); };
     $("dpick").onchange = function (e) { if (e.target.value) { day = e.target.value; render(); } };
     $("nb").onclick = function () { draft = { date: day }; tab = "new"; render(); };
-    [].forEach.call(document.querySelectorAll(".appt"), function (el) { el.onclick = function (e) { e.stopPropagation(); openAppt(el.dataset.a); }; });
+    [].forEach.call(document.querySelectorAll(".appt.ext"), function (el) { el.onclick = function (e) { e.stopPropagation(); }; });
+    [].forEach.call(document.querySelectorAll(".appt:not(.ext)"), function (el) { el.onclick = function (e) { e.stopPropagation(); openAppt(el.dataset.a); }; });
     [].forEach.call(document.querySelectorAll(".col"), function (col) {
       col.onclick = function (e) {
         var r = col.getBoundingClientRect(), m3 = Math.floor(((e.clientY - r.top) / PX + START) / 15) * 15;

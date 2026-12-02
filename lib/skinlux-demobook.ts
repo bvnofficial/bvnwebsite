@@ -12,6 +12,7 @@ import { readDoc, writeDoc } from "@/lib/skinlux-store";
 import { timelyServices, matchService, startDay, INJECTABLE_RE } from "@/lib/skinlux-timely-public";
 import { addNote, upsertContact } from "@/lib/skinlux-ghl";
 import { normPhone } from "@/lib/skinlux-events";
+import { CalEvent, dropAppts, forgetEvents, pushAppt, teamEvents } from "@/lib/skinlux-ghlcal";
 
 export type DClinic = "booragoon" | "leederville";
 export const CLINICS: DClinic[] = ["booragoon", "leederville"];
@@ -25,7 +26,7 @@ export type DStatus = "pending" | "confirmed" | "arrived" | "done" | "noshow" | 
 export type DAppt = {
   id: string; ref: string; clinic: DClinic; staff: string; res: string; svc: string; date: string; start: string; mins: number;
   client: DClient; status: DStatus; price: number | null; deposit: number; paid: boolean;
-  src: "online" | "ai-phone" | "ai-chat" | "desk" | "kiosk" | "sample"; notes: string; created: number; ghl?: string; log: string[];
+  src: "online" | "ai-phone" | "ai-chat" | "desk" | "kiosk" | "sample"; notes: string; created: number; ghl?: string; gcal?: string; log: string[];
 };
 export type DState = {
   v: 1; seededAt: number; services: DService[]; staff: DStaff[]; resources: DResource[];
@@ -157,7 +158,17 @@ function sampleDiary(st: DState) {
 
 /* ---------- load and save, with a re-check after every write ---------- */
 
+/** Appointments on the team's GoHighLevel calendars. Ones HQ didn't make (added straight
+ *  in GoHighLevel) block that person's time and show in the HQ diary. */
+let ext: CalEvent[] = [];
+export function externalEvents(st: DState): CalEvent[] {
+  const mine = new Set(st.appts.map((a) => a.gcal).filter(Boolean));
+  return ext.filter((e) => !mine.has(e.id) && e.status !== "cancelled" && e.status !== "invalid");
+}
+export async function primeCalendars(fresh = false): Promise<void> { ext = await teamEvents(fresh).catch(() => ext); }
+
 export async function loadState(): Promise<DState> {
+  await primeCalendars();
   const d = await readDoc<DState>(DOC).catch(() => null);
   if (d && d.v === 1 && Array.isArray(d.appts)) return d;
   const s = await seed();
@@ -187,6 +198,9 @@ export function mutate<T>(fn: (s: DState) => T, check?: (s: DState, r: T) => boo
 }
 
 export async function resetDemo(): Promise<DState> {
+  const old = await readDoc<DState>(DOC).catch(() => null);
+  const ids = old ? old.appts.map((a) => a.gcal || "").filter(Boolean) : [];
+  if (ids.length) { await dropAppts(ids); forgetEvents(); }
   const s = await seed();
   await writeDoc(DOC, s);
   return s;
@@ -206,6 +220,11 @@ const overlaps = (a: DAppt, date: string, s: number, e: number) => a.date === da
 export function canDo(p: DStaff, svc: DService): boolean { return svc.injectable ? p.nurse : true; }
 
 export type Slot = { start: string; staff: string; res: string };
+function extBusy(st: DState, staff: string, date: string, s: number, e: number, skipId: string): boolean {
+  if (!ext.length) return false;
+  const skip = skipId ? st.appts.find((a) => a.id === skipId)?.gcal : "";
+  return externalEvents(st).some((x) => x.id !== skip && x.staff === staff && x.date === date && toMin(x.start) < e && toMin(x.start) + x.mins > s);
+}
 /** Every free start time for a service on a date at a clinic (15 minute steps). */
 export function findSlots(st: DState, clinic: DClinic, svc: DService, date: string, staffId = "", ignoreLead = false, skipId = ""): Slot[] {
   if (closed(st, date, clinic)) return [];
@@ -220,7 +239,7 @@ export function findSlots(st: DState, clinic: DClinic, svc: DService, date: stri
     const from = Math.max(toMin(open[0]), toMin(p.start), earliest), to = Math.min(toMin(open[1]), toMin(p.end));
     for (let s = Math.ceil(from / 15) * 15; s + svc.mins <= to; s += 15) {
       const e = s + svc.mins;
-      const busy = st.appts.some((a) => a.id !== skipId && a.staff === p.id && overlaps(a, date, s, e));
+      const busy = st.appts.some((a) => a.id !== skipId && a.staff === p.id && overlaps(a, date, s, e)) || extBusy(st, p.id, date, s, e, skipId);
       if (busy) continue;
       const room = roomList.find((r) => !st.appts.some((a) => a.id !== skipId && a.res === r.id && overlaps(a, date, s, e)));
       if (!room) continue;
@@ -332,7 +351,7 @@ export async function update(id: string, ch: { status?: DStatus; paid?: boolean;
     x.log = x.log.slice(-15);
     return x;
   });
-  if (o.svc && (ch.status === "cancelled" || ch.paid || ch.date || ch.time)) await syncGhl(a, o.svc, ch.status === "cancelled" ? "cancelled" : ch.paid ? "deposit paid" : "moved");
+  if (o.svc && (ch.status || ch.paid || ch.date || ch.time || ch.staff)) await syncGhl(a, o.svc, ch.status === "cancelled" ? "cancelled" : ch.status ? ch.status : ch.paid ? "deposit paid" : "moved");
   return a;
 }
 
@@ -346,6 +365,9 @@ async function syncGhl(a: DAppt, svc: DService, what: string): Promise<void> {
     const id = a.ghl || await upsertContact(a.clinic, { first_name: a.client.first, last_name: a.client.last || undefined, phone: a.client.phone, email: a.client.email || undefined,
       source: "demo-booking-app", tags: ["demo-booking-app", `clinic-${a.clinic}`] });
     if (!id) return;
+    const gcal = await pushAppt(a, id, `${svc.name}: ${a.client.first} ${a.client.last || ""}`.trim(), `Ref ${a.ref}. Booked by ${a.src}.${a.deposit ? ` Deposit $${a.deposit} ${a.paid ? "paid" : "due"}.` : ""}${a.notes ? " Notes: " + a.notes : ""}`);
+    if (gcal && gcal !== a.gcal) await mutate((s) => { const x = s.appts.find((y) => y.id === a.id); if (x) x.gcal = gcal; return gcal; });
+    if (gcal) forgetEvents();
     await addNote(a.clinic, id, `DEMO booking app (not in Timely): ${what}. ${svc.name}, ${niceDay(a.date)} ${ampm(a.start)} with ${staff ? staff.name : "the team"} at ${CLINIC_NAME[a.clinic]}. Ref ${a.ref}.${a.deposit ? ` Deposit ${a.paid ? "paid" : "due"}: $${a.deposit}.` : ""}`);
     if (!a.ghl) await mutate((s) => { const x = s.appts.find((y) => y.id === a.id); if (x) x.ghl = id; return id; });
   } catch { /* GoHighLevel down: the booking still stands */ }

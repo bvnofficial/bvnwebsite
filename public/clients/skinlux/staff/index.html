@@ -20,6 +20,11 @@
   header select{background:#3d332d;color:#fff;border-color:#4a3c34}
   .tabs{display:flex;gap:6px;padding:12px 14px 0;max-width:560px;margin:0 auto}
   .tabs button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .appt2{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.appt2:first-child{border-top:0}
+  .appt2 .t{min-width:62px;font-weight:700}.appt2 small{display:block;color:#6b6259;font-size:13px}
+  .appt2 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.appt2 .acts button{font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .appt2 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:#efe7dd;margin-left:6px}
+  .appt2.done{opacity:.55}.appt2.ghl .t{color:#8a8580}
   .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   main{max-width:560px;margin:0 auto;padding:12px 14px}
   .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px -16px rgba(43,36,32,.35)}
@@ -53,7 +58,8 @@
 </header>
 
 <div class="tabs">
-  <button data-tab="done" class="on">Treatment done</button>
+  <button data-tab="day" class="on">My day</button>
+  <button data-tab="done">Treatment done</button>
   <button data-tab="sold">Product sold</button>
   <button data-tab="calls">Call backs</button>
   <button data-tab="msgs">Messages</button>
@@ -61,7 +67,13 @@
 </div>
 
 <main>
-  <div class="card" id="clientCard">
+  <div class="card" data-pane="day">
+    <div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1" id="dayTitle">My day</h2>
+      <button class="link" id="dPrev">&larr;</button><button class="link" id="dToday">Today</button><button class="link" id="dNext">&rarr;</button></div>
+    <p class="note" id="daySub">Your appointments from the booking system DEMO, the same ones that sit on your GoHighLevel calendar.</p>
+    <div id="dayList"><p class="note">Loading</p></div>
+  </div>
+  <div class="card" id="clientCard" hidden>
     <h2>Client</h2>
     <input id="q" placeholder="Search name, mobile or email" autocomplete="off">
     <div class="results" id="results"></div>
@@ -73,7 +85,7 @@
     </div>
   </div>
 
-  <div class="card" data-pane="done">
+  <div class="card" data-pane="done" hidden>
     <h2>Treatment done</h2>
     <label>Treatment</label><select id="treatment"></select>
     <p class="note" id="injNote" hidden>Injectable: the client gets the nurse aftercare message, never a price or brand name.</p>
@@ -131,7 +143,7 @@
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var picked=null, meta=null, tab="done";
+  var picked=null, meta=null, tab="day", dday="";
   function toast(t,bad){var e=$("toast");e.textContent=t;e.className="toast"+(bad?" bad":"");e.style.display="block";clearTimeout(e._t);e._t=setTimeout(function(){e.style.display="none"},3500)}
   function save(){try{localStorage.setItem("sl-staff",JSON.stringify({c:$("clinic").value,t:$("therapist").value}))}catch(e){}}
   function api(u,o){return fetch(u,Object.assign({credentials:"include",cache:"no-store"},o||{})).then(function(r){return r.json().catch(function(){return{ok:false,error:"Error"}})})}
@@ -145,6 +157,7 @@
     // signed in with a PIN: the app knows who you are, like Timely
     if(m.me){fillTeam();if(![].some.call($("therapist").options,function(o){return o.value===m.me}))$("therapist").add(new Option(m.me,m.me));
       $("therapist").value=m.me;$("therapist").disabled=true;save();$("lockBtn").hidden=false;$("lockBtn").textContent="Lock ("+m.me.replace(/^Nurse /,"")+")";idle()}
+    loadDay();
   });
   function lock(){fetch("/api/skinlux-staff/unlock",{method:"DELETE",credentials:"include"}).then(function(){location.reload()},function(){location.reload()})}
   $("lockBtn").onclick=lock;
@@ -156,14 +169,52 @@
     var list=(meta.team||[]).filter(function(m){return !m.clinics.length||m.clinics.indexOf(c)>-1}).map(function(m){return m.name});
     if(!meta.team)list=meta.therapists||[];
     list.forEach(function(n){sel.add(new Option(n,n))});if(list.indexOf(cur)>-1)sel.value=cur}
-  $("clinic").onchange=function(){if(meta&&meta.ok)fillTeam();save();picked=null;$("results").innerHTML="";if(tab==="calls")loadCalls()};
-  $("therapist").onchange=save;
+  $("clinic").onchange=function(){if(meta&&meta.ok)fillTeam();save();picked=null;$("results").innerHTML="";if(tab==="calls")loadCalls();if(tab==="day")loadDay()};
+  $("therapist").onchange=function(){save();if(tab==="day")loadDay()};
+
+  // My day: this person's appointments, like Timely's day view
+  function perth(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)}
+  function addD(d,n){var t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+  function niceDay(d){var t=new Date(d+"T00:00:00Z");return t.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}
+  var STL={pending:"Deposit due",confirmed:"Booked",arrived:"Arrived",done:"Done",noshow:"No show"};
+  function loadDay(){
+    if(!dday)dday=perth();
+    var me=$("therapist").value,box=$("dayList");
+    $("dayTitle").textContent=dday===perth()?"My day":niceDay(dday);
+    if(!me){box.innerHTML='<p class="note">Pick who you are at the top to see your day.</p>';return}
+    box.innerHTML='<p class="note">Loading</p>';
+    api("/api/skinlux-staff/myday?clinic="+$("clinic").value+"&me="+encodeURIComponent(me)+"&date="+dday).then(function(d){
+      if(!d.ok){box.innerHTML='<p class="note">'+escH(d.error||"Couldn't load your day")+'</p>';return}
+      $("daySub").textContent=niceDay(d.date)+(d.who?", "+d.who:"")+". "+(d.list.length?d.list.length+" appointment"+(d.list.length>1?"s":""):"Nothing booked")+(d.tomorrow!=null?", "+d.tomorrow+" tomorrow.":".");
+      if(d.note){box.innerHTML='<p class="note">'+escH(d.note)+'</p>';return}
+      if(!d.list.length){box.innerHTML='<p class="note">No appointments at this clinic on this day.</p>';return}
+      box.innerHTML="";
+      d.list.forEach(function(a){var e=document.createElement("div");e.className="appt2"+(a.status==="done"||a.status==="noshow"?" done":"")+(a.ghl?" ghl":"");
+        e.innerHTML='<div class="t">'+escH(a.time)+'<small>'+a.mins+' min</small></div><div style="flex:1"><b>'+escH(a.ghl?a.what:a.client)+'</b>'+(a.ghl?'<span class="st">GoHighLevel</span>':'<span class="st">'+escH(STL[a.status]||a.status)+'</span>')+
+          '<small>'+escH(a.ghl?"Added straight in GoHighLevel":a.what+(a.room?", "+a.room:""))+'</small>'+
+          (a.deposit&&!a.ghl?'<small>Deposit $'+a.deposit+(a.paid?" paid":" not paid yet")+'</small>':"")+(a.notes?'<small>Notes: '+escH(a.notes)+'</small>':"")+
+          (a.id&&a.status!=="done"&&a.status!=="noshow"?'<div class="acts">'+(a.status!=="arrived"?'<button data-s="arrived">Arrived</button>':"")+'<button data-s="done">Treatment done</button><button data-s="noshow">No show</button></div>':"")+'</div>';
+        [].forEach.call(e.querySelectorAll("[data-s]"),function(b){b.onclick=function(){b.disabled=true;
+          api("/api/skinlux-staff/myday",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:a.id,status:b.dataset.s})}).then(function(r){
+            if(!r.ok){b.disabled=false;toast(r.error||"That didn't save",true);return}
+            if(b.dataset.s==="done"&&!a.sample&&a.phone){ // carry the client over to Treatment done so the aftercare goes out
+              var nm=a.client.split(" ");picked={first_name:nm[0],last_name:nm.slice(1).join(" "),phone:a.phone,email:""};
+              var opt=[].filter.call($("treatment").options,function(o){return a.what.toLowerCase().indexOf(o.value.toLowerCase())>-1||o.value.toLowerCase().indexOf(a.what.toLowerCase().split(" ")[0])>-1})[0];if(opt)$("treatment").value=opt.value;
+              document.querySelector('.tabs button[data-tab="done"]').click();
+              $("results").innerHTML='<div class="res on"><b></b><small>From your day. Check the treatment, then tap the button.</small></div>';$("results").querySelector("b").textContent=a.client;
+              toast("Marked done. Now send "+nm[0]+"'s aftercare.");return}
+            toast(b.dataset.s==="arrived"?a.client.split(" ")[0]+" has arrived":"Saved");loadDay()})}});
+        box.appendChild(e)})});
+  }
+  $("dPrev").onclick=function(){dday=addD(dday||perth(),-1);loadDay()};
+  $("dNext").onclick=function(){dday=addD(dday||perth(),1);loadDay()};
+  $("dToday").onclick=function(){dday=perth();loadDay()};
   $("treatment").onchange=function(){var t=(meta.treatments||[]).find(function(x){return x.name===$("treatment").value});$("injNote").hidden=!(t&&t.injectable)};
 
   document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
     tab=b.dataset.tab;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
     document.querySelectorAll("[data-pane]").forEach(function(p){p.hidden=p.dataset.pane!==tab});
-    $("clientCard").hidden=tab==="calls"||tab==="learn"||tab==="msgs";if(tab==="calls")loadCalls();if(tab==="learn")loadLearn();if(tab==="msgs")loadMsgs()}});
+    $("clientCard").hidden=tab==="calls"||tab==="learn"||tab==="msgs"||tab==="day";if(tab==="day")loadDay();if(tab==="calls")loadCalls();if(tab==="learn")loadLearn();if(tab==="msgs")loadMsgs()}});
 
   var timer;
   $("q").oninput=function(){clearTimeout(timer);var q=$("q").value.trim();if(q.length<2){$("results").innerHTML="";return}
