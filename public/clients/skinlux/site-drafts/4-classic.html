@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skinlux Face & Body | Perth skin and laser clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:"Noto Serif Display",Georgia,serif;--sans:Montserrat,system-ui,sans-serif;--h1w:300;--h2w:300;--logow:300;--rad:0;
+  --bg:#F5F3F0;--alt:#ECE8E2;--card:#FFFFFF;--ink:#3a3633;--mute:#6f6a65;--accent:#9C8467;--line:rgba(58,54,51,.1);--line2:rgba(58,54,51,.22);
+  --barbg:#E4DDD3;--barink:#3a3633;--hdbg:rgba(245,243,240,.92);--btn:#3a3633;--btnink:#fff;
+  --strip:#E4DDD3;--stripink:#3a3633;--stripf:Montserrat,sans-serif;--stripw:500;--ftbg:#3a3633;--ftink:#F5F3F0;
+  --artA:linear-gradient(120deg,#cdbfae 0,#a8927b 45%,#6e5c4d 100%);
+  --artB:radial-gradient(100% 90% at 70% 30%,#e7ddd0 0,#b9a68f 45%,#77634f 90%);
+  --artC:linear-gradient(200deg,#ddd3c6 0,#a39079 50%,#5e4f43 100%);
+  --jar1:linear-gradient(90deg,#ebe5dd,#fff);--jar2:linear-gradient(90deg,#cfc3b4,#ebe4da);--jar3:linear-gradient(90deg,#f5f1ec,#fff)}
+.strip span{font-size:14px;letter-spacing:.3em}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 2s}
+.scene.on{opacity:1}
+.scene .k{position:absolute;inset:-5%}
+.scene.on .k{animation:kb 8s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12) translateX(2%)}to{transform:scale(1)}}
+.hero .tabs{position:absolute;bottom:30px;right:4vw;display:flex;gap:22px;z-index:3;font:600 10px/1 Montserrat,sans-serif;letter-spacing:.24em}
+.hero .tabs button{background:none;border:0;color:rgba(255,255,255,.6);cursor:pointer;font:inherit;letter-spacing:inherit;padding:8px 0;position:relative}
+.hero .tabs button.on{color:#fff}
+.hero .tabs button:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hero .tabs button.on:after{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+@media(max-width:700px){.hero .tabs{display:none}}
+</style>
+</head>
+<body>
+<script src="content.js"></script>
+<script>
+window.SITE={n:4,name:"Classic",
+  headline:"Perth's skin clinic for <em>lifted, clear</em> and calm skin.",
+  hero:function(el){
+    var names=["HIFU","CARBON LASER","IPL"],arts=["art-b","art-a","art-c"];
+    el.innerHTML=names.map(function(n,i){return'<div class="scene'+(i?"":" on")+'"><div class="k grain '+arts[i]+'"><svg class="profile" viewBox="0 0 300 400" aria-hidden="true"><path d="M180 20 C120 20 92 70 96 130 C98 150 88 160 78 178 C70 192 80 196 92 198 C90 212 94 222 100 226 C96 236 100 244 110 246 C108 262 116 276 140 278 C160 280 172 290 176 310 C180 336 176 370 168 400"/></svg></div></div>'}).join("");
+    var tabs=document.createElement("div");tabs.className="tabs";
+    tabs.innerHTML=names.map(function(n,i){return'<button'+(i?"":' class="on"')+'>'+n+'</button>'}).join("");
+    el.parentNode.appendChild(tabs);
+    var sc=el.querySelectorAll(".scene"),bt=tabs.querySelectorAll("button"),i=0,tm;
+    function go(n){i=n;sc.forEach(function(s,k){s.classList.toggle("on",k===i)});bt.forEach(function(b,k){b.classList.remove("on");void b.offsetWidth;if(k===i)b.classList.add("on")})}
+    function auto(){clearInterval(tm);if(!SLh.calm())tm=setInterval(function(){go((i+1)%sc.length)},6000)}
+    bt.forEach(function(b,k){b.onclick=function(){go(k);auto()}});auto();
+  }};
+</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skinlux website: five drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F7F2EC;color:#2B2420;font:400 15px/1.7 Montserrat,system-ui,sans-serif}
+.w{width:min(1240px,92vw);margin:0 auto;padding:70px 0 90px}
+.logo{font:500 26px/1 "Cormorant Garamond",serif;letter-spacing:.3em}
+.logo small{display:block;font:500 9px/1 Montserrat;letter-spacing:.5em;margin-top:7px;opacity:.6}
+h1{font:400 clamp(40px,6vw,80px)/1.05 "Cormorant Garamond",serif;margin:50px 0 16px}
+h1 em{color:#B8925A}
+p.l{color:#75685f;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px;margin-top:50px}
+a.d{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid rgba(43,36,32,.1);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+a.d:hover{transform:translateY(-8px);box-shadow:0 40px 70px -35px rgba(43,36,32,.45)}
+.pv{aspect-ratio:16/10;overflow:hidden;position:relative;background:#eee}
+.pv iframe{width:1440px;height:900px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0}
+.bd{padding:22px 24px 26px}
+.bd b{font:500 28px/1.1 "Cormorant Garamond",serif;display:block}
+.bd span{font:600 10.5px/1 Montserrat;letter-spacing:.22em;text-transform:uppercase;color:#B8925A}
+.bd p{color:#75685f;font-size:14px;margin-top:8px}
+.sw{display:flex;gap:6px;margin-top:14px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="logo">SKINLUX<small>FACE &amp; BODY</small></div>
+  <h1>Five website <em>drafts</em></h1>
+  <p class="l">Every draft follows the same page order: offer bar, centred logo, a big hero, device strip, about, founder, concerns, consultations, offers, treatments, shop, technology and both clinics. Each draft has its own colours, type and a moving hero. Real clinic photos drop straight into the image spaces.</p>
+  <div class="grid" id="g"></div>
+</div>
+<script>
+var D=[["1-atelier","Atelier","Cream, espresso and gold. Light follows your cursor across the hero.",["#F7F2EC","#2B2420","#B8925A"]],
+["2-noir","Noir","Dark and dramatic. A slow aurora of gold and rose behind the headline.",["#110d0b","#D9B27A","#e6a99a"]],
+["3-blush","Blush","Soft blush. Includes a face map you tap to see the treatments for each area.",["#F6EDE6","#B5735F","#E8C9BD"]],
+["4-classic","Classic","Quiet luxury. Warm grey, fine serif, rotating hero scenes.",["#F5F3F0","#3a3633","#9C8467"]],
+["5-sage","Sage","Calm sage and linen. The hero ripples like water, plus a downtime planner.",["#F4F2EC","#28302A","#7B8B6F"]]];
+document.getElementById("g").innerHTML=D.map(function(d,i){return'<a class="d" href="'+d[0]+'.html"><div class="pv"><iframe src="'+d[0]+'.html" loading="lazy" tabindex="-1" title="'+d[1]+' preview"></iframe></div><div class="bd"><span>Draft '+(i+1)+'</span><b>'+d[1]+'</b><p>'+d[2]+'</p><div class="sw">'+d[3].map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+'</div></div></a>'}).join("");
+</script>
+</body>
+</html>

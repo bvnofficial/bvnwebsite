@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skinlux Face & Body | Find the right treatment for your skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:Fraunces,Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--h1w:300;--h2w:300;--rad:18px;--prad:220px 220px 18px 18px;
+  --bg:#F6EDE6;--alt:#F0E2D8;--card:#FFFAF6;--ink:#2B2420;--mute:#806f66;--accent:#B5735F;--line:rgba(43,36,32,.09);--line2:rgba(43,36,32,.2);
+  --barbg:#B5735F;--barink:#FFFAF6;--hdbg:rgba(246,237,230,.88);--btn:#2B2420;--btnink:#FFFAF6;
+  --strip:#E8C9BD;--stripink:#2B2420;--ftbg:#2B2420;--ftink:#F6EDE6;
+  --artA:radial-gradient(120% 90% at 65% 25%,#fbeee6 0,#e8c2b2 40%,#c08470 75%,#7a4a3c 100%);
+  --artB:radial-gradient(110% 90% at 35% 30%,#f8e6dc 0,#ddb3a1 42%,#a96c58 78%,#5e3a30 100%);
+  --artC:linear-gradient(150deg,#f3ddd2 0,#d3a08c 50%,#8c5646 100%);
+  --jar1:linear-gradient(90deg,#f1d7cc,#fff3ec);--jar2:linear-gradient(90deg,#e2b9a8,#f6ddd2);--jar3:linear-gradient(90deg,#fbefe9,#fff)}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin-top:50px;text-align:left}
+.fmap{background:var(--card);border-radius:36px;padding:24px;box-shadow:0 50px 90px -50px rgba(120,70,50,.5);position:relative}
+.fmap svg{width:100%;height:auto;display:block}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.in .ln{animation:dr 2.6s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.z{cursor:pointer;outline:none}
+.z .ar{fill:#E8C9BD;opacity:0;transition:opacity .3s}
+.z:hover .ar,.z:focus .ar{opacity:.55}.z.on .ar{opacity:.85;fill:#B5735F}
+.z .dt{fill:#B5735F}.z .rg{fill:none;stroke:#B5735F;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:rg 2.4s infinite}
+@keyframes rg{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.zl{list-style:none;display:grid;gap:10px;margin-top:22px}
+.zl li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:pp .45s cubic-bezier(.2,.8,.2,1) both}
+.zl b{font:400 21px/1.2 var(--serif);display:block}.zl small{color:var(--mute)}
+@keyframes pp{from{opacity:0;transform:translateX(18px)}}
+.zh{font:300 40px/1.1 var(--serif)}.zh i{color:var(--accent)}
+@media(max-width:860px){.fm{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ln{stroke-dashoffset:0}}
+.rings{position:absolute;inset:0;overflow:hidden}
+.rings span{position:absolute;left:50%;top:50%;border:1px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%) scale(.2);animation:ring 9s linear infinite;width:140vmax;height:140vmax;opacity:0}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.05);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+</style>
+</head>
+<body>
+<script src="content.js"></script>
+<script>
+window.SITE={n:3,name:"Blush",
+  headline:"Show us where. <em>We'll show you how.</em>",
+  kicker:"Skin clinic &middot; Booragoon &middot; Leederville",
+  hero:function(el){
+    el.className+=" grain art-a";
+    var r=document.createElement("div");r.className="rings";
+    for(var i=0;i<6;i++){var s=document.createElement("span");s.style.animationDelay=(i*1.5)+"s";r.appendChild(s)}
+    el.appendChild(r);
+  },
+  extra:'<section class="sec alt c" id="map"><div class="w"><span class="kick" data-reveal>Face map</span><h2 data-reveal>Tap where you\'d like to <em>see a change</em>.</h2>'
+   +'<div class="fm"><div class="fmap" data-reveal id="fmapBox"><svg viewBox="0 0 400 470" role="img" aria-label="Face map. Choose an area to see treatments.">'
+   +'<path class="ln" d="M200 40 C120 40 86 110 90 190 C93 250 110 300 140 340 C160 366 180 382 200 384 C220 382 240 366 260 340 C290 300 307 250 310 190 C314 110 280 40 200 40 Z"/>'
+   +'<path class="ln" style="animation-delay:.7s" d="M150 180 C165 170 182 170 192 180 M208 180 C218 170 235 170 250 180 M140 160 C158 150 178 150 190 156 M210 156 C222 150 242 150 260 160 M200 190 C198 230 192 250 186 262 C194 268 206 268 214 262 M172 306 C188 300 212 300 228 306 C214 318 186 318 172 306"/>'
+   +'<path class="ln" style="animation-delay:1.2s" d="M160 372 C158 410 150 440 130 470 M240 372 C242 410 250 440 270 470"/><g id="zones"></g></svg></div>'
+   +'<div><div class="zh" id="zh">Choose an area on the face.</div><ul class="zl" id="zl"></ul></div></div></div></section>'
+};
+</script>
+<script src="site.js"></script>
+<script>
+(function(){
+var S=SL,e=SLh.esc,$=function(s){return document.querySelector(s)};
+var Z=[["forehead",200,105,"M130 120 C140 70 260 70 270 120 C240 135 160 135 130 120Z"],["brow",200,150,"M138 150 C160 138 240 138 262 150 C240 162 160 162 138 150Z"],["eyes",250,183,"M140 182 C160 166 240 166 260 182 C240 200 160 200 140 182Z"],["nose",200,232,"M186 196 L214 196 L222 266 L178 266Z"],["cheeks",130,250,"M100 220 C110 200 160 210 168 250 C160 290 116 290 104 262Z M300 220 C290 200 240 210 232 250 C240 290 284 290 296 262Z"],["mouth",200,306,"M160 306 C180 286 220 286 240 306 C220 330 180 330 160 306Z"],["jaw",250,345,"M130 320 C150 360 180 384 200 386 C220 384 250 360 270 320 C255 352 230 372 200 374 C170 372 145 352 130 320Z"],["neck",200,420,"M160 380 L240 380 L250 450 L150 450Z"]];
+$("#zones").innerHTML=Z.map(function(z){return'<g class="z" tabindex="0" role="button" data-z="'+z[0]+'" aria-label="'+S.zones[z[0]]+'"><path class="ar" d="'+z[3]+'"/><circle class="rg" cx="'+z[1]+'" cy="'+z[2]+'" r="7"/><circle class="dt" cx="'+z[1]+'" cy="'+z[2]+'" r="5"/></g>'}).join("");
+function pick(id){document.querySelectorAll(".z").forEach(function(g){g.classList.toggle("on",g.dataset.z===id)});
+  var l=S.treatments.filter(function(t){return t.zones.indexOf(id)>=0});
+  $("#zh").innerHTML='<i>'+S.zones[id]+'</i>: '+l.length+' options';
+  $("#zl").innerHTML=l.map(function(t,i){return'<li style="animation-delay:'+(i*.05)+'s"><b>'+e(t.name)+'</b><small>'+e(t.line)+' Downtime: '+e(t.downtime)+'.</small></li>'}).join("")}
+$("#zones").addEventListener("click",function(ev){var g=ev.target.closest(".z");if(g)pick(g.dataset.z)});
+$("#zones").addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){var g=ev.target.closest(".z");if(g){ev.preventDefault();pick(g.dataset.z)}}});
+var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){if(!document.querySelector(".z.on"))pick("jaw")},1800)}},{threshold:.4});io.observe($("#fmapBox"));
+})();
+</script>
+</body>
+</html>

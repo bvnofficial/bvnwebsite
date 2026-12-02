@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skinlux Face & Body | Calm, clinical skin care in Perth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:"Playfair Display",Georgia,serif;--sans:Jost,system-ui,sans-serif;--h1w:400;--h2w:400;--rad:6px;--crad:6px;
+  --bg:#F4F2EC;--alt:#E7EAE1;--card:#FCFBF8;--ink:#28302A;--mute:#66705f;--accent:#7B8B6F;--line:rgba(40,48,42,.1);--line2:rgba(40,48,42,.22);
+  --barbg:#28302A;--barink:#E7EAE1;--accent2:#C9D3B8;--hdbg:rgba(244,242,236,.9);--btn:#28302A;--btnink:#F4F2EC;
+  --strip:#28302A;--stripink:#E7EAE1;--ftbg:#1f2621;--ftink:#E7EAE1;
+  --artA:radial-gradient(120% 90% at 60% 25%,#eef0e6 0,#b9c3a8 40%,#7b8b6f 72%,#3d4a3a 100%);
+  --artB:radial-gradient(110% 90% at 30% 35%,#f1ede2 0,#cdbfa5 42%,#8f8466 78%,#454032 100%);
+  --artC:linear-gradient(160deg,#e3e7da 0,#a7b293 48%,#55634b 100%);
+  --jar1:linear-gradient(90deg,#e1e6d7,#f8f9f4);--jar2:linear-gradient(90deg,#b9c3a8,#dfe5d3);--jar3:linear-gradient(90deg,#f1ede2,#fff)}
+#rip{position:absolute;inset:0;width:100%;height:100%}
+.dtw{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:56px 5vw;margin-top:46px;text-align:left}
+.dtv{font:400 30px/1.25 var(--serif)}
+input[type=range]{width:100%;margin-top:34px;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#C9D3B8,#28302A);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#28302A;border:5px solid #FCFBF8;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#28302A;border:5px solid #FCFBF8;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:10px}
+.dtl{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;min-height:56px}
+.dtl span{background:var(--alt);border-radius:6px;padding:10px 14px;font-size:14px;animation:pp .4s both}
+@keyframes pp{from{opacity:0;transform:scale(.92)}}
+</style>
+</head>
+<body>
+<script src="content.js"></script>
+<script>
+window.SITE={n:5,name:"Sage",
+  headline:"Calm skin starts with a <em>clear plan</em>.",
+  sub:"Touch the water. Then let our therapists and nurses build a plan around your skin, your budget and your calendar, in Booragoon or Leederville.",
+  hero:function(el){
+    el.className+=" art-a";
+    var cv=document.createElement("canvas");cv.id="rip";el.appendChild(cv);
+    var g=cv.getContext("2d"),W,H,R=[],t0=0;
+    function sz(){W=cv.width=el.clientWidth;H=cv.height=el.clientHeight}
+    sz();addEventListener("resize",sz);
+    function add(x,y,s){R.push({x:x,y:y,r:0,a:1,s:s||1})}
+    var last=0;
+    el.parentNode.addEventListener("pointermove",function(e){var n=performance.now();if(n-last<90)return;last=n;var r=el.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,.6)});
+    el.parentNode.addEventListener("pointerdown",function(e){var r=el.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,1.6)});
+    (function draw(t){t=t||0;g.clearRect(0,0,W,H);
+      if(t-t0>1400){t0=t;add(Math.random()*W,Math.random()*H,1.1)}
+      for(var i=R.length-1;i>=0;i--){var p=R[i];p.r+=1.4*p.s;p.a-=.006/p.s*1.4;if(p.a<=0){R.splice(i,1);continue}
+        for(var k=0;k<3;k++){var rr=p.r-k*16;if(rr<=0)continue;g.beginPath();g.arc(p.x,p.y,rr,0,6.3);g.strokeStyle="rgba(255,255,255,"+(p.a*(.55-k*.15))+")";g.lineWidth=1.4;g.stroke()}}
+      if(!SLh.calm())requestAnimationFrame(draw)})();
+  },
+  extra:'<section class="sec alt c" id="downtime"><div class="w"><span class="kick" data-reveal>Plan around your week</span><h2 data-reveal>How much <em>downtime</em> can you give it?</h2>'
+   +'<div class="dtw" data-reveal><div class="dtv" id="dtv"></div><input type="range" min="0" max="3" step="1" value="0" id="rng" aria-label="Downtime you can allow"><div class="scale"><span>None</span><span>A day</span><span>A few days</span><span>A week</span></div><div class="dtl" id="dtl"></div></div></div></section>'
+};
+</script>
+<script src="site.js"></script>
+<script>
+(function(){
+var S=SL,$=function(s){return document.querySelector(s)};
+var B=[{t:"None at all. Back to work straight after.",f:function(d){return d==="None"}},
+{t:"About a day of redness. Book it before a quiet evening.",f:function(d){return d==="None"||/24|hours/i.test(d)}},
+{t:"A few days. Plan it before a weekend.",f:function(d){return !/7 days|week/i.test(d)}},
+{t:"Up to a week. The results are worth it.",f:function(){return true}}];
+function run(){var b=B[+$("#rng").value];$("#dtv").textContent=b.t;
+  $("#dtl").innerHTML=S.treatments.filter(function(t){return!t.consult&&b.f(t.downtime)}).map(function(t,i){return'<span style="animation-delay:'+(i*.03)+'s">'+SLh.esc(t.name)+'</span>'}).join("")}
+$("#rng").addEventListener("input",run);run();
+})();
+</script>
+</body>
+</html>
