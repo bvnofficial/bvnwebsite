@@ -38,19 +38,25 @@
 .rings{position:absolute;inset:0;overflow:hidden}
 .rings span{position:absolute;left:50%;top:50%;border:1px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%) scale(.2);animation:ring 9s linear infinite;width:140vmax;height:140vmax;opacity:0}
 @keyframes ring{0%{transform:translate(-50%,-50%) scale(.05);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* look */
+.hero.nofilm{--herobg:radial-gradient(120% 80% at 50% 0%,#fbf3ee 0,#F6EDE6 45%,#efdcd2 100%);min-height:780px}
+.hero .fx.nofx{background:url(media/hero-poster.jpg) center/cover;opacity:.3}
+.hero.top .cue{display:none}
+@media(max-width:820px){.hero.nofilm{min-height:820px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <script src="content.js"></script>
 <script>
 window.SITE={n:3,name:"Blush",
+  loader:"blush",
   headline:"Show us where. <em>We'll show you how.</em>",
   kicker:"Skin clinic &middot; Booragoon &middot; Leederville",
-  hero:function(el){
-    var r=document.createElement("div");r.className="rings";
-    for(var i=0;i<6;i++){var s=document.createElement("span");s.style.animationDelay=(i*1.5)+"s";r.appendChild(s)}
-    el.appendChild(r);
-  },
+  film:false,heroClass:"top light",bodyClass:"lk-blush",
+  order:["map","concerns","consult","treatments","offers","strip","about","founder","team","reviews","shop","why","tech","contact","join","big"],
+  hint:"Drag to spin the gallery",
+  hero:function(el){import("./fx/ring.js").then(function(m){m.default(el)}).catch(function(){el.classList.add("nofx")})},
   extra:'<section class="sec alt c" id="map"><div class="w"><span class="kick" data-reveal>Face map</span><h2 data-reveal>Tap where you\'d like to <em>see a change</em>.</h2>'
    +'<div class="fm"><div class="fmap" data-reveal id="fmapBox"><svg viewBox="0 0 400 470" role="img" aria-label="Face map. Choose an area to see treatments.">'
    +'<path class="ln" d="M200 40 C120 40 86 110 90 190 C93 250 110 300 140 340 C160 366 180 382 200 384 C220 382 240 366 260 340 C290 300 307 250 310 190 C314 110 280 40 200 40 Z"/>'
@@ -59,6 +65,7 @@ window.SITE={n:3,name:"Blush",
    +'<div><div class="zh" id="zh">Choose an area on the face.</div><ul class="zl" id="zl"></ul></div></div></div></section>'
 };
 </script>
+<script src="loader.js"></script>
 <script src="site.js"></script>
 <script>
 (function(){

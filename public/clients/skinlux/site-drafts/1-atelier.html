@@ -18,29 +18,26 @@
   --artC:linear-gradient(160deg,#e9d8c4 0,#b99372 45%,#6d4d3a 100%);
   --jar1:linear-gradient(90deg,#efe3d4,#fbf6f0);--jar2:linear-gradient(90deg,#d8c0a3,#efe2d2);--jar3:linear-gradient(90deg,#f3ebe1,#fff)}
 #glow{position:absolute;inset:0;width:100%;height:100%}
+/* look */
+.hero.nofilm{--herobg:#F7F2EC}
+.hero .fx.nofx{background:url(media/hero-poster.jpg) center/cover;opacity:.3}
+.lk-atelier #shop{background:linear-gradient(180deg,var(--alt),var(--bg))}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <script src="content.js"></script>
 <script>
 window.SITE={n:1,name:"Atelier",
+  loader:"atelier",
   headline:"Skin that looks rested, <em>never</em> overdone.",
-  hero:function(el){
-    var cv=document.createElement("canvas");cv.id="glow";el.appendChild(cv);
-    var g=cv.getContext("2d"),W,H,P=[],mx=.6,my=.35;
-    function sz(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=el.clientWidth*d;H=cv.height=el.clientHeight*d}
-    sz();addEventListener("resize",sz);
-    el.parentNode.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
-    for(var i=0;i<120;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.4,v:Math.random()*.0009+.0002,a:Math.random()*6.3});
-    var lx=mx,ly=my;
-    (function draw(){g.clearRect(0,0,W,H);lx+=(mx-lx)*.06;ly+=(my-ly)*.06;
-      var gr=g.createRadialGradient(lx*W,ly*H,0,lx*W,ly*H,Math.max(W,H)*.55);gr.addColorStop(0,"rgba(255,240,215,.30)");gr.addColorStop(1,"rgba(255,246,232,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
-      P.forEach(function(p){p.y-=p.v;p.a+=.012;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
-        var dx=p.x-lx,dy=p.y-ly,d=Math.sqrt(dx*dx+dy*dy),boost=Math.max(0,.25-d)*4;
-        g.beginPath();g.arc((p.x+Math.sin(p.a)*.01)*W,p.y*H,p.r*(1+boost)*(W/900),0,6.3);g.fillStyle="rgba(255,248,236,"+(.25+.3*Math.sin(p.a*2)+boost*.4)+")";g.fill()});
-      if(!SLh.calm())requestAnimationFrame(draw)})();
-  }};
+  film:false,heroClass:"split light",bodyClass:"lk-atelier",
+  kicker:"Perth's premier skin clinic &middot; since 2007",
+  order:["strip","about","shop","founder","consult","offers","treatments","tech","team","reviews","why","concerns","contact","join","big"],
+  hint:"Move your cursor to turn the bottle",
+  hero:function(el){import("./fx/bottle.js").then(function(m){m.default(el)}).catch(function(){el.classList.add("nofx")})}};
 </script>
+<script src="loader.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

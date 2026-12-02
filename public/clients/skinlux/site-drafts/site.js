@@ -292,6 +292,33 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
 .sb{position:fixed;left:12px;right:90px;bottom:16px;z-index:45;display:none}
 .sb .btn{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
 @media(max-width:700px){.sb{display:block}.sb.hide{display:none}}
+.tier,.offer,.cat,.mem,.prod .ph,.cl,.rv,.portrait{will-change:transform}
+.tlt{transition:transform .12s ease-out!important}
+.glr{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.38),transparent 55%);mix-blend-mode:soft-light;border-radius:inherit;font-style:normal}
+.tlt>.glr{opacity:1}
+.rv,.cl{position:relative}
+.hero.nofilm{background:var(--herobg,var(--alt));color:var(--heroink,#fff)}
+.hero.nofilm:after{display:none}
+.hero .fx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hero.split{place-items:center start;text-align:left}
+.hero.split .in{margin-left:6vw;max-width:640px;padding-left:0;padding-right:0}
+.hero.split p{margin-left:0}
+.hero.split .ct{justify-content:flex-start}
+.hero.top{place-items:start center}
+.hero.top .in{padding-top:6vh}
+.hero.top h1{font-size:clamp(40px,5.2vw,82px)}
+.hero.top p{margin:16px auto 26px}
+.hero.light{color:var(--ink)}
+.hero.light h1{text-shadow:none}
+.hero.light .kick{color:var(--accent)}
+.hero.light .btn.lt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero.light .btn.lt:hover{background:transparent;color:var(--ink)}
+.hero.light .btn.lo{background:rgba(255,255,255,.35);color:var(--ink);border-color:var(--ink)}
+.hero.light .btn.lo:hover{background:var(--ink);color:var(--bg)}
+.hero.light .cue{color:var(--ink)}.hero.light .cue:after{background:var(--ink)}
+.hero .hint{position:absolute;right:4vw;bottom:30px;font:600 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;opacity:.7;z-index:3}
+.hero.nofilm .in{pointer-events:none}.hero.nofilm .in a,.hero.nofilm .in button{pointer-events:auto}
+@media(max-width:820px){.hero.nofilm{min-height:760px}.hero.split{place-items:start center;text-align:center}.hero.split .in{margin:0 auto;padding:44px 6vw 0}.hero.split p{margin-left:auto}.hero.split .ct{justify-content:center}.hero .hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .wd,.hero .fd,[data-reveal]{opacity:1;transform:none;filter:none}.wipe[data-reveal]{clip-path:none}}
 `;
   var st = document.createElement("style"); st.textContent = css; document.head.insertBefore(st, document.head.firstChild);
@@ -327,12 +354,12 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
   + [["#about", "About"], ["#concerns", "Concerns"], ["#consult", "Consultations"], ["#offers", "Offers"], ["#treatments", "Treatments"], ["#team", "Our team"], ["#shop", "Shop"], ["#contact", "Contact"]].map(function (a, i) { return '<a href="' + a[0] + '" data-close style="transition-delay:' + (0.08 + i * 0.04) + 's">' + a[1] + '</a>'; }).join("")
   + '<small>Booragoon 0478 817 414<br>Leederville 0423 549 335<br>info@skinluxfaceandbody.com.au</small></nav></div>'
   + '<main id="top">'
-  + '<section class="hero" id="hero"><img class="poster" src="' + M + 'hero-poster.jpg" alt=""><video id="hv" autoplay muted loop playsinline preload="auto" poster="' + M + 'hero-poster.jpg"><source src="' + M + 'hero.mp4" type="video/mp4"></video><div class="fx" id="heroFx"></div>'
+  + '<section class="hero' + (O.film === false ? " nofilm" : "") + (O.heroClass ? " " + O.heroClass : "") + '" id="hero">' + (O.film === false ? "" : '<img class="poster" src="' + M + 'hero-poster.jpg" alt=""><video id="hv" autoplay muted loop playsinline preload="auto" poster="' + M + 'hero-poster.jpg"><source src="' + M + 'hero.mp4" type="video/mp4"></video>') + '<div class="fx" id="heroFx"></div>'
   + '<div class="in" id="heroIn"><span class="kick fd" style="animation-delay:.1s">' + (O.kicker || "Perth's premier skin clinic &middot; Booragoon &middot; Leederville") + '</span><h1>' + heroH + '</h1>'
   + '<p class="fd" style="animation-delay:1s">' + (O.sub || "Advanced technology, clinical treatments, dermal therapies and nurse led cosmetic injectables, in a private boutique clinic where you are never just a number.") + '</p>'
   + '<div class="ct fd" style="animation-delay:1.2s">' + bookLink("lt", "Book online") + '<a class="btn lo" href="' + S.links.skincheck + '">Free skin check</a></div></div>'
-  + '<div class="cue">SCROLL</div><div class="htabs" id="htabs"><button data-t="0">CONSULT</button><button data-t="4">HIFU</button><button data-t="8">LED</button><button data-t="12">CARBON</button><button data-t="16">NEEDLING</button><button data-t="20">TEAM</button></div></section>'
-  + '<div class="strip"><div>' + strip + '</div></div>'
+  + (O.hint ? '<div class="hint">' + O.hint + '</div>' : '') + '<div class="cue">SCROLL</div>' + (O.film === false ? "" : '<div class="htabs" id="htabs"><button data-t="0">CONSULT</button><button data-t="4">HIFU</button><button data-t="8">LED</button><button data-t="12">CARBON</button><button data-t="16">NEEDLING</button><button data-t="20">TEAM</button></div>') + '</section>'
+  + '<div class="strip" id="strip"><div>' + strip + '</div></div>'
   + '<section class="split" id="about"><div class="tx"><span class="kick" data-reveal>About Skinlux</span><h2 data-reveal style="--d:.1s">A holistic approach for natural, <em>glowing</em> skin.</h2>'
   + '<p data-reveal style="--d:.2s">Skinlux Face &amp; Body is a private boutique clinic in Booragoon, next to Garden City, and on Vincent Street in Leederville. We bring back confidence with advanced technology, clinical treatments, dermal therapies and cosmetic injectables.</p>'
   + '<p data-reveal style="--d:.3s">We never rush a treatment. We take the time to understand your skin, your goals and your budget, then build a plan you can keep.</p>'
@@ -341,11 +368,11 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
   + '<div class="vis"><div class="slides" id="slides">'
   + [["reception", "Booragoon, next to Garden City"], ["couch", "The Skinlux team"], ["analysis", "Advanced skin analysis"]].map(function (t, i) { return '<div class="' + (i ? "" : "on") + '">' + img(t[0], t[1]) + '<b>' + t[1] + '</b></div>'; }).join("")
   + '</div><div class="dots" id="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div></section>'
-  + '<section class="sec"><div class="w founder"><div class="portrait ph wipe" data-reveal data-par>' + img("jellie", "Jellie, founder of Skinlux") + '</div><div><span class="kick" data-reveal>Our founder</span><h2 data-reveal style="--d:.1s">Meet <em>Jellie</em></h2>'
+  + '<section class="sec" id="founder"><div class="w founder"><div class="portrait ph wipe" data-reveal data-par>' + img("jellie", "Jellie, founder of Skinlux") + '</div><div><span class="kick" data-reveal>Our founder</span><h2 data-reveal style="--d:.1s">Meet <em>Jellie</em></h2>'
   + '<blockquote data-reveal style="--d:.2s">Ageing is inevitable. Looking your age is optional, with the right treatment and the right help.</blockquote>'
   + '<p class="lede" data-reveal style="--d:.3s">Jellie has loved skin since her teens. She started Skinlux to give clients better treatment and better care, and to teach them what actually works for their skin, backed by science rather than social media.</p>'
   + '<ul data-reveal style="--d:.4s"><li>Founder and Director of Skinlux Face &amp; Body</li><li>Her favourites: Rejuran and regular skin needling</li><li>Works alongside registered nurse Leo and our dermal therapists</li></ul><div class="sig" data-reveal style="--d:.5s">Jellie</div><a class="btn o" href="#team" data-reveal style="--d:.55s">Meet the team <span class="ar">&rarr;</span></a></div></div></section>'
-  + '<section class="sec alt"><div class="w"><div class="c" data-reveal><span class="kick">Why Skinlux</span><h2>We love <em>healthy, glowing</em> skin.</h2></div><div class="pillars" style="margin-top:70px">'
+  + '<section class="sec alt" id="why"><div class="w"><div class="c" data-reveal><span class="kick">Why Skinlux</span><h2>We love <em>healthy, glowing</em> skin.</h2></div><div class="pillars" style="margin-top:70px">'
   + '<div data-reveal>' + sun + '<h3>Safe treatments</h3><p>Up to date, globally recognised skin treatments and therapies.</p></div>'
   + '<div data-reveal style="--d:.1s">' + plan + '<h3>Experienced team</h3><p>A highly trained team with over 15 years of experience.</p></div>'
   + '<div data-reveal style="--d:.2s">' + hand + '<h3>Results focused</h3><p>We learn your skin first and never rush your treatment.</p></div>'
@@ -359,16 +386,16 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
   + '<div class="tiers" id="tiers"></div><p class="help">Not sure who to see? Call Booragoon on <a href="tel:+61478817414">0478 817 414</a> or Leederville on <a href="tel:+61423549335">0423 549 335</a>, or message us in the chat.</p></div></section>'
   + '<section class="sec" id="offers"><div class="w"><div class="c" data-reveal><span class="kick">Packages &amp; promos</span><h2>This month\'s <em>offers</em></h2></div><div class="offers" id="offersBox"></div></div></section>'
   + '<section class="sec alt" id="treatments"><div class="w"><div class="c" data-reveal><span class="kick">Our treatments</span><h2>Lift. Clear. <em>Glow.</em></h2></div><div class="cats" id="cats"></div></div></section>'
-  + '<section class="sec"><div class="w tech"><div><span class="kick" data-reveal>Advanced technology</span><h2 data-reveal>Devices chosen for <em>results</em>.</h2><p class="lede" data-reveal style="margin:18px 0 34px">Each machine is matched to a concern and run on a set protocol, so your plan stays consistent from one visit to the next.</p><ol id="techList" data-reveal></ol></div><div class="techimg ph wipe" data-reveal id="techImg"></div></div></section>'
+  + '<section class="sec" id="tech"><div class="w tech"><div><span class="kick" data-reveal>Advanced technology</span><h2 data-reveal>Devices chosen for <em>results</em>.</h2><p class="lede" data-reveal style="margin:18px 0 34px">Each machine is matched to a concern and run on a set protocol, so your plan stays consistent from one visit to the next.</p><ol id="techList" data-reveal></ol></div><div class="techimg ph wipe" data-reveal id="techImg"></div></div></section>'
   + '<section class="sec alt" id="team"><div class="w"><div class="c" data-reveal><span class="kick">Our team</span><h2>Meet our <em>experts</em></h2></div><div class="team" id="teamBox"></div></div></section>'
-  + '<section class="sec c"><div class="w"><span class="kick" data-reveal>Client love</span><h2 data-reveal>Kind words from <em>our clients</em></h2></div><div class="revs" data-reveal><div class="trk" id="revs"></div></div></section>'
+  + '<section class="sec c" id="reviews"><div class="w"><span class="kick" data-reveal>Client love</span><h2 data-reveal>Kind words from <em>our clients</em></h2></div><div class="revs" data-reveal><div class="trk" id="revs"></div></div></section>'
   + '<section class="sec alt" id="shop"><div class="w"><div class="shophd"><div data-reveal><span class="kick">Shop online</span><h2>Keep the glow going <em>at home</em>.</h2><p class="lede" style="margin-top:14px;max-width:560px">Skincare Doctor, the range our therapists use and recommend in clinic.</p></div><div class="shopnav" data-reveal><button id="pl" aria-label="Previous products">&larr;</button><button id="pr" aria-label="More products">&rarr;</button></div></div><div class="prods" id="prods"></div>'
   + '<div class="c" style="margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="' + S.links.shop + '" target="_blank" rel="noopener">Shop all skincare <span class="ar">&rarr;</span></a><a class="btn o" href="' + S.links.vouchers + '" target="_blank" rel="noopener">Gift vouchers</a></div></div></section>'
   + '<section class="sec" id="contact"><div class="w"><div class="c" data-reveal><span class="kick">Get in touch</span><h2>Come and <em>see us</em></h2></div><div class="contact" id="contactBox"></div><p class="note">' + e(S.closure) + ' By appointment only.</p></div></section>'
   + '<section class="sign" id="join"><div class="ph" data-par>' + img("glow", "") + '</div><div class="w"><span class="kick" style="color:#fff" data-reveal>Join the Skinlux list</span><h2 data-reveal>Get <em style="color:#fff">15% off</em> your first appointment.</h2>'
   + '<form id="joinF" data-reveal><input name="fn" placeholder="First name" required autocomplete="given-name"><input name="em" type="email" placeholder="Email" required autocomplete="email"><button class="btn lt" type="submit">Sign up</button>'
   + '<label style="flex-basis:100%"><input type="checkbox" name="ok" style="min-width:0;margin-right:8px;vertical-align:middle"> Yes, send me Skinlux offers and news by email. Unsubscribe any time.</label></form><div class="ok" id="joinOk"></div></div></section>'
-  + '<div class="big"><div>' + "<span>Lifted.</span><span>Cleared.</span><span>Calm.</span><span>Glowing.</span>".repeat(4) + '</div></div>'
+  + '<div class="big" id="big"><div>' + "<span>Lifted.</span><span>Cleared.</span><span>Calm.</span><span>Glowing.</span>".repeat(4) + '</div></div>'
   + '</main>'
   + '<footer class="ft"><div class="w"><div><a class="logo" href="#top"><b>SKINLUX</b><small>FACE &amp; BODY</small></a><p>Restore confidence to become the best version of you. Private boutique skin clinic in Booragoon and Leederville, Perth.</p></div>'
   + '<div><h4>Visit</h4><a href="' + S.clinics[0].map + '" target="_blank" rel="noopener">Suite 15/135 Riseley St, Booragoon</a><a href="' + S.clinics[1].map + '" target="_blank" rel="noopener">316 Vincent St, Leederville</a><a href="mailto:info@skinluxfaceandbody.com.au">info@skinluxfaceandbody.com.au</a></div>'
@@ -380,6 +407,10 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
 
   document.body.insertAdjacentHTML("afterbegin", html);
   var calm = H.calm();
+  if (O.bodyClass) document.body.className += " " + O.bodyClass;
+  // each look can reorder sections or leave some out
+  if (O.order) { var mainEl = $("#top"); O.order.forEach(function (id) { var x = document.getElementById(id); if (x) mainEl.appendChild(x); }); }
+  (O.hide || []).forEach(function (id) { var x = document.getElementById(id); if (x) x.style.display = "none"; });
 
   // rotating offer bar
   (function () { var b = $$("#bar>div"), i = 0; if (b.length < 2 || calm) return; setInterval(function () { var c = b[i], n = b[(i + 1) % b.length]; c.className = "out"; n.className = ""; setTimeout(function () { c.className = "next"; }, 800); i = (i + 1) % b.length; }, 4500); })();
@@ -541,5 +572,22 @@ footer.ft{background:var(--ftbg);color:var(--ftink);padding:90px 0 40px}
   cs.setAttribute("data-widget-id", "6b04743831ba0fcd4f05b95f");
   cs.async = true; document.body.appendChild(cs);
 
+  // 3D tilt with a light glare on cards (desktop)
+  if (!calm && O.tilt !== false && matchMedia("(hover:hover)").matches) {
+    var tiltSel = ".tier,.offer,.cat,.mem,.prod .ph,.cl,.rv,.portrait";
+    setTimeout(function () {
+      $$(tiltSel).forEach(function (c) {
+        if (!c.querySelector(":scope>.glr")) { var g = document.createElement("i"); g.className = "glr"; c.appendChild(g); }
+        c.addEventListener("pointermove", function (ev) {
+          var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+          c.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 10) + "deg) rotateY(" + ((x - 0.5) * 12) + "deg) translateZ(10px)";
+          c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%"); c.classList.add("tlt");
+        });
+        c.addEventListener("pointerleave", function () { c.style.transform = ""; c.classList.remove("tlt"); });
+      });
+    }, 600);
+  }
+
+  if (typeof O.after === "function") { try { O.after(); } catch (err) { /* page still works */ } }
   H.reveal("[data-reveal]");
 })();

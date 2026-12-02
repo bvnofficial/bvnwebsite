@@ -32,17 +32,51 @@
 @media(max-width:700px){.hero .tabs{display:none}}
 .sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,250,242,.16) 50%,transparent 65%);background-size:250% 100%;animation:sw 9s ease-in-out infinite}
 @keyframes sw{from{background-position:150% 0}to{background-position:-100% 0}}
+/* look */
+.hero{background:var(--bg);perspective:1600px}
+.hero:after{display:none}
+.stage{position:absolute;inset:0;z-index:-3;overflow:hidden;transform-origin:50% 0;border-radius:calc(var(--p,0)*40px);transform:perspective(1600px) rotateX(calc(var(--p,0)*16deg + var(--rx,0deg))) rotateY(var(--ry,0deg)) scale(calc(1 - var(--p,0)*.16));box-shadow:0 60px 120px -40px rgba(30,25,20,.55)}
+.hero:not(.landed) .stage{transform:perspective(1600px) rotateX(24deg) scale(.72) translateY(80px);border-radius:40px;opacity:0}
+.hero .stage{transition:transform 1.8s cubic-bezier(.2,.8,.2,1),opacity 1.4s,border-radius 1.8s}
+.hero.landed .stage{transition:transform .25s ease-out,border-radius .25s}
+.stage video,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.38),rgba(20,15,12,.18) 40%,rgba(20,15,12,.6))}
+.stage .fx{z-index:1}
+.mem.fc{perspective:1200px;background:none;overflow:visible}
+.mem .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.mem.fc:hover .flip{transform:rotateY(180deg)}
+.mem .flip>.ph,.mem .flip>.lb{backface-visibility:hidden}
+.mem.fc:hover p{max-height:0;opacity:0}
+.mem .back{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);background:var(--ink);color:var(--bg);padding:34px;display:flex;flex-direction:column;justify-content:center;border-radius:var(--rad,2px)}
+.mem .back b{font:var(--h2w,400) 34px/1 var(--serif);margin-bottom:8px}.mem .back small{color:var(--accent);margin-bottom:18px}.mem .back p{max-height:none!important;opacity:1!important;font-size:15px}
+@media(hover:none){.mem.fc:hover .flip{transform:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <script src="content.js"></script>
 <script>
 window.SITE={n:4,name:"Classic",
+  loader:"classic",
   headline:"Perth's skin clinic for <em>lifted, clear</em> and calm skin.",
-  hero:function(el){
-    var l=document.createElement("div");l.className="sweep";el.appendChild(l);
+  bodyClass:"lk-classic",
+  hero:function(el){var l=document.createElement("div");l.className="sweep";el.appendChild(l);},
+  after:function(){
+    var h=document.getElementById("hero"),st=document.createElement("div");st.className="stage";
+    ["poster","hv","heroFx"].forEach(function(k){var x=k==="poster"?h.querySelector(".poster"):document.getElementById(k);if(x)st.appendChild(x)});
+    h.insertBefore(st,h.firstChild);
+    var calm=SLh.calm();
+    function upd(){var p=Math.min(1,scrollY/(innerHeight*0.9));st.style.setProperty("--p",p);}
+    if(!calm){addEventListener("scroll",function(){requestAnimationFrame(upd)},{passive:true});upd();
+      requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add("landed")})});}
+    else h.classList.add("landed");
+    h.addEventListener("pointermove",function(e){var r=h.getBoundingClientRect();st.style.setProperty("--rx",((e.clientY-r.top)/r.height-.5)*-4+"deg");st.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*6+"deg")});
+    document.querySelectorAll(".mem").forEach(function(m){var lb=m.querySelector(".lb"),p=m.querySelector("p");if(!p)return;
+      var back=document.createElement("div");back.className="back";back.innerHTML="<b>"+lb.querySelector("b").textContent+"</b><small>"+lb.querySelector("small").textContent+"</small><p>"+p.textContent+"</p>";
+      var inner=document.createElement("div");inner.className="flip";while(m.firstChild)inner.appendChild(m.firstChild);inner.appendChild(back);m.appendChild(inner);m.classList.add("fc");});
   }};
 </script>
+<script src="loader.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
