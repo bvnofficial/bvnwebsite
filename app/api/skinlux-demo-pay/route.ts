@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     if (view === "mine") {
       const ph = digits(str(u.get("phone"), 30));
       const r = ph.length >= 9 ? s.referrals.find((x) => digits(x.phone) === ph) : null;
-      return out(200, { ok: true, referral: r ? { code: r.code, points: r.points, value: r.points * POINT_VALUE, friends: r.friends.map((f) => ({ name: f.name.split(" ")[0], status: f.status })) } : null,
+      return out(200, { ok: true, referral: r ? { code: r.code, points: r.points, value: r.points * POINT_VALUE, friends: r.friends.map((f) => ({ name: f.name.replace(/^Sample:\s*/, "").split(" ")[0], status: f.status })) } : null,
         rules: { pointsPerFriend: POINTS_PER_REFERRAL, pointValue: POINT_VALUE } });
     }
     if (view === "all") {
