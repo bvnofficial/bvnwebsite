@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client profile | Skinlux HQ</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="hq-app.css?v=1">
+<script src="hq-app.js?v=1"></script>
+<style>
+.sbox{position:relative}
+.sbox input{font-size:16px;padding:13px 16px;border-radius:14px}
+.res{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -20px rgba(43,36,32,.35);z-index:5;max-height:420px;overflow:auto;display:none}
+.res a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.res a:hover,.res a.on{background:var(--cream,#f7f2ec)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.av.big{width:68px;height:68px;font-size:24px}
+.head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.head h1{margin:0;font-size:32px}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14px}
+.kv span{color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:12px;background:var(--sand);border-radius:99px;padding:3px 9px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.chips button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 16px 44px}
+.tl li i{position:absolute;left:4px;top:1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#9c8467}
+.tl li i.visit{background:#2b2420}.tl li i.msg{background:#6b8f9c}.tl li i.note{background:#b8925a}.tl li i.pay,.tl li i.buy{background:#3f7d5a}.tl li i.refund{background:#b83a2e}.tl li i.book{background:#7b6fa0}.tl li i.task{background:#c98a3a}
+.tl b{display:block;font-size:14.5px}
+.tl small{color:var(--muted);font-size:12.5px}
+.tl p{margin:3px 0 0;font-size:13.5px;color:#4a403a;white-space:pre-wrap}
+.when{float:right;color:var(--muted);font-size:12px;margin-left:10px}
+.amt{font-weight:700;margin-left:6px}
+.hint{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>Clients</span><span class="spacer"></span><a href="index.html#clients" style="color:inherit">Back to HQ</a></div>
+<div class="wrap">
+  <div class="top"><h1>Find a client</h1></div>
+  <div class="sbox"><input id="q" type="search" placeholder="Type a name, mobile or email" autocomplete="off"><div class="res" id="res"></div></div>
+  <p class="hint" id="hint">Search every client in GoHighLevel. Open one to see their details, every visit, message, note, payment and form in one timeline.</p>
+  <div id="prof"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var Q = window.HQ, $ = Q.$, esc = Q.esc, T = null, P = null, filt = "all";
+  var ICON = { visit: "V", msg: "M", note: "N", pay: "$", buy: "P", refund: "R", book: "B", task: "T", lead: "L", event: "E", start: "+" };
+  var FILTERS = [["all", "Everything"], ["visit", "Visits"], ["msg", "Messages"], ["note", "Notes"], ["money", "Payments"], ["book", "Bookings"], ["other", "Forms and other"]];
+  function ini(n) { return String(n || "?").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
+  function day(t) { return t ? new Date(t).toLocaleDateString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", year: "numeric" }) : ""; }
+  function m2(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-AU", { maximumFractionDigits: 2 }); }
+  $("q").addEventListener("input", function () {
+    clearTimeout(T); var v = $("q").value.trim();
+    if (v.length < 2) { $("res").style.display = "none"; return; }
+    T = setTimeout(function () {
+      Q.api("GET", "/api/skinlux-hq/client?q=" + encodeURIComponent(v)).then(function (d) {
+        if (!d.ok) { $("res").innerHTML = '<div class="empty">' + esc(d.error || "Search didn't work") + "</div>"; $("res").style.display = "block"; return; }
+        $("res").innerHTML = d.results.length ? d.results.map(function (c) {
+          return '<a href="?id=' + c.id + '"><span class="av">' + ini(c.name) + '</span><span style="flex:1;min-width:0"><b>' + esc(c.name) + '</b><br><small class="muted">' + esc([c.phone, c.email].filter(Boolean).join(" · ")) + "</small></span>" + (c.clinic ? '<span class="pill">' + Q.CL[c.clinic] + "</span>" : "") + "</a>";
+        }).join("") : '<div class="empty">No client matches "' + esc(v) + '".</div>';
+        $("res").style.display = "block";
+      });
+    }, 280);
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".sbox")) $("res").style.display = "none"; });
+  var id = new URLSearchParams(location.search).get("id");
+  if (id) load(id);
+  function load(id) {
+    $("hint").style.display = "none";
+    $("prof").innerHTML = '<div class="card sec empty">Loading everything about this client...</div>';
+    Q.api("GET", "/api/skinlux-hq/client?id=" + encodeURIComponent(id)).then(function (d) {
+      if (!d.ok) { $("prof").innerHTML = '<div class="card sec empty">' + esc(d.error || "Couldn't load this client") + "</div>"; return; }
+      P = d; draw();
+    });
+  }
+  function draw() {
+    var c = P.client, s = P.stats, f = c.flags;
+    var fl = (c.clinic ? '<span class="pill">' + Q.CL[c.clinic] + "</span>" : "") + (f.injectables ? '<span class="pill warn">Injectables: nurse only, no prices in messages</span>' : "") +
+      (f.intakeFlag ? '<span class="pill bad">Intake form flagged for a nurse</span>' : "") + (f.paused ? '<span class="pill bad">Automatic messages paused</span>' : "") +
+      (f.newsletter ? '<span class="pill ok">Said yes to marketing</span>' : '<span class="pill">No marketing consent</span>') + (f.vip ? '<span class="pill ok">VIP</span>' : "") + (f.timelyImport ? '<span class="pill">Imported from Timely</span>' : "") + (c.dnd ? '<span class="pill bad">Do not disturb</span>' : "");
+    var h = '<div class="card sec"><div class="head"><span class="av big">' + ini(c.name) + '</span><div style="flex:1;min-width:220px"><h1>' + esc(c.name) + '</h1><div class="flags">' + fl + "</div></div>" +
+      '<div class="row" style="gap:8px;flex-wrap:wrap">' + (c.phone ? '<a class="btn sm" href="tel:' + esc(c.phone) + '">Call</a><a class="btn sm ghost" href="sms:' + esc(c.phone) + '">Text</a>' : "") +
+      (P.convoId ? '<a class="btn sm ghost" href="index.html#inbox">Open in Inbox</a>' : "") + "</div></div></div>";
+    h += '<div class="kpis sec">' +
+      kpi("Visits", s.visits, s.timely.on ? s.timely.count + " in the Timely diary (last month)" : "From the staff app and bookings") +
+      kpi("Last visit", s.lastVisit ? day(s.lastVisit) : "None yet", "") +
+      kpi("Next booking", s.timely.next ? s.timely.next.split(",")[0] : "Not booked", s.timely.next ? s.timely.next.split(",").slice(1).join(",") : "No future booking found") +
+      kpi("Spent", s.spent === null ? "Owner only" : "$" + (s.spent || 0).toLocaleString("en-AU"), "Visits and products we can see") + "</div>";
+    h += '<div class="row2 sec"><div class="card"><h2>Details</h2><div class="kv sec">' +
+      row("Mobile", c.phone) + row("Email", c.email) + row("Date of birth", c.dob) + row("Address", c.address) + row("Client since", day(c.added)) + row("Came from", c.source) +
+      c.fields.map(function (x) { return row(x.n, x.v); }).join("") + "</div></div>" +
+      '<div class="card"><h2>Tags</h2><p class="sub">Tags drive the automatic messages. For example rebook-due starts the rebooking reminder.</p><div class="tags">' + (c.tags.length ? c.tags.map(function (t) { return "<i>" + esc(t) + "</i>"; }).join("") : '<span class="muted">No tags</span>') + "</div></div></div>";
+    h += '<div class="card sec"><h2>History</h2><p class="sub">Newest first. Everything from Timely, the staff app, messages, notes, the shop, forms and bookings in one line.</p><div class="chips" id="chips">' +
+      FILTERS.map(function (x) { return '<button data-f="' + x[0] + '"' + (filt === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") + '</div><ul class="tl" id="tl"></ul></div>';
+    $("prof").innerHTML = h;
+    [].forEach.call(document.querySelectorAll("#chips button"), function (b) { b.onclick = function () { filt = b.dataset.f; draw(); }; });
+    var list = P.timeline.filter(function (i) {
+      if (filt === "all") return true; if (filt === "money") return i.k === "pay" || i.k === "refund" || i.k === "buy";
+      if (filt === "other") return ["event", "task", "lead", "start"].indexOf(i.k) > -1; return i.k === filt;
+    });
+    $("tl").innerHTML = list.length ? list.map(function (i) {
+      return '<li><i class="' + i.k + '">' + (ICON[i.k] || "*") + '</i><span class="when">' + Q.when(i.at) + "</span><b>" + esc(i.t) + (typeof i.v === "number" && i.v ? '<span class="amt">' + m2(i.v) + "</span>" : "") + "</b>" + (i.who ? "<small>" + esc(i.who) + "</small>" : "") + (i.d ? "<p>" + esc(i.d) + "</p>" : "") + "</li>";
+    }).join("") : '<li class="empty" style="padding-left:0">Nothing here yet.</li>';
+  }
+  function kpi(l, v, sm) { return '<div class="card kpi"><div class="l">' + l + '</div><div class="v" style="font-size:22px">' + esc(String(v)) + "</div>" + (sm ? "<small>" + esc(sm) + "</small>" : "") + "</div>"; }
+  function row(k, v) { return v ? "<span>" + esc(k) + "</span><div>" + esc(v) + "</div>" : ""; }
+})();
+</script>
+</body>
+</html>

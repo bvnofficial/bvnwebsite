@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments and referrals DEMO | Skinlux HQ</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="hq-app.css?v=1">
+<script src="hq-app.js?v=1"></script>
+<style>
+.demo{background:#e0b25b;color:#2b2420;text-align:center;font-size:13px;padding:7px 12px;font-weight:600}
+.tabsx{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.tabsx button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer}
+.tabsx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.split div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.split b{display:block;font-size:18px}
+.split small{color:var(--muted)}
+.refund{background:#fbf6ee;border:1px solid #e7d6bb;border-radius:14px;padding:16px;margin-top:12px}
+.refund .sum{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:14.5px;margin:10px 0}
+.refund .sum b{text-align:right}
+.refund .sum .big{font-size:18px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:10px}
+.chk input{width:auto;margin-top:3px}
+.fr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fr:last-child{border-bottom:0}
+.fr .grow{flex:1}
+.how{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+.how li{counter-increment:s;position:relative;padding:0 0 12px 38px;font-size:14px}
+.how li:before{content:counter(s);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.rlink{font-size:13px}
+</style>
+</head>
+<body>
+<div class="demo">DEMO: sample payments, no card is charged and no client is texted. This is how payments would run on the new booking system.</div>
+<div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>Payments and referrals</span><span class="spacer"></span><a href="booking.html" style="color:inherit;margin-right:14px">Booking system DEMO</a><a href="index.html" style="color:inherit">Back to HQ</a></div>
+<div class="wrap">
+  <div class="top"><h1>Payments and referrals</h1><div id="seg"></div></div>
+  <div class="tabsx" id="tabs"><button data-t="pay" class="on">Payments</button><button data-t="take">Take a payment</button><button data-t="report">Takings and GST</button><button data-t="ref">Referrals</button></div>
+
+  <section id="t-pay">
+    <div class="kpis sec" id="kpis"></div>
+    <div class="card sec"><h2>Every payment</h2><p class="sub">Online deposits, tablet taps, desk card and cash in one list. Tap Refund on any line: HQ works out the 10% service charge for you, per the <a class="rlink" href="../policies/refund.html" target="_blank" rel="noopener">refund policy</a>.</p>
+      <input id="q" type="search" placeholder="Search a client, treatment or reference">
+      <div class="scroll sec"><table id="tbl"></table></div>
+      <div id="rbox"></div>
+    </div>
+  </section>
+
+  <section id="t-take" hidden>
+    <div class="row2 sec">
+      <div class="card"><h2>Take a payment</h2><p class="sub">At the desk after a treatment, or for a product or voucher.</p>
+        <label>Client</label><input id="tClient" placeholder="Full name">
+        <label>Mobile</label><input id="tPhone" placeholder="04xx xxx xxx" inputmode="tel">
+        <label>What for</label><input id="tItem" placeholder="Skin needling full face">
+        <label>Type</label><select id="tKind"><option value="treatment">Treatment</option><option value="product">Product</option><option value="voucher">Gift voucher</option><option value="deposit">Deposit</option></select>
+        <label>Amount ($)</label><input id="tAmt" type="number" min="0" step="0.5" inputmode="decimal">
+        <label>How they pay</label><select id="tMethod"><option>Tap on tablet</option><option>Card at desk</option><option>Cash</option><option>Points</option></select>
+        <button class="btn" id="tGo" style="margin-top:14px">Take payment (demo)</button><p class="err" id="tErr"></p>
+      </div>
+      <div class="card"><h2>How it works with Stripe</h2>
+        <ol class="how">
+          <li><b>Online:</b> the client picks a time, ticks the refund policy and pays the deposit by card, Apple Pay or Google Pay. Stripe holds the card details, never Skinlux.</li>
+          <li><b>At the desk:</b> the tablet becomes the card reader (Stripe Tap to Pay). The client taps their card or phone, no extra machine.</li>
+          <li><b>Cash:</b> the team records it here so the takings report adds up.</li>
+          <li><b>Every payment</b> lands in GoHighLevel on the client and shows here and in the client's history.</li>
+          <li><b>Refunds</b> are done from HQ: pick the payment, HQ shows the 10% charge and what goes back, one tap sends it back to the card.</li>
+          <li><b>Money</b> lands in the Skinlux bank account from Stripe, usually two business days later.</li>
+        </ol>
+        <p class="sub">The internet drops? Turn on a phone's hotspot for the tablet, or take cash and record it here once you're back online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-report" hidden>
+    <div class="card sec"><div class="row between wrap"><h2>Takings and GST</h2><div class="seg" id="per"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div></div>
+      <p class="sub">For the accountant. GST is shown as 1/11 of the net takings, which is right when every line is GST taxable. Download gives a spreadsheet of every line.</p>
+      <div class="kpis" id="rk"></div>
+      <div class="row2 sec"><div><h2 style="font-size:16px">By how they paid</h2><div id="rm"></div></div><div><h2 style="font-size:16px">By type</h2><div id="rt"></div></div></div>
+      <button class="btn ghost sm sec" id="csv">Download spreadsheet (CSV)</button>
+    </div>
+  </section>
+
+  <section id="t-ref" hidden>
+    <div class="row2 sec">
+      <div class="card"><h2>Referral program</h2><p class="sub">Each client gets a code. A friend books with it and gets their first visit offer by text. Once the friend has been in, the client earns <b id="pp">500</b> points (<b id="pv">$50</b> off their next treatment).</p>
+        <div class="kpis" id="refk" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div class="list sec" id="refl"></div>
+      </div>
+      <div class="card"><h2>Try it</h2>
+        <label>Give a client a code</label><div class="row" style="gap:8px"><input id="jName" placeholder="Client name"><input id="jPhone" placeholder="Mobile" inputmode="tel"></div>
+        <button class="btn sm" id="jGo" style="margin-top:8px">Make their code</button>
+        <label style="margin-top:18px">A friend used a code</label><div class="row" style="gap:8px"><input id="uCode" placeholder="Code, e.g. AMELIA50"><input id="uName" placeholder="Friend's name"></div>
+        <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" id="uBook">Friend booked</button><button class="btn sm" id="uVisit">Friend visited (points)</button></div>
+        <p class="err" id="jErr"></p>
+        <p class="sub sec">Partners like a dermatologist get their own code too, so HQ shows how many clients each partner sends.</p>
+      </div>
+    </div>
+  </section>
+  <p class="sub sec" style="text-align:right"><button class="btn ghost sm" id="reset">Reset the demo data</button></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var Q = window.HQ, $ = Q.$, esc = Q.esc, D = null, clinic = "both", days = 30, open = null;
+  function m2(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function kpi(l, v, s) { return '<div class="card kpi"><div class="l">' + l + '</div><div class="v">' + v + "</div>" + (s ? "<small>" + s + "</small>" : "") + "</div>"; }
+  clinic = Q.clinicSeg($("seg"), function (c) { clinic = c; load(); }, true);
+  [].forEach.call(document.querySelectorAll("#tabs button"), function (b) {
+    b.onclick = function () { [].forEach.call(document.querySelectorAll("#tabs button"), function (x) { x.classList.toggle("on", x === b); });
+      ["pay", "take", "report", "ref"].forEach(function (t) { $("t-" + t).hidden = t !== b.dataset.t; }); };
+  });
+  [].forEach.call(document.querySelectorAll("#per button"), function (b) {
+    b.onclick = function () { [].forEach.call(document.querySelectorAll("#per button"), function (x) { x.classList.toggle("on", x === b); }); days = +b.dataset.d; load(); };
+  });
+  function load() {
+    var to = Date.now() + 60000, from = days === 1 ? new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Perth" }) + "T00:00:00+08:00").getTime() : to - days * 864e5;
+    Q.api("GET", "/api/skinlux-demo-pay?view=all&clinic=" + clinic + "&from=" + from + "&to=" + to).then(function (d) {
+      if (!d.ok) { $("tbl").innerHTML = '<tr><td class="empty">' + esc(d.error || "Couldn't load payments") + "</td></tr>"; return; }
+      D = d; draw();
+    });
+  }
+  function mine() { return D.payments.filter(function (p) { return clinic === "both" || p.clinic === clinic; }); }
+  function draw() {
+    var r = D.report, q = ($("q").value || "").toLowerCase();
+    $("kpis").innerHTML = kpi("Taken", m2(r.gross), r.count + " payments, last " + days + " days") + kpi("Refunded", m2(r.refunds), "Back to cards") +
+      kpi("Service charge kept", m2(r.feesKept), "10% on change of mind refunds") + kpi("Net", m2(r.net), "GST inside: " + m2(r.gst));
+    var list = mine().filter(function (p) { return !q || (p.client + " " + p.item + " " + p.ref + " " + p.phone).toLowerCase().indexOf(q) > -1; });
+    $("tbl").innerHTML = "<tr><th>When</th><th>Client</th><th>For</th><th>How</th><th>Amount</th><th></th></tr>" + (list.length ? list.map(function (p) {
+      var left = p.kind === "refund" ? 0 : p.amount - (p.refunded || 0);
+      return "<tr><td>" + Q.when(p.at) + '</td><td><b>' + esc(p.client) + '</b><div class="muted" style="font-size:12px">' + esc(Q.CL[p.clinic]) + " &middot; " + esc(p.ref) + "</div></td><td>" + esc(p.item) +
+        (p.policy ? ' <span class="pill ok">policy ticked</span>' : "") + (p.note ? '<div class="muted" style="font-size:12px">' + esc(p.note) + "</div>" : "") + "</td><td>" + esc(p.method) + '</td><td style="white-space:nowrap;' + (p.amount < 0 ? "color:#b83a2e" : "") + '"><b>' + m2(p.amount) + "</b>" +
+        (p.refunded ? '<div class="muted" style="font-size:12px">' + m2(p.refunded) + " refunded</div>" : "") + "</td><td>" + (left > 0.001 && p.method !== "Points" ? '<button class="btn sm ghost" data-r="' + p.id + '">Refund</button>' : "") + "</td></tr>";
+    }).join("") : '<tr><td colspan="6" class="empty">No payments match.</td></tr>');
+    [].forEach.call(document.querySelectorAll("[data-r]"), function (b) { b.onclick = function () { refundBox(b.dataset.r); }; });
+    $("rk").innerHTML = $("kpis").innerHTML;
+    function bars(o) { var k = Object.keys(o), mx = Math.max.apply(null, k.map(function (x) { return o[x]; }).concat([1]));
+      return k.length ? k.sort(function (a, b) { return o[b] - o[a]; }).map(function (x) { return '<div class="fr"><span class="grow">' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '</span><div class="meter" style="width:120px"><span style="width:' + (o[x] / mx * 100) + '%"></span></div><b>' + m2(o[x]) + "</b></div>"; }).join("") : '<p class="muted">Nothing yet.</p>'; }
+    $("rm").innerHTML = bars(r.byMethod); $("rt").innerHTML = bars(r.byKind);
+    var refs = D.referrals, pts = refs.reduce(function (a, x) { return a + x.points; }, 0), fr = refs.reduce(function (a, x) { return a + x.friends.length; }, 0);
+    $("pp").textContent = D.rules.pointsPerFriend; $("pv").textContent = "$" + Math.round(D.rules.pointsPerFriend * D.rules.pointValue);
+    $("refk").innerHTML = kpi("Clients with a code", refs.length) + kpi("Friends sent", fr) + kpi("Points owed", pts.toLocaleString("en-AU"), "$" + Math.round(pts * D.rules.pointValue) + " of treatments");
+    $("refl").innerHTML = refs.slice().sort(function (a, b) { return b.friends.length - a.friends.length; }).map(function (x) {
+      return '<div class="it"><div class="grow"><b>' + esc(x.name) + ' <span class="pill">' + esc(x.code) + "</span></b><small>" + (x.friends.length ? x.friends.map(function (f) { return esc(f.name) + " (" + f.status + ")"; }).join(", ") : "No friends yet") + "</small></div><b>" + x.points + " pts</b></div>";
+    }).join("") || '<p class="muted">No codes yet.</p>';
+    if (open) refundBox(open);
+  }
+  function refundBox(id) {
+    open = id;
+    var p = D.payments.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var left = Math.round((p.amount - (p.refunded || 0)) * 100) / 100;
+    $("rbox").innerHTML = '<div class="refund"><h2>Refund ' + esc(p.client) + "</h2><p class=\"sub\">" + esc(p.item) + ", " + m2(p.amount) + " by " + esc(p.method) + ". " + m2(left) + " can still be refunded.</p>" +
+      '<label>How much to refund ($)</label><input id="rAmt" type="number" step="0.5" value="' + left + '">' +
+      '<label>Why</label><select id="rWhy"><option value="cancel">Cancelled with 24 hours\' notice (10% kept)</option><option value="mind">Change of mind on a product (10% kept)</option><option value="legal">Faulty product or service problem (full refund, consumer law)</option><option value="goodwill">Goodwill, owner approved (full refund)</option></select>' +
+      '<div class="sum" id="rSum"></div><div class="row" style="gap:8px"><button class="btn" id="rGo">Refund to card (demo)</button><button class="btn ghost" id="rNo">Close</button></div><p class="err" id="rErr"></p></div>';
+    function quote() {
+      var legal = ["legal", "goodwill"].indexOf($("rWhy").value) > -1, a = Math.min(left, Math.max(0, parseFloat($("rAmt").value) || 0)), fee = legal ? 0 : Math.round(a * 10) / 100;
+      $("rSum").innerHTML = "<span>Refund amount</span><b>" + m2(a) + "</b><span>Service charge kept" + (legal ? " (none, full refund)" : " (10%)") + "</span><b>" + m2(fee) + '</b><span class="big">Back to the client\'s card</span><b class="big">' + m2(a - fee) + "</b>";
+    }
+    $("rAmt").oninput = quote; $("rWhy").onchange = quote; quote();
+    $("rNo").onclick = function () { open = null; $("rbox").innerHTML = ""; };
+    $("rGo").onclick = function () {
+      var legal = ["legal", "goodwill"].indexOf($("rWhy").value) > -1;
+      Q.api("POST", "/api/skinlux-demo-pay", { action: "refund", id: id, amount: parseFloat($("rAmt").value) || 0, legal: legal, reason: $("rWhy").selectedOptions[0].textContent }).then(function (d) {
+        if (!d.ok) { $("rErr").textContent = d.error || "Couldn't refund"; return; }
+        Q.toast(m2(-d.refund.amount) + " refunded (demo)"); open = null; $("rbox").innerHTML = ""; load();
+      });
+    };
+    $("rbox").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("q").oninput = function () { if (D) draw(); };
+  $("tGo").onclick = function () {
+    Q.api("POST", "/api/skinlux-demo-pay", { action: "sale", clinic: clinic === "both" ? "booragoon" : clinic, client: $("tClient").value, phone: $("tPhone").value, item: $("tItem").value, kind: $("tKind").value, method: $("tMethod").value, amount: parseFloat($("tAmt").value) || 0 }).then(function (d) {
+      if (!d.ok) { $("tErr").textContent = d.error || "Couldn't take it"; return; }
+      $("tErr").textContent = ""; Q.toast(m2(d.payment.amount) + " taken by " + d.payment.method + " (demo)"); ["tClient", "tPhone", "tItem", "tAmt"].forEach(function (k) { $(k).value = ""; }); load();
+    });
+  };
+  function refCall(body, msg) { return Q.api("POST", "/api/skinlux-demo-pay", body).then(function (d) { if (!d.ok) { $("jErr").textContent = d.error || "Didn't work"; return; } $("jErr").textContent = ""; Q.toast(msg(d)); load(); }); }
+  $("jGo").onclick = function () { refCall({ action: "join", name: $("jName").value, phone: $("jPhone").value }, function (d) { return "Their code is " + d.code; }); };
+  $("uBook").onclick = function () { refCall({ action: "referral", code: $("uCode").value, friend: $("uName").value, status: "booked" }, function () { return "Friend added as booked"; }); };
+  $("uVisit").onclick = function () { refCall({ action: "referral", code: $("uCode").value, friend: $("uName").value, status: "visited" }, function () { return "Points added"; }); };
+  $("csv").onclick = function () {
+    var rows = [["Date", "Clinic", "Client", "For", "Type", "Method", "Amount", "Service charge kept", "Reference"]].concat(mine().map(function (p) {
+      return [new Date(p.at).toLocaleString("en-AU", { timeZone: "Australia/Perth" }), Q.CL[p.clinic], p.client, p.item, p.kind, p.method, p.amount.toFixed(2), (p.fee || 0).toFixed(2), p.ref]; }));
+    var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "skinlux-takings-demo.csv"; a.click();
+  };
+  $("reset").onclick = function () { if (!confirm("Put the sample payments back and clear demo changes?")) return; Q.api("POST", "/api/skinlux-demo-pay", { action: "reset" }).then(function () { Q.toast("Demo reset"); load(); }); };
+  load();
+})();
+</script>
+</body>
+</html>

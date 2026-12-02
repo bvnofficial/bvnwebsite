@@ -18,6 +18,9 @@
   .head .logo{width:46px;height:46px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
   .head h1{margin:0;font-size:25px}
   .muted{color:var(--mut);font-size:13.5px}
+  .pol{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;margin:14px 0 0;text-align:left;color:var(--ink)}
+  .pol input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#2b2420}
+  .pol a{color:#8a6a3c}
   /* steps */
   .steps{position:relative;display:flex;justify-content:space-between;margin:6px 4px 18px}
   .steps:before{content:"";position:absolute;left:14px;right:14px;top:13px;height:3px;background:var(--sand);border-radius:3px}
@@ -407,10 +410,12 @@
   /* ---------- 6. deposit with a hold timer ---------- */
   function payStep() {
     var end = Date.now() + 15 * 60000;
-    $("main").innerHTML = '<div class="pane"><h2>Lock in your spot</h2><p class="muted">A $' + done.deposit + " non-refundable deposit secures " + ampm(done.start) + " on " + niceD(done.date) + ". It comes off the cost of your treatment.</p>" +
+    $("main").innerHTML = '<div class="pane"><h2>Lock in your spot</h2><p class="muted">A $' + done.deposit + " deposit secures " + ampm(done.start) + " on " + niceD(done.date) + ". It comes off the cost of your treatment. Move it free with 24 hours' notice.</p>" +
       '<div class="hold"><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#efe7df" stroke-width="4"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="#2b2420" stroke-width="4" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg><div><span class="muted">We\'re holding this time for you</span><br><b id="clk">15:00</b></div></div>' +
       '<div class="note">Demo: no card details are taken here. In the real system this is a secure card payment.</div>' +
-      '<p class="err" id="er"></p><button class="go" id="pay">Pay $' + done.deposit + ' deposit (demo)</button><button class="back" id="later">I\'ll pay later</button></div>';
+      '<label class="pol"><input type="checkbox" id="pol"> <span>I agree to the <a href="../policies/refund.html" target="_blank" rel="noopener">refund and cancellation policy</a> and the <a href="../policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>. Cancelling with 24 hours' notice refunds the deposit less a 10% service charge; later than that, the deposit is kept.</span></label>' +
+      '<label class="pol" style="display:block"><span>Referral code (optional)</span><input id="rc" placeholder="e.g. AMELIA50" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;text-transform:uppercase"></label>' +
+      '<p class="err" id="er"></p><button class="go" id="pay" disabled>Pay $' + done.deposit + ' deposit (demo)</button><button class="back" id="later">I\'ll pay later</button></div>';
     clearInterval(holdT);
     holdT = setInterval(function () {
       var left = Math.max(0, end - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
@@ -418,8 +423,13 @@
       $("clk").textContent = m + ":" + ("0" + s).slice(-2); $("ring").setAttribute("stroke-dashoffset", String(94.2 * (1 - left / 900000)));
       if (!left) clearInterval(holdT);
     }, 500);
+    $("pol").onchange = function () { $("pay").disabled = !$("pol").checked; };
     $("pay").onclick = function () {
+      if (!$("pol").checked) { $("er").textContent = "Please tick that you agree to the refund policy first."; return; }
       $("pay").disabled = true; $("pay").textContent = "Paying...";
+      var who = (me.first + " " + (me.last || "")).trim(), code = ($("rc").value || "").trim();
+      api("POST", "/api/skinlux-demo-pay", { action: "pay", clinic: done.clinic || b.clinic, client: who, phone: me.phone, item: (b.svc ? b.svc.name : "Treatment") + " deposit", amount: done.deposit, policy: true, ref: done.ref, method: "Online card" });
+      if (code) api("POST", "/api/skinlux-demo-pay", { action: "referral", code: code, friend: who, status: "booked" });
       api("POST", "/api/skinlux-demo-book", { action: "pay", ref: done.ref, phone: me.phone }).then(function (d) {
         if (!d.ok) { $("pay").disabled = false; $("pay").textContent = "Try again"; $("er").textContent = d.error; return; }
         clearInterval(holdT); done = d.appt; go(6);
@@ -447,7 +457,7 @@
     };
     $("map").onclick = function () { window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Skinlux " + ADDR[done.clinic]), "_blank", "noopener"); };
     $("cx").onclick = function () {
-      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " The deposit is non-refundable." : ""))) return;
+      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " With 24 hours' notice the deposit is refunded less a 10% service charge." : ""))) return;
       api("POST", "/api/skinlux-demo-book", { action: "cancel", ref: done.ref, phone: me.phone }).then(function (d) { if (d.ok) $("main").innerHTML = '<div class="pane"><h2>Cancelled</h2><p class="muted">Booking ' + esc(done.ref) + " is cancelled. Hope to see you soon.</p></div>"; else alert(d.error); });
     };
     $("again").onclick = function () { done = null; b = { clinic: b.clinic, svc: null, staff: "", date: "", time: "", pick: "" }; plan = null; go(1); };

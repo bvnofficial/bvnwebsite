@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How your system works | Skinlux HQ</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="hq-app.css?v=1">
+<style>
+body{background:#F7F2EC}
+.hero{background:#2B2420;color:#F7F2EC;padding:46px 20px 40px;text-align:center}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,5vw,48px);margin:0 0 10px;color:#fff}
+.hero p{max-width:640px;margin:0 auto;opacity:.85;font-size:16px;line-height:1.6}
+.toc{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 14px}
+.toc a{flex:none;font-size:13.5px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;background:#fff}
+.toc a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:980px}
+section.blk{padding-top:34px}
+section.blk>h2{font-family:var(--serif);font-size:32px;margin:0 0 6px}
+section.blk>.lede{font-size:15.5px;color:#4a403a;margin:0 0 16px;line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.it b{display:block;font-size:15.5px;margin-bottom:4px}
+.it p{margin:0;font-size:14px;color:#4a403a;line-height:1.5}
+.it a{font-size:13.5px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.st.live{background:#e3f1e8;color:#2f6b48}.st.wait{background:#fbefd6;color:#8a5a12}.st.demo{background:#ece7f6;color:#5b4b8a}.st.you{background:#fde5e1;color:#a2382b}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative;margin-top:10px}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,1fr)}}
+.node{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;transition:all .4s;position:relative}
+.node .ic{width:48px;height:48px;margin:0 auto 8px;border-radius:14px;background:#efe7df;display:grid;place-items:center;font-size:20px;font-weight:700;color:#2B2420;transition:all .4s}
+.node b{display:block;font-size:14.5px}
+.node small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.node.on{border-color:#B8925A;transform:translateY(-6px);box-shadow:0 18px 34px -18px rgba(120,80,30,.55)}
+.node.on .ic{background:#B8925A;color:#fff}
+.node:not(:last-child):after{content:"";position:absolute;right:-12px;top:40px;width:14px;height:2px;background:#d8c8b4}
+@media(max-width:820px){.node:after{display:none}}
+.story{background:#2B2420;color:#f3e9dc;border-radius:16px;padding:16px 20px;margin-top:14px;min-height:78px;font-size:15px;line-height:1.55}
+.story b{color:#e2c391}
+.ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* sample client */
+.prof{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.prof .ph{display:flex;gap:14px;align-items:center;padding:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.av{width:56px;height:56px;border-radius:50%;background:#2B2420;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.prof .ph h3{margin:0;font-size:22px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pills i{font-style:normal;font-size:11.5px;border-radius:99px;padding:3px 9px;background:#efe7df}
+.pills i.g{background:#e3f1e8;color:#2f6b48}.pills i.w{background:#fbefd6;color:#8a5a12}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+@media(max-width:640px){.pk{grid-template-columns:repeat(2,1fr)}}
+.pk div{padding:12px 16px;border-right:1px solid var(--line)}
+.pk small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pk b{font-size:17px}
+.tl{list-style:none;margin:0;padding:16px 18px}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tl li:last-child{border-bottom:0}
+.tl li span{color:var(--muted);font-size:12.5px}
+.callout{border-left:4px solid #B8925A;background:#fff;border-radius:0 14px 14px 0;padding:14px 18px;margin:14px 0;font-size:14.5px;line-height:1.55}
+/* workflows */
+details.wf{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.wf summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15.5px;list-style:none;display:flex;gap:10px;align-items:center}
+details.wf summary::-webkit-details-marker{display:none}
+details.wf summary .n{width:28px;height:28px;border-radius:50%;background:#2B2420;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+details.wf summary small{font-weight:400;color:var(--muted);margin-left:auto;font-size:12.5px}
+.steps{padding:0 18px 16px 56px}
+.step{position:relative;padding:0 0 14px 0}
+.step:before{content:"";position:absolute;left:-26px;top:6px;width:10px;height:10px;border-radius:50%;background:#B8925A}
+.step:after{content:"";position:absolute;left:-22px;top:18px;bottom:-4px;width:2px;background:#eadfd3}
+.step:last-child:after{display:none}
+.step b{font-size:13.5px}
+.bub{background:#f1ebe4;border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:14px;margin-top:6px;max-width:560px;line-height:1.5}
+/* sop */
+.sop{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sop .it ol{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:#4a403a}
+.gl{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.gl b{font-weight:700}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 70px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><a href="index.html" class="brand">SKINLUX HQ</a><span>How your system works</span><span class="spacer"></span><a href="index.html" style="color:inherit">Back to HQ</a></div>
+<div class="hero"><h1>Your Skinlux system, explained</h1><p>Everything we've set up for Skinlux in one page: what's working today, what's waiting on you, what we talked about on our call on 2 December, and how a client moves through the system. Take it one section at a time.</p></div>
+<nav class="toc"><a href="#now">1. Working today</a><a href="#you">2. Waiting on you</a><a href="#offer">3. What we offered</a><a href="#flow">4. How it connects</a><a href="#client">5. A client in HQ</a><a href="#wf">6. Automatic messages</a><a href="#sop">7. Team routine</a><a href="#words">8. Words we use</a></nav>
+<div class="wrap">
+
+<section class="blk" id="now">
+  <h2>1. Working today</h2>
+  <p class="lede">These are live and running for both clinics right now. Timely still takes your bookings; everything below works around it.</p>
+  <div class="grid3">
+    <div class="it"><span class="st live">LIVE</span><b>Skinlux HQ (this dashboard)</b><p>Both clinics in one place: today's Timely diary, leads, messages, clients, team and reports. Your manager has her own login without revenue.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>AI receptionist on 08 9560 6200</b><p>Answers every call, any time. Gives real free times from Timely, answers questions from your aftercare and price list, and sends you a booking request. Transfers to the clinic or to you when needed.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>AI chat on the website</b><p>The chat box in your colours. Same knowledge as the phone. Takes name, mobile and email, shows real free times, files a booking request.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>AI booking requests</b><p>Every phone or chat booking lands in HQ. You approve a time, assign it to the team, or decline. HQ ticks it off when it appears in Timely.</p><a href="bookings.html">Open booking requests</a></div>
+    <div class="it"><span class="st live">LIVE</span><b>Staff app with PIN sign in</b><p>Like Timely: pick your name, type your PIN. Tap "Treatment done" after each client, see messages, call backs and training.</p><a href="../staff/index.html" target="_blank" rel="noopener">Open the staff app</a></div>
+    <div class="it"><span class="st live">LIVE</span><b>Skin check and treatment quiz</b><p>Clients pick their concerns and take a selfie; it suggests one first step from your flowchart. Every result becomes a lead in GoHighLevel.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>Offer pages</b><p>HIFU from $174 and Carbon Laser from $247 are built, with a spots left counter and a claim form. They're switched off until you check them.</p><a href="offers.html">Open your offers</a></div>
+    <div class="it"><span class="st live">LIVE</span><b>Intake forms, waitlist, client app</b><p>Online intake and consent with nurse flags, a waitlist that fills cancellations, and My Skinlux for each client: aftercare, history, messages.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>Shopify orders and aftercare</b><p>Every online order lands on the client in GoHighLevel. All 18 of your aftercare guides are loaded into the texts, the client app and the AI.</p></div>
+    <div class="it"><span class="st live">LIVE</span><b>Client profiles with full history</b><p>Search any client and see every visit, message, note, form and payment in one timeline.</p><a href="client.html">Search a client</a></div>
+    <div class="it"><span class="st demo">DEMO</span><b>New website, five looks</b><p>Five designs using your photos, team, reviews and Shopify products, with the live chat built in.</p><a href="../site-drafts/index.html" target="_blank" rel="noopener">See the five looks</a></div>
+    <div class="it"><span class="st demo">DEMO</span><b>Booking system, payments and referrals</b><p>The Timely replacement we showed you. Section 3 explains it.</p><a href="booking.html">Open the booking demo</a></div>
+  </div>
+</section>
+
+<section class="blk" id="you">
+  <h2>2. Waiting on you</h2>
+  <p class="lede">These are the only things holding the rest back. Each one is a few minutes.</p>
+  <div class="grid3">
+    <div class="it"><span class="st you">YOU</span><b>Set each staff member's PIN</b><p>HQ, Settings, Team, PIN column. Until then the names in the staff app are greyed out.</p><a href="settings.html">Open Settings</a></div>
+    <div class="it"><span class="st you">YOU</span><b>Check the two offers, then switch them on</b><p>Usual price, number of spots and end date for HIFU and Carbon Laser. Then press Turn on.</p><a href="offers.html">Open your offers</a></div>
+    <div class="it"><span class="st you">YOU</span><b>Two offer lines for the messages</b><p>The offer to send people who left a booking half way, and your birthday treat. Both still say "SET ME" in HQ, Your messages.</p><a href="messages.html">Open your messages</a></div>
+    <div class="it"><span class="st you">YOU</span><b>Nurse sign off</b><p>A nurse reads the messages for injectable clients, the skin check wording and the training protocols, and says OK.</p></div>
+    <div class="it"><span class="st you">YOU</span><b>One DNS record for your HQ address</b><p>So HQ opens at ceo.skinluxfaceandbody.com.au. One CNAME in VentraIP. Benjamin has the exact line for you.</p></div>
+    <div class="it"><span class="st wait">IN REVIEW</span><b>Texting number</b><p>The mobile number for texts is with the phone carrier for approval. Once approved, the automatic texts can start.</p></div>
+    <div class="it"><span class="st you">YOU</span><b>Connect Facebook and Instagram</b><p>In GoHighLevel, so the AI also answers Messenger and Instagram messages.</p></div>
+    <div class="it"><span class="st you">YOU</span><b>Google Business Profile access</b><p>So your Google reviews show in HQ and the review requests link to the right page.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="offer">
+  <h2>3. What we offered on our call (2 December)</h2>
+  <p class="lede">Moving Skinlux off Timely onto your own booking system, run from HQ, with GoHighLevel holding every client and Stripe taking payments. Everything below already works as a demo, so if you say yes we're ready to set it up for real.</p>
+  <div class="grid3">
+    <div class="it"><span class="st demo">DEMO READY</span><b>Diary for every therapist and nurse</b><p>Each person has their own calendar, days and clinics. Rooms and machines can't be double booked.</p><a href="booking.html">Open the diary</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Online booking with deposits</b><p>Clients pick a treatment, a person and a time, tick the refund policy and pay the deposit by card, Apple Pay or Google Pay.</p><a href="../book-demo/index.html" target="_blank" rel="noopener">Try booking</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Reception tablet with tap to pay</b><p>A spa style menu on a tablet at the front desk. Clients book or check in, and tap their card to pay. No extra card machine.</p><a href="../book-demo/kiosk.html?clinic=booragoon" target="_blank" rel="noopener">Open the tablet</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Refunds less 10% from HQ</b><p>Pick the payment, HQ works out the 10% service charge and what goes back to the card. Full refunds when the law says so.</p><a href="payments.html">Open payments</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Takings and GST report</b><p>Every payment by card, tap or cash, refunds and the GST inside, ready to download for your accountant.</p><a href="payments.html">Open payments</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Referral program with points</b><p>Each client gets a code. A friend books with it, and once the friend has been in, the client earns points off their next treatment. Partners like a dermatologist get codes too.</p><a href="payments.html">Open referrals</a></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>AI books straight into the diary</b><p>The phone and chat AI book, move and cancel real times, so a client moving their 9am gets offered 2, 3 or 4pm and it's done.</p></div>
+    <div class="it"><span class="st demo">DEMO READY</span><b>Your policies</b><p>A privacy policy and a refund policy with the 10% service charge, ready for your website and the booking tick box.</p><a href="../policies/refund.html" target="_blank" rel="noopener">Read the refund policy</a></div>
+    <div class="it"><span class="st wait">PLANNED</span><b>Every client from Timely</b><p>All your Timely clients copied into GoHighLevel with their details and history, so nothing is lost on the switch.</p></div>
+    <div class="it"><span class="st wait">PLANNED</span><b>Win back and rebooking</b><p>Automatic texts when someone is due back ("it's been 6 months since your HIFU") on each treatment's own interval. Samples in section 6.</p></div>
+    <div class="it"><span class="st wait">PLANNED</span><b>Team training before 21 December</b><p>A short session at each clinic while you're still in Perth, plus this page and the staff app as the team's guide.</p></div>
+    <div class="it"><span class="st wait">PLANNED</span><b>Go live 6 January 2027</b><p>The day both clinics reopen. We suggest keeping Timely on as a backup for the first few weeks.</p></div>
+  </div>
+  <div class="callout"><b>Your worry: "will my team cope?"</b> The staff app and the tablet work the way Timely does now: pick your name, type a PIN, see your day, tap when a client is done. Same steps, fewer screens. And nothing switches over until you've seen it working and said yes.</div>
+</section>
+
+<section class="blk" id="flow">
+  <h2>4. How it all connects</h2>
+  <p class="lede">Press Play to follow one client, Sarah, from your website to her history in HQ.</p>
+  <div class="flow" id="flowN">
+    <div class="node"><div class="ic">W</div><b>Website</b><small>Sarah finds you on Google or an ad</small></div>
+    <div class="node"><div class="ic">C</div><b>Chat box</b><small>The AI answers, any hour</small></div>
+    <div class="node"><div class="ic">G</div><b>GoHighLevel</b><small>Her client record, messages and automatic texts</small></div>
+    <div class="node"><div class="ic">HQ</div><b>Skinlux HQ</b><small>You see her and act on her</small></div>
+    <div class="node"><div class="ic">D</div><b>Database</b><small>Every booking, payment, form and visit, saved</small></div>
+    <div class="node"><div class="ic">S</div><b>Back to Sarah</b><small>Confirmation, aftercare, reminders</small></div>
+  </div>
+  <div class="story" id="story">Press Play to start.</div>
+  <div class="ctl"><button class="btn" id="play">Play</button><button class="btn ghost" id="prev">Back</button><button class="btn ghost" id="next">Next</button></div>
+  <div class="callout">GoHighLevel is the client file cabinet: every client, every message, every tag. HQ is the window you look through, so you never need to open GoHighLevel. The database keeps what HQ adds on top: bookings, payments, forms, photos and staff taps. Timely today sends HQ its diary; after the switch, the diary lives here too.</div>
+</section>
+
+<section class="blk" id="client">
+  <h2>5. What a client looks like in HQ</h2>
+  <p class="lede">Every client gets a page like this. Search by name, mobile or email from <a href="client.html">Clients</a>. This one is a made up example.</p>
+  <div class="prof">
+    <div class="ph"><div class="av">SM</div><div style="flex:1"><h3>Sarah Mitchell (example)</h3><div class="pills"><i>Booragoon</i><i class="g">Said yes to marketing</i><i>Referred by Amelia</i><i class="w">Package: 2 of 3 needling left</i></div></div><div><small class="muted">0412 345 678 · sarah@example.com</small></div></div>
+    <div class="pk"><div><small>Visits</small><b>4</b></div><div><small>Last visit</small><b>18 Nov</b></div><div><small>Next booking</small><b>9 Dec, 10:30am</b></div><div><small>Spent</small><b>$1,140</b></div></div>
+    <ul class="tl">
+      <li><span>Today 9:02am</span><div><b>Reminder sent</b>: "See you Wednesday at 10:30am with Nurse Maria."</div></li>
+      <li><span>20 Nov</span><div><b>Replied GOOD</b> to the check in, then got the Google review link.</div></li>
+      <li><span>18 Nov</span><div><b>Skin needling 1 of 3</b> with Nurse Maria, Booragoon. Aftercare text sent automatically.</div></li>
+      <li><span>18 Nov</span><div><b>Bought</b> Vitamin C + Peptides Serum, tap on tablet.</div></li>
+      <li><span>18 Nov</span><div><b>Intake form</b> done online, cleared by a nurse.</div></li>
+      <li><span>12 Nov</span><div><b>Paid deposit</b> online, ticked the refund policy.</div></li>
+      <li><span>12 Nov, 9:47pm</span><div><b>Chat on the website</b>: asked about acne scarring, AI suggested skin needling and booked her in.</div></li>
+      <li><span>10 Nov</span><div><b>Skin check</b>: concerns texture and pores. First step: Carbon Laser.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blk" id="wf">
+  <h2>6. The automatic messages</h2>
+  <p class="lede">These are the real messages, with Sarah's details filled in. They're built in GoHighLevel and switched off until you've signed them off and the texting number is approved. You can change any wording in HQ, Your messages.</p>
+
+  <details class="wf" open><summary><span class="n">1</span>Started a booking but didn't pay the deposit<small>Timely's "expired" email starts it</small></summary><div class="steps">
+    <div class="step"><b>First, a text</b><div class="bub">Hi Sarah, it's Skinlux Booragoon. Your HIFU spot is still open. [your offer line]. Book here: [booking link] Reply STOP to opt out.</div></div>
+    <div class="step"><b>Next day, email</b><div class="bub">Subject: Sarah, your spot is still waiting. Looks like your booking for HIFU didn't quite finish. If the deposit put you off, it comes straight off your treatment on the day, so it's not an extra cost.</div></div>
+    <div class="step"><b>Injectable clients instead get</b><div class="bub">If you're still thinking about it, book a complimentary consultation with one of our nurses. No pressure, just answers.</div></div>
+    <div class="step"><b>Stops</b> as soon as she books.</div></div></details>
+
+  <details class="wf"><summary><span class="n">2</span>After every treatment<small>Starts when the team taps "Treatment done"</small></summary><div class="steps">
+    <div class="step"><b>Straight away, aftercare</b><div class="bub">Feeling warm, flushed or tender is normal. For 48 hours skip hot showers, saunas, swimming and hard exercise, and no alcohol for 24 hours... (the guide for her treatment, plus her client app link)</div></div>
+    <div class="step"><b>Day 2 or 3, check in</b><div class="bub">Hi Sarah, it's Skinlux. How's your skin feeling after your HIFU? Just reply GOOD, A BIT RED or WORRIED.</div></div>
+    <div class="step"><b>She replies GOOD</b><div class="bub">So glad your skin is feeling good, Sarah. If you have a minute, a quick Google review helps other people find us.</div></div>
+    <div class="step"><b>She replies WORRIED</b><div class="bub">Thanks for letting us know, Sarah. A nurse will be in touch with you shortly.</div> The messages pause and a nurse gets a task in HQ.</div></div></details>
+
+  <details class="wf"><summary><span class="n">3</span>After buying a product<small>From the clinic or Shopify</small></summary><div class="steps">
+    <div class="step"><b>Day 7</b><div class="bub">Hi Sarah, how are you finding your Vitamin C + Peptides Serum? Any questions about using it, just reply here.</div></div>
+    <div class="step"><b>When it's about to run out</b><div class="bub">Your Vitamin C + Peptides Serum will be running low soon. Want us to put one aside at Booragoon? Just reply YES, or order online.</div></div></div></details>
+
+  <details class="wf"><summary><span class="n">4</span>Due back but not booked<small>Each treatment has its own interval, set in HQ</small></summary><div class="steps">
+    <div class="step"><b>When she's due</b><div class="bub">Hi Sarah, it's Skinlux Booragoon. It's been a little while since your Carbon Laser. Want to keep your results going? Book here.</div></div>
+    <div class="step"><b>On a package</b><div class="bub">Hi Sarah, you still have 2 sessions left on your Skin Needling pack of 3. Book your next one here.</div></div>
+    <div class="step"><b>Injectable clients</b><div class="bub">Hi Sarah, it's about time for your review with your nurse. Book here when it suits.</div></div></div></details>
+
+  <details class="wf"><summary><span class="n">5</span>Win back (new, part of the booking system)<small>Clients not seen in 6 months</small></summary><div class="steps">
+    <div class="step"><b>At 6 months</b><div class="bub">Hi Sarah, it's been 6 months since your HIFU at Skinlux, which is about when a top up keeps the lift going. Want us to find you a time? Reply YES or book here.</div></div>
+    <div class="step"><b>A month later, email</b> with this month's offer, only if she said yes to marketing.</div></div></details>
+
+  <details class="wf"><summary><span class="n">6</span>Birthday<small>A week before</small></summary><div class="steps">
+    <div class="step"><b>Text</b><div class="bub">Hi Sarah, happy birthday week from Skinlux Booragoon. Treat yourself: [your birthday treat] Book here.</div></div>
+    <div class="step"><b>Injectable clients</b> get a plain happy birthday with no offer.</div></div></details>
+
+  <details class="wf"><summary><span class="n">7</span>Referral (new, part of the booking system)<small>When a friend books with her code</small></summary><div class="steps">
+    <div class="step"><b>To the friend</b><div class="bub">Hi Jess, Sarah sent you to Skinlux. Your first visit offer is waiting: book here.</div></div>
+    <div class="step"><b>To Sarah, after Jess's visit</b><div class="bub">Thanks for sending Jess our way, Sarah. You've earned 500 points, that's $50 off your next treatment.</div></div></div></details>
+</section>
+
+<section class="blk" id="sop">
+  <h2>7. The team's routine</h2>
+  <p class="lede">What each person does, every day. It's the same rhythm as now, with fewer things to remember because the system does the follow ups.</p>
+  <div class="sop">
+    <div class="it"><b>Opening (front desk)</b><ol><li>Open HQ, Today. Check the AI booking requests from overnight and approve or assign each one.</li><li>Check any intake forms flagged for a nurse.</li><li>Open the staff app on the clinic tablet or phone.</li></ol></div>
+    <div class="it"><b>During the day (every therapist and nurse)</b><ol><li>Sign in to the staff app with your PIN.</li><li>After each client tap <b>Treatment done</b> and pick the treatment. That one tap sends aftercare and sets her next reminder.</li><li>Sold a product? Tap <b>Product sold</b>.</li><li>Happy client? Tap to text the Google review link.</li></ol></div>
+    <div class="it"><b>End of day (front desk)</b><ol><li>HQ, Today: anyone showing "Finished, no tap yet"? Ask the therapist to tap.</li><li>Answer anything left in the Inbox.</li><li>Fill any cancellations from the Waitlist.</li></ol></div>
+    <div class="it"><b>Weekly (Jellie or the manager)</b><ol><li>HQ Overview: bookings, rebook rate and leads by source.</li><li>Team: training read and client messages answered.</li><li>Stock: anything below the minimum.</li><li>Next month's offers in Your offers.</li></ol></div>
+    <div class="it"><b>If the internet drops</b><ol><li>Bookings already made stay put; the diary loads again when you're back online.</li><li>Turn on a phone's hotspot for the tablet, or take cash and record it once you're back online.</li><li>Write down any treatment done and tap it in the staff app once you're back online.</li></ol></div>
+    <div class="it"><b>When something looks wrong</b><ol><li>A client says she didn't get a text: check her page in HQ, Clients. Every message shows there.</li><li>A client is worried after a treatment: the messages pause by themselves and a nurse gets a task.</li><li>Anything else: message Benjamin.</li></ol></div>
+  </div>
+</section>
+
+<section class="blk" id="words">
+  <h2>8. Words we use</h2>
+  <div class="gl">
+    <b>HQ</b><span>This dashboard. Your view of both clinics.</span>
+    <b>GoHighLevel</b><span>Where every client, message and automatic text lives. You don't need to open it.</span>
+    <b>Workflow</b><span>A set of automatic messages that runs by itself, like the aftercare series.</span>
+    <b>Tag</b><span>A label on a client, like "newsletter" or "rebook-due". Tags decide which messages she gets.</span>
+    <b>Staff app</b><span>The team's app for their day: PIN sign in, Treatment done, messages, training.</span>
+    <b>Booking request</b><span>A booking the AI took by phone or chat, waiting for your OK.</span>
+    <b>Deposit</b><span>Paid at booking, comes off the treatment price.</span>
+    <b>Service charge</b><span>The 10% kept on a change of mind refund, for card and system fees.</span>
+  </div>
+</section>
+<p class="foot">Questions about anything on this page? Message Benjamin. Last updated 2 December 2026.</p>
+</div>
+<script>
+(function () {
+  var N = [].slice.call(document.querySelectorAll("#flowN .node")), S = document.getElementById("story"), i = -1, T = null;
+  var STORY = [
+    "<b>9:40pm, Tuesday.</b> Sarah sees your Carbon Laser ad and lands on your website. She's curious about her pores but the clinic is closed.",
+    "<b>The chat box</b> answers straight away. It asks her name, mobile and email, explains Carbon Laser and its downtime, and shows real free times at Booragoon.",
+    "<b>GoHighLevel</b> saves Sarah as a client with tags like source-ai-chat and interest-carbon. It sends her a thank you text and opens a lead card.",
+    "<b>HQ</b> shows her booking request on your screen in the morning. You tap Approve with Thursday 10:30am, or assign it to the front desk.",
+    "<b>The database</b> keeps the booking, her deposit, her intake form and, after her visit, the staff app tap that says the treatment was done.",
+    "<b>Back to Sarah.</b> She gets her confirmation, a reminder the day before, aftercare after the treatment, a check in two days later and a rebook reminder when she's due. All without anyone typing a message."
+  ];
+  function show(k) { i = (k + N.length) % N.length; N.forEach(function (n, j) { n.classList.toggle("on", j === i); }); S.innerHTML = STORY[i]; }
+  document.getElementById("next").onclick = function () { clearInterval(T); show(i + 1); };
+  document.getElementById("prev").onclick = function () { clearInterval(T); show(i - 1); };
+  document.getElementById("play").onclick = function () { clearInterval(T); show(0); T = setInterval(function () { if (i >= N.length - 1) { clearInterval(T); return; } show(i + 1); }, 4200); };
+})();
+</script>
+</body>
+</html>

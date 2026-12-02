@@ -384,9 +384,9 @@
 
   var ui = { view: "overview", convo: LIVE ? (CONVOS[0] ? CONVOS[0].id : "") : "c1", ibf: "all", ibch: "", q: "", cf: "all", warn: null, read: {} };
 
-  var NAV = [["grp", "Run the day"], ["overview", "Overview", "home"], ["inbox", "Inbox", "inbox"], ["today", "Today", "cal"], ["bookings.html", "AI booking requests", "inbox"], ["clients", "Clients", "users"],
+  var NAV = [["grp", "Start here"], ["handover.html", "How your system works", "flow"], ["grp", "Run the day"], ["overview", "Overview", "home"], ["inbox", "Inbox", "inbox"], ["today", "Today", "cal"], ["bookings.html", "AI booking requests", "inbox"], ["clients", "Clients", "users"],
     ["grp", "Grow"], ["leads", "Leads", "leads"], ["flows", "Workflows", "flow"], ["reviews", "Reviews", "star"], ["apps", "Apps", "grid"],
-    ["grp", "Coming next"], ["booking.html", "Booking system DEMO", "cal"],
+    ["grp", "Coming next"], ["booking.html", "Booking system DEMO", "cal"], ["payments.html", "Payments and referrals DEMO", "leads"],
     ["grp", "Team and setup"], ["team", "Team", "team"], ["connections", "Connections", "plug"]];
   var TITLES = { overview: "Overview", inbox: "Inbox", today: "Today", clients: "Clients", leads: "Leads", flows: "Workflows", reviews: "Reviews", apps: "Apps", team: "Team", connections: "Connections" };
   var SUBS = {
@@ -418,7 +418,7 @@
     $("side").innerHTML = '<div class="logo">Skinlux <span>HQ</span></div><div class="logo-sub">Booragoon and Leederville</div>' +
       NAV.map(function (n) {
         if (n[0] === "grp") return '<div class="grp">' + n[1] + "</div>";
-        var ct = n[0] === "bookings.html" ? (LIVE ? bookOpen().length : 0) : n[0] === "booking.html" ? "DEMO" : c[n[0]], red = n[0] === "inbox" && c.nurse;
+        var ct = n[0] === "bookings.html" ? (LIVE ? bookOpen().length : 0) : n[0] === "booking.html" || n[0] === "payments.html" ? "DEMO" : c[n[0]], red = n[0] === "inbox" && c.nurse;
         return '<button class="nav' + (ui.view === n[0] ? " on" : "") + '" data-go="' + n[0] + '">' + I(n[2]) + "<span>" + n[1] + "</span>" +
           (ct ? '<span class="ct' + (red ? " red" : "") + '">' + ct + "</span>" : "") + "</button>";
       }).join("") +
@@ -735,7 +735,7 @@
     var h = '<div class="grid g4">' + head + "</div>" +
       '<div class="card mt"><div class="row between wrap" style="margin-bottom:12px"><div class="row wrap" style="gap:6px">' +
       fl.map(function (f) { return '<span class="chip' + (ui.cf === f[0] ? " on" : "") + '" data-cf="' + f[0] + '">' + f[1] + "</span>"; }).join("") +
-      '</div><small class="muted">' + (ui.q ? 'Search: "' + esc(ui.q) + '". ' : "") + "Showing " + list.length + " sample clients</small></div>" +
+      '</div><small class="muted">' + (ui.q ? 'Search: "' + esc(ui.q) + '". ' : "") + "Showing " + list.length + (LIVE ? ' clients. <a href="client.html">Search every client and see full history</a>' : " sample clients") + "</small></div>" +
       '<table id="clientTable"><thead><tr><th>Client</th><th>Clinic</th><th>Last visit</th><th>Next</th><th>Spent</th><th>Tags</th></tr></thead><tbody>' +
       (list.length ? list.map(function (c) {
         return '<tr data-client="' + esc(c.name) + '"><td><div class="row" style="gap:10px">' + avatar(c.name) + "<div><b>" + esc(c.name) + '</b><div class="muted" style="font-size:12px">' + c.phone + "</div></div></div></td><td>" + LOC(c.clinic) +
@@ -755,7 +755,7 @@
       "<h4>Products</h4><p>" + (c.products.length ? c.products.join(", ") : '<span class="muted">None yet</span>') + "</p>" +
       '<h4>Tags</h4><div class="tagrow">' + c.tags.map(function (t) { return '<span class="chn">' + t + "</span>"; }).join("") + "</div>" +
       '<h4>History</h4><ul class="timeline">' + c.history.map(function (x) { var i = x.indexOf(": "); return "<li><b>" + esc(x.slice(i + 2)) + '</b><small class="muted">' + esc(x.slice(0, i)) + "</small></li>"; }).join("") + "</ul></div>" +
-      (LIVE ? '<div class="p-foot">' + (cv ? '<button class="btn" data-goconvo="' + cv.id + '">Open conversation</button>' : "") + '<button class="btn ghost" data-cact="app">Client app link</button><button class="btn ghost" data-cact="book">Book in Timely</button></div>'
+      (LIVE ? '<div class="p-foot">' + (c.id ? '<a class="btn" href="client.html?id=' + encodeURIComponent(c.id) + '">Full profile and history</a>' : "") + (cv ? '<button class="btn" data-goconvo="' + cv.id + '">Open conversation</button>' : "") + '<button class="btn ghost" data-cact="app">Client app link</button><button class="btn ghost" data-cact="book">Book in Timely</button></div>'
       : '<div class="p-foot">' + (cv ? '<button class="btn" data-goconvo="' + cv.id + '">Open conversation</button>' : '<button class="btn" data-cact="msg">Send a message</button>') +
       '<button class="btn ghost" data-cact="book">Book in Timely</button><button class="btn ghost" data-cact="wait">Add to waitlist</button></div>');
     $("cpInner").innerHTML = h;
@@ -937,6 +937,7 @@
       ["Treatment finder quiz", "../quiz/index.html", "For clients", [[ld.filter(function (e) { return e.s === "quiz"; }).length, "quiz leads, 30 days"], ["Live", "your prices from Settings"]], "leads"],
       ["Intake and consent forms", "intake.html", "For clients", [[evs("intake", 7).length, "forms this week"], [intakeOpen().length, "waiting for a nurse"]], "today"],
       ["Skinlux Bookings (DEMO)", "booking.html", "Coming next", [["DEMO", "replaces Timely: diary, online booking, deposits"], ["AI", "the receptionist books straight in"]], ""],
+      ["Payments and referrals (DEMO)", "payments.html", "Coming next", [["DEMO", "Stripe deposits, tap to pay, refunds less 10%"], ["Points", "clients earn for every friend"]], ""],
       ["AI booking requests", "bookings.html", "For you", [[bookOpen().length, "waiting for your OK"], [bookOpen("approved").length + bookOpen("assigned").length, "to book in Timely"]], ""],
       ["Waitlist slot filler", "waitlist.html", "For clients", [[wp, "people waiting"], [wf, "spots filled, 30 days"]], "today"],
       ["Training and protocols hub", "training.html", "For the team", [[tr.protocols.length, "treatment protocols"], [signed, "signed off"]], "team"],
