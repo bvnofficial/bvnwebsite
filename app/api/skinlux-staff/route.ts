@@ -13,7 +13,7 @@ import { addNote, addTags } from "@/lib/skinlux-ghl";
  * Skinlux staff app data, per clinic, from GoHighLevel:
  *   GET ?clinic=booragoon&q=sarah   client search (name, mobile or email)
  *   GET ?clinic=booragoon&view=calls open call back tasks from the workflows
- * Today's diary comes from Timely once the Timely link is on.
+ * My day (the person's own diary) is in ./myday.
  */
 export const dynamic = "force-dynamic";
 const GHL = "https://services.leadconnectorhq.com";
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
   if (u.get("view") === "msgs") {
     const clinic = (u.get("clinic") || "").toLowerCase();
     const [msgs, posts, reqs] = await Promise.all([loadClientMsgs(), loadTeamBoard(), loadBookings().catch(() => [])]);
-    // bookings Jellie approved or assigned in HQ, waiting to be entered in Timely
+    // bookings Jellie approved or assigned in HQ, waiting to be put in the diary
     const bookings = reqs.filter((r) => (r.status === "approved" || r.status === "assigned" || (r.status === "booked" && !r.paid && Date.now() - r.at < 30 * 86400_000)) && (!clinic || r.clinic === clinic))
       .map((r) => ({ id: r.id, at: r.at, name: `${r.first} ${r.last}`.trim(), phone: r.phone, what: r.what, when: r.slot || r.when, status: r.status, to: r.assignedTo || "", notes: r.notes, inj: r.inj, deposit: r.deposit || 0, paid: !!r.paid }));
     return out(200, { ok: true, bookings,
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
     if (!r || !r.ok) return out(400, { ok: false, error: "Couldn't update that" });
     if (r.row.contactId) {
       const paid = x.action === "booking-paid";
-      await Promise.all([addNote(r.row.clinic, r.row.contactId, `${paid ? "Deposit paid" : "Booked in Timely"}, marked by ${x.by || "the team"} in the staff app: ${r.row.what}, ${r.row.slot || r.row.when}.`),
+      await Promise.all([addNote(r.row.clinic, r.row.contactId, `${paid ? "Deposit paid" : "Booked in the diary"}, marked by ${x.by || "the team"} in the staff app: ${r.row.what}, ${r.row.slot || r.row.when}.`),
         addTags(r.row.clinic, r.row.contactId, [paid ? "deposit-paid" : "booking-booked"])]).catch(() => null);
     }
     return out(200, { ok: true });

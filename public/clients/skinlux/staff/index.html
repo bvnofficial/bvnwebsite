@@ -102,8 +102,8 @@
   </div>
 
   <div class="card" data-pane="msgs" hidden>
-    <h2>Bookings to put in Timely</h2>
-    <p class="note">AI phone and chat bookings Jellie approved or gave to you in HQ. Book it in Timely, take the deposit, text the client, then tap Booked and Deposit paid.</p>
+    <h2>Bookings to put in the diary</h2>
+    <p class="note">AI phone and chat bookings Jellie approved or gave to you in HQ. Put it in the diary, take the deposit, text the client, then tap Booked and Deposit paid.</p>
     <div id="cbooks"><p class="note">Loading</p></div>
   </div>
   <div class="card" data-pane="msgs" hidden>
@@ -154,7 +154,7 @@
     m.treatments.forEach(function(t){$("treatment").add(new Option(t.name+(t.injectable?" (injectable)":""),t.name))});
     m.products.forEach(function(p){$("product").add(new Option(p,p))});
     try{var s=JSON.parse(localStorage.getItem("sl-staff")||"{}");if(s.c)$("clinic").value=s.c;fillTeam();if(s.t)$("therapist").value=s.t}catch(e){}
-    // signed in with a PIN: the app knows who you are, like Timely
+    // signed in with a PIN: the app knows who you are
     if(m.me){fillTeam();if(![].some.call($("therapist").options,function(o){return o.value===m.me}))$("therapist").add(new Option(m.me,m.me));
       $("therapist").value=m.me;$("therapist").disabled=true;save();$("lockBtn").hidden=false;$("lockBtn").textContent="Lock ("+m.me.replace(/^Nurse /,"")+")";idle()}
     loadDay();
@@ -172,7 +172,7 @@
   $("clinic").onchange=function(){if(meta&&meta.ok)fillTeam();save();picked=null;$("results").innerHTML="";if(tab==="calls")loadCalls();if(tab==="day")loadDay()};
   $("therapist").onchange=function(){save();if(tab==="day")loadDay()};
 
-  // My day: this person's appointments, like Timely's day view
+  // My day: this person's appointments
   function perth(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)}
   function addD(d,n){var t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
   function niceDay(d){var t=new Date(d+"T00:00:00Z");return t.toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})}
@@ -284,10 +284,10 @@
           '<button class="link" data-done="'+m.id+'">Done, I&#39;ve replied</button></div>'}).join(""):'<p class="note">No new messages from clients.</p>';
       var bk=(d.bookings||[]).slice().sort(function(a,b){return (b.to===me)-(a.to===me)||a.at-b.at});
       $("cbooks").innerHTML=bk.length?bk.map(function(r){
-        return '<div class="task"><b>'+escH(r.name)+(r.to?' <span class="chip">'+escH(r.to)+'</span>':'')+(r.status==="approved"?' <span class="chip">Approved</span>':'')+(r.status==="booked"?' <span class="chip">In Timely</span>':'')+(r.paid?' <span class="chip">Deposit paid</span>':' <span class="chip">'+(r.deposit&&!r.inj?'$'+r.deposit+' deposit due':'Deposit due')+'</span>')+'</b><small>'+escH(r.what)+', '+escH(r.when)+'</small>'+
+        return '<div class="task"><b>'+escH(r.name)+(r.to?' <span class="chip">'+escH(r.to)+'</span>':'')+(r.status==="approved"?' <span class="chip">Approved</span>':'')+(r.status==="booked"?' <span class="chip">In the diary</span>':'')+(r.paid?' <span class="chip">Deposit paid</span>':' <span class="chip">'+(r.deposit&&!r.inj?'$'+r.deposit+' deposit due':'Deposit due')+'</span>')+'</b><small>'+escH(r.what)+', '+escH(r.when)+'</small>'+
           (r.notes?'<div style="margin:6px 0">'+escH(r.notes)+'</div>':'')+
           (r.phone?'<a href="tel:'+escH(r.phone)+'">Call '+escH(r.phone)+'</a> &nbsp; <a href="sms:'+escH(r.phone)+'">Text</a><br>':'')+
-          (r.status!=="booked"?'<button class="link" data-booked="'+r.id+'">Booked in Timely</button> &nbsp; ':'')+(r.paid?'':'<button class="link" data-paid="'+r.id+'">Deposit paid</button>')+'</div>'}).join(""):'<p class="note">Nothing waiting to be booked.</p>';
+          (r.status!=="booked"?'<button class="link" data-booked="'+r.id+'">Booked in the diary</button> &nbsp; ':'')+(r.paid?'':'<button class="link" data-paid="'+r.id+'">Deposit paid</button>')+'</div>'}).join(""):'<p class="note">Nothing waiting to be booked.</p>';
       $("cbooks").querySelectorAll("[data-booked],[data-paid]").forEach(function(b){b.onclick=function(){b.disabled=true;var paid=!!b.dataset.paid;
         api("/api/skinlux-staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:paid?"booking-paid":"booking-booked",id:b.dataset.booked||b.dataset.paid,by:$("therapist").value})}).then(function(x){toast(x.ok?(paid?"Deposit marked as paid":"Marked as booked"):(x.error||"Didn't save"),!x.ok);loadMsgs()})}});
       $("cmsgs").querySelectorAll("[data-done]").forEach(function(b){b.onclick=function(){
