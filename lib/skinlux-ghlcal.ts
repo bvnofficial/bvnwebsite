@@ -84,7 +84,7 @@ export async function teamEvents(fresh = false): Promise<CalEvent[]> {
     const q = `?locationId={loc}&calendarId=${cid}&startTime=${from}&endTime=${to}`;
     // appointments, plus blocked time (leave, breaks) someone set in GoHighLevel
     const [d, bl] = await Promise.all([req("GET", `/calendars/events${q}`), req("GET", `/calendars/blocked-slots${q}`)]);
-    const blocks = (((bl && bl.events) || []) as J[]).map((e) => ({ ...e, appointmentStatus: "blocked", title: e.title || "Blocked time" }));
+    const blocks: J[] = (((bl && bl.events) || []) as J[]).map((e): J => ({ ...e, appointmentStatus: "blocked", title: e.title || "Blocked time" }));
     for (const e of [...(((d && d.events) || []) as J[]), ...blocks]) {
       if (e.deleted) continue;
       const s = new Date(e.startTime).getTime(), en = new Date(e.endTime).getTime();
