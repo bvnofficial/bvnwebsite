@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Skinlux reception (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{--ink:#2b2420;--ink2:#3a302a;--cream:#f7f2ec;--sand:#efe5da;--line:#e4d8cb;--gold:#c79d62;--gold2:#e1be8c;--mut:#8a7b70;--ok:#3f7d5a;--serif:"Cormorant Garamond",Georgia,serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  input{user-select:text;-webkit-user-select:text}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .scr{position:fixed;inset:0;display:none;flex-direction:column;animation:fade .35s ease}
+  .scr.on{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .demo{position:fixed;right:12px;bottom:10px;font-size:11px;letter-spacing:1px;color:var(--mut);z-index:50;opacity:.7}
+  .fs{position:fixed;left:12px;bottom:8px;z-index:50;background:none;border:0;color:var(--mut);font-size:12px;opacity:.6}
+  /* top bar */
+  .top{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);background:#fff}
+  .top .home{border:0;background:none;display:flex;align-items:center;gap:12px;padding:0}
+  .top .mk{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--gold)}
+  .top .wm{font-family:var(--serif);font-size:22px;letter-spacing:5px;font-weight:600}
+  .top .step{margin-left:auto;font-size:14px;color:var(--mut)}
+  .top .x{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font-size:14px;font-weight:600}
+  /* welcome */
+  #s-welcome{background:var(--ink);color:var(--cream);align-items:center;justify-content:center;text-align:center;gap:10px}
+  #s-welcome .mono{width:104px;height:104px;border-radius:50%;border:1.5px solid rgba(225,190,140,.6);display:grid;place-items:center;font-family:var(--serif);font-size:42px;color:var(--gold2);margin-bottom:10px}
+  #s-welcome h1{font-family:var(--serif);font-weight:600;font-size:56px;letter-spacing:14px;margin:0 -14px 0 0}
+  #s-welcome .sub{letter-spacing:5px;text-transform:uppercase;font-size:13px;color:#cdbfb2}
+  #s-welcome .clock{font-size:15px;color:#cdbfb2;margin-top:6px}
+  .cta{display:flex;gap:18px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+  .cta button{width:300px;padding:26px 20px;border-radius:22px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--cream);text-align:left;transition:transform .15s,background .2s}
+  .cta button:active{transform:scale(.97)}
+  .cta button.main{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+  .cta b{display:block;font-family:var(--serif);font-size:28px;font-weight:600}
+  .cta span{font-size:14px;opacity:.75}
+  .offers{position:absolute;bottom:42px;left:0;right:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 24px}
+  .offers button{border:1px solid rgba(225,190,140,.4);background:none;color:var(--cream);border-radius:99px;padding:10px 18px;font-size:14px}
+  .offers button em{font-style:normal;color:var(--gold2);font-weight:600;margin-left:6px}
+  /* menu */
+  .menu{flex:1;display:grid;grid-template-columns:260px 1fr;min-height:0}
+  .cats{background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:14px 0}
+  .cats button{display:block;width:100%;text-align:left;border:0;background:none;padding:16px 28px;font-size:16px;border-left:4px solid transparent;color:var(--ink2)}
+  .cats button.on{border-left-color:var(--gold);background:var(--cream);font-weight:600}
+  .cats button small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:2px}
+  .list{overflow-y:auto;padding:26px 40px 40px}
+  .list h2{font-family:var(--serif);font-weight:600;font-size:40px;margin:0 0 4px}
+  .list .lead{color:var(--mut);margin:0 0 22px;font-size:15px}
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  @media(max-width:900px){.items{grid-template-columns:1fr}.menu{grid-template-columns:200px 1fr}}
+  .it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0}
+  .it:active{background:var(--sand)}
+  .it .r{display:flex;align-items:baseline;gap:10px}
+  .it .n{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.15}
+  .it .dots{flex:1;border-bottom:2px dotted #cdbfb2;transform:translateY(-5px);min-width:20px}
+  .it .p{font-family:var(--serif);font-size:23px;font-weight:600;white-space:nowrap}
+  .it .m{font-size:13.5px;color:var(--mut);margin-top:4px}
+  .it .m em{font-style:normal;color:#8a5a12;background:#fbefd6;border-radius:99px;padding:2px 8px;margin-right:6px;font-size:12px;font-weight:600}
+  .it .m s{margin-left:6px}
+  /* sheet */
+  .veil{position:fixed;inset:0;background:rgba(43,36,32,.45);display:none;z-index:20;align-items:flex-end;justify-content:center}
+  .veil.on{display:flex}
+  .sheet{width:min(720px,100%);background:#fff;border-radius:28px 28px 0 0;padding:34px 40px 36px;animation:up .3s ease}
+  @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+  .sheet h3{font-family:var(--serif);font-size:38px;font-weight:600;margin:0 0 6px;line-height:1.1}
+  .facts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+  .facts span{background:var(--cream);border-radius:12px;padding:10px 14px;font-size:15px}
+  .btns{display:flex;gap:14px;margin-top:24px}
+  .big{flex:1;border:0;border-radius:18px;padding:22px;font-size:19px;font-weight:600;background:var(--ink);color:#fff;transition:transform .1s}
+  .big:active{transform:scale(.98)}
+  .big.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);flex:0 0 auto;padding:22px 30px}
+  .big:disabled{opacity:.3}
+  /* when */
+  .pad{flex:1;overflow-y:auto;padding:28px 40px 40px}
+  .pad h2{font-family:var(--serif);font-weight:600;font-size:40px;margin:0 0 4px}
+  .lead{color:var(--mut);font-size:15px;margin:0 0 20px}
+  .days{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+  .day{flex:none;width:112px;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:14px 0;text-align:center}
+  .day b{display:block;font-family:var(--serif);font-size:34px;font-weight:600;line-height:1}
+  .day small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+  .day.on{background:var(--ink);color:#fff;border-color:var(--ink)}.day.on small{color:#cdbfb2}
+  .day:disabled{opacity:.3}
+  .grp{margin-top:26px}
+  .grp h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:600}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .tm{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 10px;text-align:center}
+  .tm b{display:block;font-size:21px;font-weight:600}
+  .tm small{color:var(--mut);font-size:13px}
+  .tm:active{background:var(--ink);color:#fff}
+  /* details and keypad */
+  .form{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
+  @media(max-width:900px){.form{grid-template-columns:1fr}}
+  label{display:block;font-size:14px;font-weight:600;margin:18px 0 8px;color:var(--ink2)}
+  .inp{width:100%;font:inherit;font-size:22px;padding:18px 20px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .inp:focus{outline:none;border-color:var(--ink)}
+  .mob{font-size:30px;letter-spacing:2px;text-align:center;background:var(--cream);min-height:72px;border-radius:16px;padding:16px;font-variant-numeric:tabular-nums}
+  .mob.ph{color:#b9aca0;letter-spacing:0;font-size:22px;padding-top:22px}
+  .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .keys button{height:76px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font-size:28px;font-weight:500}
+  .keys button:active{background:var(--sand)}
+  .keys .t{font-size:16px;color:var(--mut)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+  .card .ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--sand);font-size:17px}
+  .card .ln:last-child{border-bottom:0}
+  .card .ln span{color:var(--mut)}
+  .err{color:#b83a2e;font-size:16px;min-height:22px;margin-top:12px}
+  /* done */
+  .done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--ink);color:var(--cream)}
+  .done h2{font-family:var(--serif);font-weight:600;font-size:52px;margin:18px 0 6px}
+  .done p{font-size:19px;color:#e9ddd2;max-width:640px;line-height:1.5;margin:6px 0}
+  .done .note{margin-top:18px;background:rgba(225,190,140,.15);color:var(--gold2);border-radius:14px;padding:14px 20px;font-size:16px}
+  .done .cd{margin-top:30px;font-size:14px;color:#cdbfb2}
+  .tick{width:96px;height:96px}
+  .tick circle{stroke:var(--gold2);stroke-width:2.5;fill:none;stroke-dasharray:220;stroke-dashoffset:220;animation:dr .7s ease forwards}
+  .tick path{stroke:var(--gold2);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dr .45s .55s ease forwards}
+  @keyframes dr{to{stroke-dashoffset:0}}
+  .still{position:fixed;inset:0;background:rgba(43,36,32,.7);display:none;align-items:center;justify-content:center;z-index:40}
+  .still.on{display:flex}
+  .still div{background:#fff;border-radius:24px;padding:34px 40px;text-align:center;max-width:440px}
+  .still h3{font-family:var(--serif);font-size:34px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="demo">DEMO</div>
+<button class="fs" id="fs">Full screen</button>
+
+<!-- welcome -->
+<section class="scr on" id="s-welcome">
+  <div class="mono">SL</div>
+  <h1>SKINLUX</h1>
+  <div class="sub" id="wClinic">Face &amp; Body</div>
+  <div class="clock" id="clock"></div>
+  <div class="cta">
+    <button class="main" id="goBook"><b>Book a treatment</b><span>Browse the menu and pick a time</span></button>
+    <button id="goIn"><b>I have a booking</b><span>Check in with your mobile</span></button>
+  </div>
+  <div class="offers" id="offers"></div>
+</section>
+
+<!-- menu -->
+<section class="scr" id="s-menu">
+  <div class="top"><button class="home" data-home><span class="mk">SL</span><span class="wm">SKINLUX</span></button><span class="step">Step 1 of 3: choose a treatment</span><button class="x" data-home>Start again</button></div>
+  <div class="menu"><nav class="cats" id="cats"></nav><div class="list" id="list"></div></div>
+</section>
+
+<!-- when -->
+<section class="scr" id="s-when">
+  <div class="top"><button class="home" data-home><span class="mk">SL</span><span class="wm">SKINLUX</span></button><span class="step">Step 2 of 3: pick a time</span><button class="x" id="backMenu">Back to menu</button></div>
+  <div class="pad"><h2 id="whenT"></h2><p class="lead" id="whenL"></p><div class="days" id="days"></div><div id="tgroups"></div></div>
+</section>
+
+<!-- details -->
+<section class="scr" id="s-you">
+  <div class="top"><button class="home" data-home><span class="mk">SL</span><span class="wm">SKINLUX</span></button><span class="step">Step 3 of 3: your details</span><button class="x" id="backWhen">Back to times</button></div>
+  <div class="pad"><div class="form">
+    <div>
+      <h2>Nearly done</h2><p class="lead">We'll text your confirmation and a reminder.</p>
+      <div class="card" id="recap"></div>
+      <label>First name</label><input class="inp" id="fn" autocomplete="off" autocapitalize="words">
+      <label>Last name</label><input class="inp" id="ln" autocomplete="off" autocapitalize="words">
+      <div class="err" id="er"></div>
+      <div class="btns"><button class="big" id="confirm" disabled>Confirm booking</button></div>
+    </div>
+    <div><label>Mobile</label><div class="mob ph" id="mob">Tap your mobile number</div><div class="keys" id="keys1"></div></div>
+  </div></div>
+</section>
+
+<!-- check in -->
+<section class="scr" id="s-in">
+  <div class="top"><button class="home" data-home><span class="mk">SL</span><span class="wm">SKINLUX</span></button><span class="step">Check in</span><button class="x" data-home>Start again</button></div>
+  <div class="pad" style="display:flex;justify-content:center"><div style="width:400px;text-align:center">
+    <h2>Welcome in</h2><p class="lead">Type the mobile number your booking is under.</p>
+    <div class="mob ph" id="mob2">Your mobile number</div><div class="keys" id="keys2"></div>
+    <div class="err" id="er2"></div><div class="btns"><button class="big" id="checkin" disabled>Check me in</button></div>
+  </div></div>
+</section>
+
+<!-- done -->
+<section class="scr" id="s-done"><div class="done" id="doneBox"></div></section>
+
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<div class="still" id="still"><div><h3>Still there?</h3><p style="color:var(--mut)">This screen goes back to the start in <b id="stillN">10</b> seconds.</p><div class="btns"><button class="big" id="stay">I'm still here</button></div></div></div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var CLINIC = q.get("clinic") === "leederville" ? "leederville" : "booragoon";
+  var CL = { booragoon: "Booragoon", leederville: "Leederville" };
+  var M = null, cat = "", svc = null, day = "", pick = null, mob = "", mob2 = "", idleT = null, stillT = null, doneT = null;
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function api(m, u, b) { return fetch(u, { method: m, headers: { "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined, cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "No connection. Please see the front desk." }; }); }
+  function ampm(t) { var h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + (m !== "00" ? ":" + m : "") + (h < 12 ? "am" : "pm"); }
+  function mins(n) { return n >= 60 ? Math.floor(n / 60) + " hr" + (n % 60 ? " " + (n % 60) + " min" : "") : n + " min"; }
+  function niceD(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }); }
+  function clean(s) { return s.name.replace(/^\$[\d,]+\s*/, "").replace(/\s*\(usually[^)]*\)/i, "").replace(/\s+offer$/i, "").trim(); }
+  function usual(s) { var m = /usually \$\s?([\d,]+)/i.exec(s.name); return m ? m[1] : ""; }
+  function show(id) { [].forEach.call(document.querySelectorAll(".scr"), function (x) { x.classList.toggle("on", x.id === id); }); $("veil").classList.remove("on"); }
+
+  $("wClinic").textContent = "Face & Body, " + CL[CLINIC];
+  function tick() { $("clock").textContent = new Date().toLocaleString("en-AU", { timeZone: "Australia/Perth", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }); }
+  tick(); setInterval(tick, 20000);
+
+  api("GET", "/api/skinlux-demo-book?view=public").then(function (d) {
+    if (!d.ok) return;
+    M = d;
+    var offers = M.services.filter(function (s) { return /offer/i.test(s.name) && !s.injectable; }).slice(0, 4);
+    $("offers").innerHTML = offers.length ? offers.map(function (s) { return '<button data-sv="' + s.id + '">' + esc(clean(s)) + "<em>" + esc(s.priceText) + "</em></button>"; }).join("") : "";
+    [].forEach.call($("offers").children, function (b) { b.onclick = function () { openMenu(); openItem(b.dataset.sv); }; });
+  });
+
+  /* ---------- welcome ---------- */
+  function home() { svc = null; day = ""; pick = null; mob = ""; mob2 = ""; $("fn").value = ""; $("ln").value = ""; clearTimeout(doneT); show("s-welcome"); }
+  [].forEach.call(document.querySelectorAll("[data-home]"), function (b) { b.onclick = home; });
+  $("goBook").onclick = openMenu;
+  $("goIn").onclick = function () { mob2 = ""; drawMob("mob2", mob2, "Your mobile number"); $("er2").textContent = ""; show("s-in"); };
+
+  /* ---------- menu ---------- */
+  var ORDER = ["HIFU", "Carbon laser peel", "Consultations", "Clinical facials and peels", "Skin needling", "IPL skin correction", "RF and skin tightening", "IPL hair removal", "Body", "Tattoo removal", "Cosmetic injections", "Other treatments"];
+  function cats() { var c = {}; M.services.forEach(function (s) { (c[s.cat] = c[s.cat] || []).push(s); }); return c; }
+  function openMenu() {
+    if (!M) return;
+    var c = cats(), names = Object.keys(c).sort(function (a, b) { return (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99); });
+    if (!cat || !c[cat]) cat = names[0];
+    $("cats").innerHTML = names.map(function (n) { return '<button data-c="' + esc(n) + '"' + (n === cat ? ' class="on"' : "") + ">" + esc(n) + "<small>" + c[n].length + " treatments</small></button>"; }).join("");
+    [].forEach.call($("cats").children, function (b) { b.onclick = function () { cat = b.dataset.c; openMenu(); $("list").scrollTop = 0; }; });
+    var list = c[cat].slice().sort(function (a, b) { return (/offer/i.test(b.name) - /offer/i.test(a.name)) || (/pack/i.test(a.name) - /pack/i.test(b.name)); });
+    $("list").innerHTML = "<h2>" + esc(cat) + '</h2><p class="lead">' + (cat === "Cosmetic injections" ? "With our registered nurses. Pricing is given at your consultation." : "Tap a treatment to see more and book.") + '</p><div class="items">' +
+      list.map(function (s) {
+        var off = /offer/i.test(s.name), u = usual(s);
+        return '<button class="it" data-sv="' + s.id + '"><div class="r"><span class="n">' + esc(clean(s)) + '</span><span class="dots"></span><span class="p">' + (s.injectable ? "Consult" : esc(s.priceText)) + "</span></div>" +
+          '<div class="m">' + (off ? "<em>This month's offer</em>" : "") + mins(s.mins) + (s.injectable ? ", with a nurse" : "") + (u ? "<s>usually $" + esc(u) + "</s>" : "") + "</div></button>";
+      }).join("") + "</div>";
+    [].forEach.call(document.querySelectorAll("#list .it"), function (b) { b.onclick = function () { openItem(b.dataset.sv); }; });
+    show("s-menu");
+  }
+  function openItem(id) {
+    svc = M.services.filter(function (s) { return s.id === id; })[0]; if (!svc) return;
+    var u = usual(svc);
+    $("sheet").innerHTML = "<h3>" + esc(clean(svc)) + '</h3><div class="facts"><span>' + mins(svc.mins) + "</span><span>" + (svc.injectable ? "Price at your consult" : esc(svc.priceText) + (u ? " (usually $" + esc(u) + ")" : "")) + "</span>" +
+      (svc.deposit ? "<span>$" + svc.deposit + " deposit, paid at the front desk</span>" : "") + (svc.injectable ? "<span>With a registered nurse</span>" : "") + "</div>" +
+      '<div class="btns"><button class="big ghost" id="shClose">Back</button><button class="big" id="shGo">Choose a time</button></div>';
+    $("veil").classList.add("on");
+    $("shClose").onclick = function () { $("veil").classList.remove("on"); };
+    $("shGo").onclick = openWhen;
+  }
+  $("veil").onclick = function (e) { if (e.target === $("veil")) $("veil").classList.remove("on"); };
+
+  /* ---------- when ---------- */
+  function openWhen() {
+    $("whenT").textContent = clean(svc);
+    $("whenL").textContent = mins(svc.mins) + " at Skinlux " + CL[CLINIC] + ". Only times that are really free show here.";
+    $("days").innerHTML = ""; $("tgroups").innerHTML = '<p class="lead">Finding free times...</p>';
+    show("s-when");
+    api("GET", "/api/skinlux-demo-book?view=plan&clinic=" + CLINIC + "&service=" + svc.id).then(function (d) {
+      if (!d.ok) { $("tgroups").innerHTML = '<p class="err">' + esc(d.error) + "</p>"; return; }
+      var open = d.days.filter(function (x) { return x.n; }).slice(0, 10);
+      if (!open.length) { $("tgroups").innerHTML = '<p class="lead">Nothing free in the next few weeks. Please ask at the front desk.</p>'; return; }
+      if (!day || !open.some(function (x) { return x.date === day; })) day = open[0].date;
+      $("days").innerHTML = open.map(function (x) { var dt = new Date(x.date + "T00:00:00Z");
+        return '<button class="day' + (x.date === day ? " on" : "") + '" data-d="' + x.date + '"><small>' + (x.date === M.today ? "Today" : dt.toLocaleDateString("en-AU", { timeZone: "UTC", weekday: "short" })) + "</small><b>" + dt.getUTCDate() + "</b><small>" + dt.toLocaleDateString("en-AU", { timeZone: "UTC", month: "short" }) + "</small></button>"; }).join("");
+      [].forEach.call($("days").children, function (b) { b.onclick = function () { day = b.dataset.d; openWhen(); }; });
+      times();
+    });
+  }
+  function times() {
+    api("GET", "/api/skinlux-demo-book?view=slots&clinic=" + CLINIC + "&service=" + svc.id + "&date=" + day).then(function (d) {
+      if (!d.ok) { $("tgroups").innerHTML = '<p class="err">' + esc(d.error) + "</p>"; return; }
+      var g = [["Morning", function (t) { return t < "12:00"; }], ["Afternoon", function (t) { return t >= "12:00" && t < "17:00"; }], ["Evening", function (t) { return t >= "17:00"; }]];
+      $("tgroups").innerHTML = '<p class="lead" style="margin-top:22px">' + niceD(day) + "</p>" + g.map(function (x) {
+        var l = d.times.filter(function (t) { return x[1](t.start); });
+        return l.length ? '<div class="grp"><h4>' + x[0] + '</h4><div class="times">' + l.map(function (t) { return '<button class="tm" data-t="' + t.start + '" data-p="' + t.staff + '" data-n="' + esc(t.name) + '"><b>' + ampm(t.start) + "</b><small>with " + esc(t.name) + "</small></button>"; }).join("") + "</div></div>" : "";
+      }).join("");
+      [].forEach.call(document.querySelectorAll(".tm"), function (b) { b.onclick = function () { pick = { time: b.dataset.t, staff: b.dataset.p, name: b.dataset.n }; openYou(); }; });
+    });
+  }
+  $("backMenu").onclick = openMenu;
+
+  /* ---------- details with a big keypad ---------- */
+  function keypad(el, get, set) {
+    $(el).innerHTML = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clr", "0", "del"].map(function (k) { return '<button data-k="' + k + '"' + (k.length > 1 ? ' class="t"' : "") + ">" + (k === "clr" ? "Clear" : k === "del" ? "Delete" : k) + "</button>"; }).join("");
+    [].forEach.call($(el).children, function (b) { b.onclick = function () { var v = get(), k = b.dataset.k; v = k === "clr" ? "" : k === "del" ? v.slice(0, -1) : (v + k).slice(0, 10); set(v); }; });
+  }
+  function fmt(v) { return v.length > 4 ? v.slice(0, 4) + " " + v.slice(4, 7) + (v.length > 7 ? " " + v.slice(7) : "") : v; }
+  function drawMob(id, v, ph) { $(id).textContent = v ? fmt(v) : ph; $(id).className = "mob" + (v ? "" : " ph"); }
+  function okMob(v) { return /^04\d{8}$/.test(v); }
+  keypad("keys1", function () { return mob; }, function (v) { mob = v; drawMob("mob", mob, "Tap your mobile number"); check(); });
+  keypad("keys2", function () { return mob2; }, function (v) { mob2 = v; drawMob("mob2", mob2, "Your mobile number"); $("checkin").disabled = !okMob(mob2); });
+  function openYou() {
+    $("recap").innerHTML = '<div class="ln"><span>Treatment</span><b>' + esc(clean(svc)) + '</b></div><div class="ln"><span>When</span><b>' + niceD(day) + ", " + ampm(pick.time) + '</b></div><div class="ln"><span>With</span><b>' + esc(pick.name) + "</b></div>" +
+      '<div class="ln"><span>Price</span><b>' + (svc.injectable ? "At your consult" : esc(svc.priceText)) + "</b></div>" + (svc.deposit ? '<div class="ln"><span>Deposit</span><b>$' + svc.deposit + " at the front desk</b></div>" : "");
+    $("er").textContent = ""; drawMob("mob", mob, "Tap your mobile number"); check(); show("s-you");
+  }
+  function check() { $("confirm").disabled = !($("fn").value.trim().length > 1 && okMob(mob)); }
+  $("fn").oninput = check; $("ln").oninput = check;
+  $("backWhen").onclick = openWhen;
+  $("confirm").onclick = function () {
+    $("confirm").disabled = true; $("confirm").textContent = "Booking...";
+    api("POST", "/api/skinlux-demo-book", { action: "book", kiosk: true, clinic: CLINIC, service: svc.id, date: day, time: pick.time, staff: pick.staff, first: $("fn").value.trim(), last: $("ln").value.trim(), phone: mob }).then(function (d) {
+      $("confirm").textContent = "Confirm booking";
+      if (!d.ok) { $("er").textContent = /taken|free/.test(d.error || "") ? "Someone just took that time. Please pick another." : (d.error || "That didn't go through."); check(); if (/taken|free/.test(d.error || "")) setTimeout(openWhen, 1500); return; }
+      finish("You're booked, " + esc(d.appt.client.first), esc(clean(svc)) + "<br>" + niceD(d.appt.date) + " at " + ampm(d.appt.start) + " with " + esc(pick.name),
+        d.appt.deposit ? "Please see the front desk to pay your $" + d.appt.deposit + " deposit. It comes off your treatment." : "We'll text your confirmation now.");
+    });
+  };
+
+  /* ---------- check in ---------- */
+  $("checkin").onclick = function () {
+    $("checkin").disabled = true;
+    api("POST", "/api/skinlux-demo-book", { action: "checkin", clinic: CLINIC, phone: mob2 }).then(function (d) {
+      if (!d.ok) { $("er2").textContent = d.error || "We couldn't find that booking."; $("checkin").disabled = false; return; }
+      finish("Welcome, " + esc(d.first), "You're checked in for " + ampm(d.time) + (d.staff ? " with " + esc(d.staff) : "") + ".<br>Take a seat, we'll be with you shortly.",
+        d.deposit ? "Your $" + d.deposit + " deposit is still to pay at the front desk." : "");
+    });
+  };
+
+  /* ---------- done, then back to the start ---------- */
+  function finish(h, p, note) {
+    var n = 20;
+    $("doneBox").innerHTML = '<svg class="tick" viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M24 41l11 11 21-23"/></svg><h2>' + h + "</h2><p>" + p + "</p>" + (note ? '<div class="note">' + note + "</div>" : "") +
+      '<div class="cd">Back to the start in <b id="cdN">20</b> seconds</div><div class="btns" style="width:320px"><button class="big ghost" id="doneHome" style="flex:1">Done</button></div>';
+    show("s-done");
+    $("doneHome").onclick = home;
+    clearInterval(doneT);
+    doneT = setInterval(function () { n--; if ($("cdN")) $("cdN").textContent = n; if (n <= 0) { clearInterval(doneT); home(); } }, 1000);
+  }
+
+  /* ---------- idle: back to the start after 90 seconds ---------- */
+  function poke() {
+    clearTimeout(idleT); clearInterval(stillT); $("still").classList.remove("on");
+    if ($("s-welcome").classList.contains("on") || $("s-done").classList.contains("on")) return;
+    idleT = setTimeout(function () {
+      var n = 10; $("stillN").textContent = n; $("still").classList.add("on");
+      stillT = setInterval(function () { n--; $("stillN").textContent = n; if (n <= 0) { clearInterval(stillT); $("still").classList.remove("on"); home(); } }, 1000);
+    }, 90000);
+  }
+  ["pointerdown", "keydown"].forEach(function (e) { document.addEventListener(e, poke, true); });
+  $("stay").onclick = poke;
+
+  $("fs").onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+})();
+</script>
+</body>
+</html>

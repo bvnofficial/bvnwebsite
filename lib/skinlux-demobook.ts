@@ -25,7 +25,7 @@ export type DStatus = "pending" | "confirmed" | "arrived" | "done" | "noshow" | 
 export type DAppt = {
   id: string; ref: string; clinic: DClinic; staff: string; res: string; svc: string; date: string; start: string; mins: number;
   client: DClient; status: DStatus; price: number | null; deposit: number; paid: boolean;
-  src: "online" | "ai-phone" | "ai-chat" | "desk" | "sample"; notes: string; created: number; ghl?: string; log: string[];
+  src: "online" | "ai-phone" | "ai-chat" | "desk" | "kiosk" | "sample"; notes: string; created: number; ghl?: string; log: string[];
 };
 export type DState = {
   v: 1; seededAt: number; services: DService[]; staff: DStaff[]; resources: DResource[];

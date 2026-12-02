@@ -82,9 +82,21 @@ export async function POST(req: NextRequest) {
       if (desk && !(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
       if (!desk && b.website) return out(200, { ok: true }); // honeypot
       const r = await book({ clinic: str(b.clinic, 20), service: str(b.service), date: dayFrom(str(b.date, 20)), time: str(b.time, 5), staff: str(b.staff, 30) || undefined,
-        first: str(b.first, 40), last: str(b.last, 40), phone: str(b.phone, 30), email: str(b.email), notes: str(b.notes, 400), src: desk ? "desk" : "online" });
+        first: str(b.first, 40), last: str(b.last, 40), phone: str(b.phone, 30), email: str(b.email), notes: str(b.notes, 400), src: desk ? "desk" : b.kiosk ? "kiosk" : "online" });
       return out(200, { ok: true, appt: r.appt, again: r.again,
         message: `${r.svc.name}, ${ampm(r.appt.start)} on ${r.appt.date}. Ref ${r.appt.ref}.${r.appt.deposit ? ` A $${r.appt.deposit} deposit secures it.` : ""}` });
+    }
+    if (action === "checkin") {
+      // reception tablet: a client with a booking today taps in with their mobile
+      const clinic = str(b.clinic, 20) as DClinic, phone = str(b.phone, 30).replace(/\D/g, "").slice(-9);
+      if (!CLINICS.includes(clinic) || phone.length < 9) return out(400, { ok: false, error: "Type the mobile your booking is under" });
+      const st = await loadState(), t0 = dayFrom("");
+      const a = st.appts.filter((x) => x.clinic === clinic && x.date === t0 && x.client.phone.replace(/\D/g, "").slice(-9) === phone && (x.status === "confirmed" || x.status === "pending" || x.status === "arrived"))
+        .sort((x, y) => (x.start < y.start ? -1 : 1))[0];
+      if (!a) return out(404, { ok: false, error: "We couldn't find a booking today under that number. Please see the front desk." });
+      const x = a.status === "arrived" ? a : await update(a.id, { status: "arrived", by: "Reception tablet" });
+      const svc = st.services.find((s) => s.id === x.svc), p = st.staff.find((s) => s.id === x.staff);
+      return out(200, { ok: true, first: x.client.first, time: x.start, treatment: svc ? svc.name : "", staff: p ? p.name : "", deposit: x.deposit && !x.paid ? x.deposit : 0 });
     }
     if (action === "pay" || action === "cancel") {
       const refId = str(b.ref, 10).toUpperCase(), phone = str(b.phone, 30).replace(/\D/g, "").slice(-9);
