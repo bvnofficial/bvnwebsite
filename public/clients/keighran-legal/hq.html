@@ -67,16 +67,19 @@ td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}tr
 <div class="toast" id="toast"></div>
 <script>
 const NAV=[
- ["Today",[["overview","Overview"],["enquiries","New enquiries"],["dates","Key dates"]]],
+ ["Today",[["overview","Overview"],["enquiries","Enquiry pipeline"],["followups","Follow ups due"],["tracker","Client tracker"],["dates","Key dates"]]],
  ["Work",[["matters","Matters"],["referrals","Referrers and relationships"],["feedback","Client feedback"]]],
  ["Running the firm",[["team","Team and onboarding"],["ops","Operations"],["site","Website and forms"],["connections","Connections"]]]
 ];
+const PSTAGES=["New enquiry","Replied","Capability statement sent","Costs agreement sent","Accepted","AML/CTF checks","Matter opened","Trust funds received"];
 const ENQ=[
- {id:1,name:"Harbourline Developments",type:"Real Estate",what:"Off the plan contracts, 42 lots, Parramatta",src:"Referral",ref:"M. Tran, Tran Partners",when:"18 min ago",conflict:"pending",letter:"none",value:"High"},
- {id:2,name:"Coastview Hotel Group",type:"Hotels",what:"Hotel management agreement review",src:"Repeat client",ref:"",when:"2 hrs ago",conflict:"clear",letter:"sent",value:"High"},
- {id:3,name:"Northgate Builders",type:"Construction",what:"Payment claim dispute, SOPA",src:"Website form",ref:"",when:"Yesterday",conflict:"clear",letter:"none",value:"Medium"},
- {id:4,name:"Riverbend Community Housing",type:"Real Estate",what:"Lease portfolio refresh, 60 dwellings",src:"Event follow up",ref:"Indigenous Chamber event",when:"Yesterday",conflict:"pending",letter:"none",value:"Medium"},
- {id:5,name:"S. Patel",type:"Real Estate",what:"Retail lease, single shop",src:"LinkedIn",ref:"",when:"2 days ago",conflict:"clear",letter:"signed",value:"Low"}
+ {id:1,name:"Harbourline Developments",type:"Real Estate",what:"Off the plan contracts, 42 lots, Parramatta",src:"Referral",ref:"M. Tran, Tran Partners",via:"Email to Duane",when:"18 min ago",stage:0,fu:"Reply today",owner:"Caitlin",value:"High"},
+ {id:2,name:"Coastview Hotel Group",type:"Hotels",what:"Hotel management agreement review",src:"Hotel agent",ref:"CBRE Hotels",via:"Phone call to Duane",when:"2 days ago",stage:2,fu:"Follow up 1 due today",owner:"Cindy",value:"High"},
+ {id:3,name:"Northgate Builders",type:"Construction",what:"Head contract review, two sites",src:"Past client",ref:"",via:"info@",when:"5 days ago",stage:3,fu:"Follow up 2 due tomorrow",owner:"Caitlin",value:"Medium"},
+ {id:4,name:"Riverbend Community Housing",type:"Real Estate",what:"Lease portfolio refresh, 60 dwellings",src:"Referral",ref:"Current client",via:"Email to Duane",when:"Yesterday",stage:1,fu:"Send capability statement",owner:"Caitlin",value:"Medium"},
+ {id:5,name:"Saltwater Resorts",type:"Hotels",what:"Hotel sale, contract and HMA novation",src:"Hotel agent",ref:"JLL Hotels",via:"Email to Duane",when:"9 days ago",stage:5,fu:"",owner:"Cindy",value:"High"},
+ {id:6,name:"S. Patel",type:"Real Estate",what:"Retail lease, single shop",src:"Website form",ref:"",via:"Website",when:"12 days ago",stage:7,fu:"",owner:"Caitlin",value:"Low"},
+ {id:7,name:"Elm Street Holdings",type:"Real Estate",what:"Option deed, development site",src:"Referral",ref:"HTL Property",via:"Phone call to Duane",when:"3 weeks ago",stage:-1,lost:"Went with existing lawyers",fu:"Feedback email sent",owner:"Caitlin",value:"Medium"}
 ];
 const STAGES=["Enquiry","Conflict check","Engagement signed","Active","Settlement or completion","Billing and close"];
 const MATTERS=[
@@ -119,7 +122,7 @@ const FB=[
 let view="overview";
 const $=s=>document.querySelector(s);
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
-function counts(){return{enquiries:ENQ.filter(e=>e.letter!=="signed").length,dates:DATES.filter(d=>d.d<=14).length,referrals:REFS.filter(r=>r.due).length}}
+function counts(){return{enquiries:ENQ.filter(e=>e.stage>=0&&e.stage<4).length,followups:ENQ.filter(e=>e.fu&&e.stage>=0).length,dates:DATES.filter(d=>d.d<=14).length,referrals:REFS.filter(r=>r.due).length}}
 function drawNav(){const c=counts();$("#nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,l])=>`<button class="nav ${k===view?"on":""}" onclick="go('${k}')">${l}${c[k]?`<span class="b">${c[k]}</span>`:""}</button>`).join("")).join("")}
 function go(k){view=k;drawNav();render();window.scrollTo(0,0)}
 function head(t,s,extra=""){return`<div class="head"><div><h1>${t}</h1><div class="sub">${s}</div></div>${extra}</div>`}
@@ -128,14 +131,14 @@ const V={
 overview(){const c=counts();const areas={"Real Estate":0,Hotels:0,Construction:0};MATTERS.forEach(m=>areas[m.a]++);const src={};ENQ.forEach(e=>src[e.src]=(src[e.src]||0)+1);const mx=Math.max(...Object.values(areas));
 return head("Good morning, Cindy","Wednesday at a glance")+`
 <div class="grid g4">
-<div class="card kpi"><div class="l">New enquiries this week</div><div class="v">${ENQ.length}</div><div class="d">3 from referrers</div></div>
+<div class="card kpi"><div class="l">Open enquiries</div><div class="v">${c.enquiries}</div><div class="d">${c.followups} follow ups due</div></div>
 <div class="card kpi"><div class="l">Open matters</div><div class="v">${MATTERS.length}</div><div class="d">2 opened this week</div></div>
 <div class="card kpi"><div class="l">Key dates in 14 days</div><div class="v">${c.dates}</div><div class="d bad">1 in 2 days</div></div>
 <div class="card kpi"><div class="l">Referrers due a catch up</div><div class="v">${c.referrals}</div><div class="d bad">Oldest 2 months</div></div>
 </div>
 <div class="grid g3" style="margin-top:16px">
 <div class="card"><h3>Needs you today</h3><div class="list">
-<div class="it"><div><div class="t">Conflict check: Harbourline Developments</div><small>Referral from Tran Partners, 18 minutes ago</small></div><button class="btn pri" onclick="go('enquiries')">Open</button></div>
+<div class="it"><div><div class="t">New enquiry: Harbourline Developments</div><small>Referral from Tran Partners, emailed to Duane 18 minutes ago</small></div><button class="btn pri" onclick="go('followups')">Open</button></div>
 <div class="it"><div><div class="t">Settlement in 2 days: Ironbark Property Trust</div><small>Client reminder not sent yet</small></div><button class="btn pri" onclick="go('dates')">Open</button></div>
 <div class="it"><div><div class="t">Catch up with Tran Partners</div><small>6 matters sent this year, last contact 3 weeks ago</small></div><button class="btn" onclick="go('referrals')">Open</button></div>
 <div class="it"><div><div class="t">New starter onboarding: 3 steps left</div><small>Conflict check training booked for Thursday</small></div><button class="btn" onclick="go('team')">Open</button></div>
@@ -144,14 +147,21 @@ return head("Good morning, Cindy","Wednesday at a glance")+`
 <div class="card"><h3>Open matters by area</h3>${Object.entries(areas).map(([k,v])=>`<div class="brow"><span>${k}</span><div class="bar"><span style="width:${v/mx*100}%"></span></div><b>${v}</b></div>`).join("")}
 <h3 style="margin-top:20px">Where enquiries came from</h3>${Object.entries(src).map(([k,v])=>`<div class="brow"><span>${k}</span><div class="bar"><span style="width:${v/ENQ.length*100}%"></span></div><b>${v}</b></div>`).join("")}</div>
 </div>`},
-enquiries(){return head("New enquiries","Every enquiry, one list, from email, website, phone and referrers")+`
-<div class="note">Each enquiry runs a conflict check against your client list before anyone calls back. Once clear, the engagement letter goes out for online signing and the matter opens in your practice management system.</div>
-<div class="card"><table><thead><tr><th>Who</th><th>Matter</th><th>Source</th><th>Received</th><th>Conflict check</th><th>Engagement letter</th><th></th></tr></thead><tbody>
-${ENQ.map(e=>`<tr><td><b>${e.name}</b><br><span class="muted">${e.type}</span></td><td>${e.what}</td><td>${e.src}${e.ref?`<br><span class="muted">${e.ref}</span>`:""}</td><td>${e.when}</td>
-<td><span class="pill ${pillFor(e.conflict)}">${e.conflict==="clear"?"Clear":"Pending"}</span></td>
-<td><span class="pill ${pillFor(e.letter)}">${e.letter==="none"?"Not sent":e.letter==="sent"?"Sent":"Signed"}</span></td>
-<td>${e.conflict==="pending"?`<button class="btn pri" onclick="runConflict(${e.id})">Run check</button>`:e.letter==="none"?`<button class="btn pri" onclick="sendLetter(${e.id})">Send letter</button>`:e.letter==="sent"?`<button class="btn" onclick="toast('Reminder sent')">Remind</button>`:`<span class="pill good">Matter open</span>`}</td></tr>`).join("")}
+enquiries(){const open=ENQ.filter(e=>e.stage>=0);return head("Enquiry pipeline","Every enquiry from first contact to trust funds received")+`
+<div class="note">Enquiries come in by email or phone to Duane, the website or info@. Duane copies the intake address in his first reply, so the enquiry lands here with no typing. Capability statements, costs agreements and follow ups go from one firm address. Nobody's inbox is connected.</div>
+<div class="kanban" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${PSTAGES.map((st,i)=>`<div class="col"><h4>${st}</h4>${open.filter(e=>e.stage===i).map(e=>`<div class="card" style="padding:10px;margin-bottom:8px"><b>${e.name}</b><br><small class="muted">${e.what}</small><br><small>${e.src}${e.ref?", "+e.ref:""}</small>${i<7?`<div style="margin-top:6px"><button class="btn" onclick="advance(${e.id})">Move on</button></div>`:""}</div>`).join("")||'<small class="muted">None</small>'}</div>`).join("")}</div>
+<div class="card" style="margin-top:16px"><h3>Lost, with the reason</h3><div class="list">${ENQ.filter(e=>e.stage<0).map(e=>`<div class="it"><div><div class="t">${e.name}</div><small>${e.lost}. ${e.fu}.</small></div><span class="pill bad">Lost</span></div>`).join("")}</div></div>`},
+followups(){const due=ENQ.filter(e=>e.fu&&e.stage>=0);return head("Follow ups due","What Cindy and Caitlin need to chase today")+`
+<div class="note">If a capability statement or costs agreement gets no reply, a follow up goes out on day 2, 5 and 10 using wording the firm approved. Reminders go to Cindy or Caitlin, never to Duane.</div>
+<div class="card"><table><thead><tr><th>Who</th><th>Stage</th><th>Next step</th><th>Owner</th><th></th></tr></thead><tbody>
+${due.map(e=>`<tr><td><b>${e.name}</b><br><span class="muted">${e.what}</span></td><td><span class="pill gold">${PSTAGES[e.stage]}</span></td><td>${e.fu}</td><td>${e.owner}</td><td><button class="btn pri" onclick="doneFu(${e.id})">Mark done</button></td></tr>`).join("")||'<tr><td colspan="5" class="muted">Nothing due. Nice.</td></tr>'}
 </tbody></table></div>`},
+tracker(){return head("Client tracker","Caitlin's enquiry tracker, kept up to date from the pipeline")+`
+<div class="note">This replaces the Excel tracker. Every enquiry, past contact and referrer is imported once, then each new enquiry and stage change updates here on its own. Export to Excel any time.</div>
+<div class="card"><table><thead><tr><th>Client</th><th>Area</th><th>Matter</th><th>Source</th><th>Came in via</th><th>Received</th><th>Stage</th></tr></thead><tbody>
+${ENQ.map(e=>`<tr><td><b>${e.name}</b></td><td>${e.type}</td><td>${e.what}</td><td>${e.src}${e.ref?`<br><span class="muted">${e.ref}</span>`:""}</td><td>${e.via}</td><td>${e.when}</td><td><span class="pill ${e.stage<0?"bad":e.stage>=6?"good":"gold"}">${e.stage<0?"Lost":PSTAGES[e.stage]}</span></td></tr>`).join("")}
+</tbody></table></div>
+<div style="margin-top:12px"><button class="btn" onclick="toast('Tracker exported to Excel')">Export to Excel</button></div>`},
 dates(){return head("Key dates","Settlements, sunset dates, options, notices and deadlines across every matter")+`
 <div class="note">Dates come from the matter file. The responsible lawyer gets reminders at 30, 14, 7 and 2 days, and the client gets a plain English heads up you approve first.</div>
 <div class="card"><div class="list">${DATES.map((x,i)=>`<div class="it"><div style="display:flex;gap:14px;align-items:center"><div class="days ${x.d<=7?"red":x.d<=14?"amb":""}">${x.d}d</div><div><div class="t">${x.t}</div><small>${x.m} · ${x.who}</small></div></div>${x.sent?`<span class="pill good">Client reminded</span>`:`<button class="btn pri" onclick="remind(${i})">Remind client</button>`}</div>`).join("")}</div></div>`},
@@ -193,6 +203,8 @@ connections(){return head("Connections","HQ sits beside the tools you already us
 <tr><td><b>LinkedIn</b></td><td>Event and referrer contacts</td><td><span class="pill">Optional</span></td></tr></tbody></table></div>`}
 };
 function render(){$("#main").innerHTML=V[view]()}
+function advance(id){const e=ENQ.find(x=>x.id===id);e.stage++;e.fu=e.stage===2||e.stage===3?"Follow up 1 due in 2 days":"";toast(e.name+" moved to "+PSTAGES[e.stage]);drawNav();render()}
+function doneFu(id){const e=ENQ.find(x=>x.id===id);e.fu="";toast("Marked done");drawNav();render()}
 function runConflict(id){const e=ENQ.find(x=>x.id===id);e.conflict="clear";toast("No conflicts found for "+e.name);drawNav();render()}
 function sendLetter(id){const e=ENQ.find(x=>x.id===id);e.letter="sent";toast("Engagement letter sent for online signing");drawNav();render()}
 function remind(i){DATES[i].sent=true;toast("Client reminder sent");render()}
