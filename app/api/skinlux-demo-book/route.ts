@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
 import { storeConfigured } from "@/lib/skinlux-store";
 import {
-  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo, svcExtras,
+  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo, svcExtras, PHOTOS,
 } from "@/lib/skinlux-demobook";
 import { calOn } from "@/lib/skinlux-ghlcal";
 import { findClient, lookupAllowed } from "@/lib/skinlux-lookup";
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
     if (view === "all") {
       if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
       if (u.get("fresh")) await primeCalendars(true);
-      return out(200, { ok: true, state: { ...st, services: st.services.map((s) => ({ ...s, ...svcExtras(s) })), ext: externalEvents(st), gcal: calOn() } });
+      return out(200, { ok: true, state: { ...st, photos: PHOTOS, services: st.services.map((s) => ({ ...s, ...svcExtras(s) })), ext: externalEvents(st), gcal: calOn() } });
     }
   } catch (e) {
     return out(502, { ok: false, error: e instanceof Error ? e.message : "Couldn't load the diary" });
@@ -165,6 +165,7 @@ export async function POST(req: NextRequest) {
         if (typeof b.offer === "boolean") x.offer = b.offer;
         if (b.was !== undefined) { const w = Number(b.was); x.was = w > 0 ? Math.round(w) : null; }
         if (b.feat !== undefined) x.feat = Math.max(0, Math.min(99, Math.round(Number(b.feat) || 0)));
+        if (b.photo !== undefined) { const ph = str(b.photo, 40); if (ph && !PHOTOS.includes(ph)) throw new BookErr("Pick a photo from the list"); x.photo = ph || undefined; }
         return x;
       });
       return out(200, { ok: true, service: s });
@@ -186,6 +187,8 @@ export async function POST(req: NextRequest) {
       const s = await mutate((st) => {
         if (typeof b.ghlSync === "boolean") st.settings.ghlSync = b.ghlSync;
         if (b.leadMins !== undefined) st.settings.leadMins = Math.max(0, Math.min(2880, Number(b.leadMins) || 0));
+        if (b.flatDeposit !== undefined) st.settings.flatDeposit = Math.max(0, Math.min(1000, Math.round(Number(b.flatDeposit) || 0)));
+        if (b.cancelHours !== undefined) st.settings.cancelHours = Math.max(0, Math.min(168, Math.round(Number(b.cancelHours) || 0)));
         return st.settings;
       });
       return out(200, { ok: true, settings: s });

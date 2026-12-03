@@ -136,6 +136,7 @@ function was(n){var m=/Usually (\$[\d,]+)/i.exec(n);return m?m[1]:""}
 /* body areas get the body photo, never a face (owner, 3 Dec: "upper arms on face?") */
 var BODY=/\b(arms?|abdomen|thighs?|knees?|legs?|underarms?|back|buttocks|buttox|bikini|brazilian|chest|stomach|tummy|hands?|feet|toes|fingers|bra line|shoulders?|love handles|body area|body areas|body sculpting)\b/;
 function photo(s){var n=s.name.toLowerCase(),c=s.cat;
+  if(s.photo)return s.photo+".jpg";
   if(c!=="Consultations"&&!/crowsfeet/.test(n)&&BODY.test(n))return"body.jpg";
   if(/hifu/.test(n))return/chin|jaw|neck/.test(n)&&!/full face|lower face/.test(n)?"glow.jpg":"hifu.jpg";if(/carbon/.test(n))return"carbon.jpg";if(/led/.test(n)&&!/needl|peel|plan/.test(n))return"led.jpg";
   if(c==="Cosmetic injections"||/nurse|cosmetic treatment/.test(n))return"inject.jpg";if(c==="Consultations")return"consult.jpg";
@@ -190,7 +191,7 @@ function treat(){var all=list(),pick;
   h+=pick.map(function(s){var off=typeof s.offer==="boolean"?s.offer:/^\$/.test(s.name),w=s.was?money(s.was):was(s.name);
     return'<div class="tcard'+(b.svc===s?" on":"")+'" data-s="'+s.id+'" role="button" tabindex="0"><div class="ph" style="background-image:url('+MED+photo(s)+')"><span class="tag'+(off?" offer":"")+'">'+(off?"Offer":esc(s.cat))+'</span></div><div class="bd"><h3>'+esc(clean(s.name))+'</h3><div class="meta">'+mins(s.mins)+' &middot; '+esc(s.cat)+'</div><div class="ft"><span class="pr'+(/\$/.test(s.priceText)?"":" v")+'">'+esc(s.priceText)+(w?'<s>'+w+'</s>':"")+'</span><span class="plus">'+(b.svc===s?"&#10003;":"+")+'</span></div></div></div>'}).join("")+'</div>';
   if(!pick.length)h+='<p>No treatments match. Try another word.</p>';
-  h+='<p class="note">Cosmetic injectables: price and product are discussed at your nurse consultation (TGA rules). Every booking takes a $100 deposit that comes off your treatment on the day.</p>';
+  h+='<p class="note">Cosmetic injectables: price and product are discussed at your nurse consultation (TGA rules). '+(D.deposit>0?"Every booking takes a "+money(D.deposit)+" deposit that comes off your treatment on the day.":"")+'</p>';
   $("M").innerHTML=h;
   [].forEach.call(document.querySelectorAll("[data-k]"),function(x){x.onclick=function(){cat=x.dataset.k;q="";treat()}});
   $("q").oninput=function(){q=this.value;var p=this.selectionStart;treat();$("q").focus();$("q").setSelectionRange(p,p)};
@@ -235,7 +236,7 @@ function details(){var h='<div class="eyebrow">Your details</div><h1>'+(found?"C
 
 /* 5 deposit ($100, non refundable, used on the day). Card and Afterpay go live once Stripe is connected. */
 var method="card";
-function pay(){var dep=done.deposit||100;
+function pay(){var dep=done.deposit||D.deposit||100;
   var LBL={apple:"Apple Pay",google:"Google Pay",card:"Debit or credit card",afterpay:"Afterpay"};
   var radio=function(m,label,extra){return'<button class="pay-row'+(method===m?" on":"")+'" data-m="'+m+'"><span class="rd"></span><b>'+label+'</b>'+(extra||"")+'</button>'};
   var h='<div class="eyebrow">Secure your booking</div><h1>Deposit</h1><div class="dep"><div class="amt">'+money(dep)+'</div><p style="margin:10px 0 0">A '+money(dep)+' deposit secures every booking. It\'s non refundable, and it comes off your treatment on the day.</p>'+
