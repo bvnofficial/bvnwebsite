@@ -48,7 +48,7 @@ export const TREATMENT_TAG: Record<string, string> = {
 };
 
 const fieldCache: Record<string, { at: number; byName: Record<string, string> }> = {};
-async function fieldIds(clinic: string): Promise<Record<string, string>> {
+export async function fieldIds(clinic: string): Promise<Record<string, string>> {
   const c = fieldCache[clinic];
   if (c && Date.now() - c.at < 600_000) return c.byName;
   const d = await ghl(clinic, `/locations/{loc}/customFields?model=contact`);

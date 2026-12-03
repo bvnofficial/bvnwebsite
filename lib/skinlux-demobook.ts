@@ -32,7 +32,7 @@ export type DState = {
   v: 1; seededAt: number; services: DService[]; staff: DStaff[]; resources: DResource[];
   hours: Record<DClinic, ([string, string] | null)[]>; // index 0 = Sunday
   closures: { from: string; to: string; label: string }[];
-  settings: { ghlSync: boolean; leadMins: number; cancelHours: number; injectableDeposit: number };
+  settings: { ghlSync: boolean; leadMins: number; cancelHours: number; injectableDeposit: number; flatDeposit?: number };
   appts: DAppt[];
 };
 
@@ -170,10 +170,21 @@ export async function primeCalendars(fresh = false): Promise<void> { ext = await
 export async function loadState(): Promise<DState> {
   await primeCalendars();
   const d = await readDoc<DState>(DOC).catch(() => null);
-  if (d && d.v === 1 && Array.isArray(d.appts)) return d;
-  const s = await seed();
+  if (d && d.v === 1 && Array.isArray(d.appts)) return house(d);
+  const s = house(await seed());
   await writeDoc(DOC, s);
   return s;
+}
+
+/** Jellie's rules (3 Dec 2026): every treatment takes a $100 non refundable deposit,
+ *  used on the day (settings.flatDeposit, 0 turns it off); Shakira has left the team. */
+const LEFT = ["shakira"];
+function house(d: DState): DState {
+  if (d.settings.flatDeposit === undefined) d.settings.flatDeposit = 100;
+  const fd = d.settings.flatDeposit;
+  if (fd > 0) d.services.forEach((s) => { s.deposit = fd; });
+  d.staff = d.staff.filter((p) => !LEFT.includes(p.id));
+  return d;
 }
 
 let chain: Promise<unknown> = Promise.resolve();

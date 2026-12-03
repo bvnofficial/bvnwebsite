@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Book online | Skinlux Face &amp; Body</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"The Seasons";src:url(../site-drafts/media/fonts/the-seasons-regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"The Seasons";src:url(../site-drafts/media/fonts/the-seasons-light.ttf) format("truetype");font-weight:300;font-display:swap}
+:root{--ink:#393e40;--mute:#6a7173;--teal:#81d8d0;--teal2:#237f79;--bg:#f6f8f8;--line:#e2e8e8;--card:#fff;--serif:"The Seasons",Georgia,serif;--sans:Lato,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:400 15px/1.5 var(--sans);color:var(--ink);background:var(--bg)}
+button{font:inherit;color:inherit}
+a{color:var(--teal2)}
+.app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo img{height:40px}
+.steps{list-style:none;padding:0;margin:40px 0 0}
+.steps li{font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#b9c2c3;padding:12px 0;display:flex;gap:16px}
+.steps li i{font-style:normal;font-weight:400;width:18px}
+.steps li.on{color:var(--ink)}.steps li.dn{color:var(--teal2)}
+.sel{margin-top:auto;border-top:1px solid var(--line);padding-top:20px}
+.sel h4{font:400 18px/1.2 var(--serif);margin:0 0 14px}
+.sel dl{margin:0;border-left:1px solid var(--line);padding-left:14px}
+.sel dt{font:700 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.sel dd{margin:4px 0 0;font-size:13.5px}
+main{padding:34px 40px 120px;max-width:1080px}
+.eyebrow{font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2)}
+h1{font:400 40px/1.1 var(--serif);margin:10px 0 22px}
+h2{font:400 26px/1.2 var(--serif);margin:34px 0 14px}
+.lead{max-width:640px;color:var(--mute);margin:-8px 0 24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;padding:11px 16px;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:0 16px;margin-bottom:22px}
+.search input{border:0;outline:0;font:15px var(--sans);padding:14px 0;width:100%;background:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.tcard{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .2s,transform .2s;text-align:left;padding:0}
+.tcard:hover{box-shadow:0 10px 30px rgba(57,62,64,.1);transform:translateY(-2px)}
+.tcard.on{outline:2px solid var(--teal2)}
+.tcard .ph{height:150px;background:#e9eeee center/cover;position:relative}
+.tcard .tag{position:absolute;left:12px;top:12px;background:#fff;font:700 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px}
+.tcard .tag.offer{background:var(--teal);color:var(--ink)}
+.tcard .bd{padding:16px 18px 16px;display:flex;flex-direction:column;flex:1}
+.tcard h3{font:400 19px/1.2 var(--serif);margin:0 0 6px}
+.tcard .meta{font:700 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.tcard .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.tcard .pr{font:400 20px/1 var(--serif)}.tcard .pr s{font:13px var(--sans);color:var(--mute);margin-left:6px}
+.tcard .pr.v{font:13px/1.2 var(--sans);color:var(--mute)}
+.plus{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.tcard.on .plus{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
+.opt{background:#fff;border:1px solid var(--line);padding:22px;cursor:pointer;text-align:left}
+.opt.on{outline:2px solid var(--teal2)}
+.opt b{display:block;font:400 21px/1.2 var(--serif);margin-bottom:6px}
+.opt span{color:var(--mute);font-size:14px}
+.form{max-width:560px}
+label{display:block;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+input.i,textarea.i,select.i{width:100%;border:1px solid var(--line);background:#fff;padding:13px 14px;font:15px var(--sans);color:var(--ink)}
+input.i:focus,textarea.i:focus,select.i:focus{outline:0;border-color:var(--teal2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#b4442f;min-height:20px;margin:12px 0 0;font-size:14px}
+.welcome{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);padding:20px 22px;max-width:760px;margin-bottom:24px}
+.welcome h3{font:400 24px/1.2 var(--serif);margin:0 0 8px}
+.welcome ul{margin:8px 0 0;padding-left:18px}
+.staff{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.staff .opt{padding:14px 18px;min-width:170px}.staff .opt b{font-size:18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.day{flex:0 0 74px;background:#fff;border:1px solid var(--line);padding:10px 4px;text-align:center;cursor:pointer}
+.day small{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.day b{display:block;font:400 24px/1.2 var(--serif);margin:4px 0 2px}
+.day i{display:block;height:3px;margin:4px 14px 0;background:var(--teal);opacity:var(--o,0)}
+.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}.day.on small{color:#d9e8e5}
+.day:disabled{opacity:.35;cursor:default}
+.times h4{font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 10px}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.time{border:1px solid var(--line);background:#fff;padding:11px 16px;cursor:pointer}
+.time.on{background:var(--teal);border-color:var(--teal)}
+.dep{background:#fff;border:1px solid var(--line);padding:22px;max-width:620px}
+.dep .amt{font:400 38px/1 var(--serif)}
+.pm{display:flex;gap:10px;margin:18px 0 6px}
+.pm .opt{flex:1;padding:14px}.pm .opt b{font-size:17px;margin:0}
+.pol{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}
+.pol input{margin-top:4px}
+.done{background:#fff;border:1px solid var(--line);padding:34px;max-width:620px;text-align:center}
+.done .tick{width:62px;height:62px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+.bar{position:fixed;left:290px;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:14px 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:5}
+.bar .what{font-size:14px;color:var(--mute)}
+.go{border:0;background:var(--teal);color:var(--ink);font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:17px 30px;cursor:pointer}
+.go:disabled{opacity:.45;cursor:default}
+.back{border:0;background:none;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:10px 0}
+.sk{height:150px;background:#eef2f2;animation:p 1.2s infinite}@keyframes p{50%{opacity:.5}}
+.note{font-size:12px;color:var(--mute);margin-top:30px}
+.modal{position:fixed;inset:0;background:rgba(57,62,64,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.modal.on{display:flex}.modal .in{background:#fff;max-width:520px;width:100%;padding:28px;max-height:85vh;overflow:auto}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.steps,.sel{display:none}.logo img{height:30px}main{padding:22px 18px 120px}h1{font-size:30px}.bar{left:0;padding:12px 18px}.choice,.two{grid-template-columns:1fr}.mstep{display:block!important}}
+.mstep{display:none;font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+</style></head><body>
+<div class="app">
+<aside>
+  <a class="logo" href="../site-drafts/7-skinlux.html"><img src="../site-drafts/media/skinlux-logo.png" alt="Skinlux Face &amp; Body"></a>
+  <span class="mstep" id="mstep"></span>
+  <ol class="steps" id="steps"></ol>
+  <div class="sel"><h4>Your selection</h4><dl id="sel"></dl></div>
+</aside>
+<main id="M"><div class="sk"></div></main>
+</div>
+<div class="bar"><div><button class="back" id="back">&larr; Back</button> <span class="what" id="what"></span></div><button class="go" id="go" disabled>Continue</button></div>
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},API="/api/skinlux-demo-book",MED="../site-drafts/media/";
+var CL={booragoon:{name:"Skinlux Booragoon",line:"Suite 15/135 Riseley St, Booragoon WA 6154",ph:"0478 817 414"},leederville:{name:"Skinlux Leederville",line:"316 Vincent Street, Leederville WA 6007",ph:"0423 549 335"}};
+var STEPS=["Welcome","Treatment","Therapist and time","Your details","Deposit","Confirmed"];
+var D=null,step=0,who="",found=null,b={clinic:"booragoon",svc:null,staff:"",date:"",time:"",pick:""},plan=null,cat="Featured",q="",me={first:"",last:"",phone:"",email:"",dob:"",notes:""},done=null;
+function api(m,u,body){return fetch(u,{method:m,headers:{"Content-Type":"application/json",Accept:"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:"Couldn't connect. Please try again."}})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mins(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return h+" hr"+(r?" "+r+" min":"")}
+function ampm(t){var h=+t.slice(0,2),m=t.slice(3,5);return(h%12||12)+(m!=="00"?":"+m:"")+(h<12?"am":"pm")}
+function dO(s){return new Date(s+"T00:00:00Z")}
+function longD(s){return dO(s).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})}
+function money(n){return"$"+Number(n).toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+/* order (Jellie, 3 Dec): HIFU offers, Carbon Laser offer, Advanced Skin Consult + Treatment, Nurse consult, then the rest */
+function tier(s){if(/^\$/.test(s.name)&&/hifu/i.test(s.name))return 1;if(/^\$/.test(s.name)&&/carbon/i.test(s.name))return 2;if(/^advanced skin consult w\/ treatment/i.test(s.name))return 3;if(/cosmetic treatment consultation/i.test(s.name))return 4;return 9}
+function clean(n){return n.replace(/^\$\d[\d,]*\s*/,"").replace(/\s*\(Usually \$[\d,]+\)/i,"")}
+function was(n){var m=/Usually (\$[\d,]+)/i.exec(n);return m?m[1]:""}
+function photo(s){var n=s.name.toLowerCase(),c=s.cat;
+  if(/hifu/.test(n))return"hifu.jpg";if(/carbon/.test(n))return"carbon.jpg";if(/led/.test(n)&&!/needl|peel|plan/.test(n))return"led.jpg";
+  if(c==="Cosmetic injections"||/nurse|cosmetic treatment/.test(n))return"inject.jpg";if(c==="Consultations")return"consult.jpg";
+  if(c==="Skin needling")return"needle.jpg";if(/ipl|laser|tattoo/.test(n)||/IPL|Tattoo/.test(c))return"laser.jpg";
+  if(c==="RF and skin tightening")return"rf.jpg";if(/peel/.test(n))return"peel.jpg";if(/dermaplan|facial|hydra/.test(n))return"facial.jpg";
+  if(c==="Body"||/body|ems|sculpt/.test(n))return"body.jpg";return"glow.jpg"}
+function list(){return D.services.filter(function(s){return!s.clinics||s.clinics.indexOf(b.clinic)>=0})}
+function rail(){$("steps").innerHTML=STEPS.map(function(t,i){return'<li class="'+(i===step?"on":i<step?"dn":"")+'"><i>0'+(i+1)+'</i>'+t+'</li>'}).join("");$("mstep").textContent="Step "+(step+1)+" of 6";
+  var dl='<dt>Location</dt><dd>'+CL[b.clinic].name+'</dd>';
+  if(found)dl+='<dt>Client</dt><dd>'+esc(found.first)+'</dd>';
+  dl+='<dt>Treatment</dt><dd>'+(b.svc?esc(clean(b.svc.name)):"&ndash;")+'</dd><dt>Therapist</dt><dd>'+(staffName()||(b.svc?"No preference":"&ndash;"))+'</dd><dt>Appointment</dt><dd>'+(b.date&&b.time?longD(b.date)+", "+ampm(b.time):"&ndash;")+'</dd>';
+  $("sel").innerHTML=dl;$("back").style.visibility=step>0&&step<5?"visible":"hidden"}
+function staffName(){var id=b.pick||b.staff;var p=D&&D.staff.filter(function(x){return x.id===id})[0];return p?p.name:""}
+function bar(t,dis,fn,what){var g=$("go");g.textContent=t;g.disabled=!!dis;g.onclick=fn||null;$("what").textContent=what||""}
+function go(n){step=n;window.scrollTo(0,0);rail();[welcome,treat,when,details,pay,fin][n]()}
+$("back").onclick=function(){if(step===4)return go(3);go(Math.max(0,step-1))};
+
+/* 1 welcome: clinic, new or existing */
+function welcome(){var h='<div class="eyebrow">Book online</div><h1>Welcome to Skinlux</h1><p class="lead">Choose your clinic, then tell us if you\'ve been in before. Existing clients see their past visits and any credit on their account.</p>';
+  h+='<h2 style="margin-top:0">Your clinic</h2><div class="choice">'+Object.keys(CL).map(function(k){return'<button class="opt'+(b.clinic===k?" on":"")+'" data-c="'+k+'"><b>'+CL[k].name+'</b><span>'+CL[k].line+'</span></button>'}).join("")+'</div>';
+  h+='<h2>Have you been to Skinlux before?</h2><div class="choice"><button class="opt'+(who==="new"?" on":"")+'" data-w="new"><b>I\'m new</b><span>First visit with us. Welcome!</span></button><button class="opt'+(who==="old"?" on":"")+'" data-w="old"><b>I\'ve been before</b><span>Find me with my mobile and date of birth.</span></button></div>';
+  if(who==="old"&&!found)h+='<div class="form"><div class="two"><div><label>Mobile</label><input class="i" id="lp" inputmode="tel" autocomplete="tel" value="'+esc(me.phone)+'" placeholder="04xx xxx xxx"></div><div><label>Date of birth</label><input class="i" id="ld" type="date" value="'+esc(me.dob)+'"></div></div><p class="err" id="ler"></p></div>';
+  if(found)h+=welcomeBack();
+  $("M").innerHTML=h;
+  [].forEach.call(document.querySelectorAll("[data-c]"),function(x){x.onclick=function(){if(b.clinic!==x.dataset.c){b.clinic=x.dataset.c;b.svc=null;b.staff="";b.date="";b.time="";plan=null}welcome()}});
+  [].forEach.call(document.querySelectorAll("[data-w]"),function(x){x.onclick=function(){who=x.dataset.w;if(who==="new")found=null;welcome()}});
+  if(who==="old"&&!found){var ok=function(){return/^04\d{8}$/.test($("lp").value.replace(/\D/g,"").replace(/^614/,"04"))&&/^\d{4}-\d{2}-\d{2}$/.test($("ld").value)};
+    $("lp").oninput=$("ld").oninput=$("ld").onchange=function(){$("go").disabled=!ok()};
+    bar("Find me",!ok(),function(){me.phone=$("lp").value.trim();me.dob=$("ld").value;$("go").disabled=true;$("go").textContent="Looking...";
+      api("POST",API,{action:"lookup",phone:me.phone,dob:me.dob}).then(function(d){
+        if(d.ok&&d.found){found=d.client;me.first=found.first;me.last=found.last;if(found.clinic)b.clinic=found.clinic;welcome()}
+        else{$("ler").textContent=d.error||"We couldn't find you with that mobile and date of birth. Check them, or book as new and we'll match you up in clinic.";bar("Find me",!ok(),$("go").onclick)}})});return}
+  bar("Choose a treatment",!who,function(){go(1)})}
+function welcomeBack(){var f=found,h='<div class="welcome" style="margin-top:24px"><h3>Welcome back, '+esc(f.first)+'</h3><ul>';
+  if(f.lastVisit)h+='<li>Last visit '+longD(f.lastVisit)+(f.lastService?": "+esc(f.lastService):"")+(f.lastTherapist?" with "+esc(f.lastTherapist):"")+'</li>';
+  if(f.visits)h+='<li>'+f.visits+' visits with us so far</li>';
+  (f.upcoming||[]).forEach(function(u){h+='<li>Coming up: '+esc(u.title||"Appointment")+', '+longD(u.date)+(u.time?" at "+ampm(u.time):"")+'</li>'});
+  if(f.credit>0)h+='<li>You have '+money(f.credit)+' credit on your account. The team takes it off on the day.</li>';
+  if(f.voucher>0)h+='<li>You have '+money(f.voucher)+' on gift vouchers.</li>';
+  if(f.packages)h+='<li>Your package: '+esc(f.packages.split("\n")[0])+'</li>';
+  return h+'</ul></div>'}
+
+/* 2 treatment grid */
+function cats(){var c=["Featured","All"],seen={};list().forEach(function(s){if(!seen[s.cat]){seen[s.cat]=1;c.push(s.cat)}});return c}
+function treat(){var all=list(),pick;
+  var qq=q.toLowerCase();
+  if(cat==="Featured")pick=all.filter(function(s){return tier(s)<9}).sort(function(a,c){return tier(a)-tier(c)});
+  else pick=all.filter(function(s){return cat==="All"||s.cat===cat}).sort(function(a,c){return tier(a)-tier(c)});
+  if(qq)pick=all.filter(function(s){return s.name.toLowerCase().indexOf(qq)>=0||s.cat.toLowerCase().indexOf(qq)>=0});
+  var h='<div class="eyebrow">Treatments</div><h1>Choose your treatment</h1><div class="chips">'+cats().map(function(c){return'<button class="chip'+(c===cat&&!q?" on":"")+'" data-k="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>';
+  h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search treatments" value="'+esc(q)+'"></div><div class="grid">';
+  h+=pick.map(function(s){var off=/^\$/.test(s.name),w=was(s.name);
+    return'<div class="tcard'+(b.svc===s?" on":"")+'" data-s="'+s.id+'" role="button" tabindex="0"><div class="ph" style="background-image:url('+MED+photo(s)+')"><span class="tag'+(off?" offer":"")+'">'+(off?"Offer":esc(s.cat))+'</span></div><div class="bd"><h3>'+esc(clean(s.name))+'</h3><div class="meta">'+mins(s.mins)+' &middot; '+esc(s.cat)+'</div><div class="ft"><span class="pr'+(/\$/.test(s.priceText)?"":" v")+'">'+esc(s.priceText)+(w?'<s>'+w+'</s>':"")+'</span><span class="plus">'+(b.svc===s?"&#10003;":"+")+'</span></div></div></div>'}).join("")+'</div>';
+  if(!pick.length)h+='<p>No treatments match. Try another word.</p>';
+  h+='<p class="note">Cosmetic injectables: price and product are discussed at your nurse consultation (TGA rules). Every booking takes a $100 deposit that comes off your treatment on the day.</p>';
+  $("M").innerHTML=h;
+  [].forEach.call(document.querySelectorAll("[data-k]"),function(x){x.onclick=function(){cat=x.dataset.k;q="";treat()}});
+  $("q").oninput=function(){q=this.value;var p=this.selectionStart;treat();$("q").focus();$("q").setSelectionRange(p,p)};
+  [].forEach.call(document.querySelectorAll("[data-s]"),function(x){x.onclick=x.onkeydown=function(e){if(e.type==="keydown"&&e.key!=="Enter")return;var s=D.services.filter(function(y){return y.id===x.dataset.s})[0];b.svc=b.svc===s?null:s;b.staff="";b.date="";b.time="";b.pick="";plan=null;rail();treat()}});
+  bar("Choose a time",!b.svc,function(){go(2)},b.svc?clean(b.svc.name)+" · "+b.svc.priceText:"")}
+
+/* 3 therapist and time */
+function when(){if(!plan){$("M").innerHTML='<div class="eyebrow">Therapist and time</div><h1>Pick a time</h1><div class="sk"></div>';bar("Continue",true);
+    return api("GET",API+"?view=plan&clinic="+b.clinic+"&service="+b.svc.id+"&staff="+b.staff).then(function(d){plan=d.ok?d:{days:[],team:[]};when()})}
+  var team=(plan.team||[]).filter(function(p){return p.next}),days=plan.days||[];
+  if(!b.date){var f=days.filter(function(x){return x.n})[0];b.date=f?f.date:""}
+  var max=Math.max.apply(null,days.map(function(x){return x.n}).concat([1]));
+  var h='<div class="eyebrow">Therapist and time</div><h1>Pick a time</h1><div class="staff"><button class="opt'+(!b.staff?" on":"")+'" data-p=""><b>No preference</b><span>First available</span></button>'+
+    team.map(function(p){return'<button class="opt'+(b.staff===p.id?" on":"")+'" data-p="'+p.id+'"><b>'+esc(p.name)+'</b><span>Next free '+dO(p.next.date).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"})+'</span></button>'}).join("")+'</div>';
+  h+='<div class="days">'+days.map(function(x){var d=dO(x.date);return'<button class="day'+(x.date===b.date?" on":"")+'" data-d="'+x.date+'"'+(x.n?"":" disabled")+'><small>'+d.toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"short"})+'</small><b>'+d.getUTCDate()+'</b><small>'+d.toLocaleDateString("en-AU",{timeZone:"UTC",month:"short"})+'</small><i style="--o:'+(x.n/max).toFixed(2)+'"></i></button>'}).join("")+'</div><div id="tl" class="times"></div>';
+  if(!days.some(function(x){return x.n}))h+='<p>No free times in the next 4 weeks. Please call '+CL[b.clinic].ph+'.</p>';
+  $("M").innerHTML=h;
+  [].forEach.call(document.querySelectorAll("[data-p]"),function(x){x.onclick=function(){b.staff=x.dataset.p;b.date="";b.time="";b.pick="";plan=null;rail();when()}});
+  [].forEach.call(document.querySelectorAll("[data-d]"),function(x){x.onclick=function(){b.date=x.dataset.d;b.time="";rail();when()}});
+  bar("Continue",!b.time,function(){go(3)});
+  if(!b.date)return;
+  $("tl").innerHTML='<div class="sk" style="height:60px"></div>';
+  api("GET",API+"?view=slots&clinic="+b.clinic+"&service="+b.svc.id+"&date="+b.date+"&staff="+b.staff).then(function(d){
+    var t=d.ok?d.times:[],g=function(l,a){return a.length?'<h4>'+l+'</h4><div class="tg">'+a.map(function(x){return'<button class="time'+(b.time===x.start?" on":"")+'" data-t="'+x.start+'" data-w="'+x.staff+'">'+ampm(x.start)+'</button>'}).join("")+'</div>':""};
+    $("tl").innerHTML=g("Morning",t.filter(function(x){return x.start<"12:00"}))+g("Afternoon",t.filter(function(x){return x.start>="12:00"&&x.start<"17:00"}))+g("Evening",t.filter(function(x){return x.start>="17:00"}))||"<p>No times that day.</p>";
+    [].forEach.call(document.querySelectorAll("[data-t]"),function(x){x.onclick=function(){b.time=x.dataset.t;b.pick=x.dataset.w;rail();[].forEach.call(document.querySelectorAll("[data-t]"),function(y){y.classList.toggle("on",y===x)});bar("Continue",false,function(){go(3)},longD(b.date)+", "+ampm(b.time)+(staffName()?" with "+staffName():""))}})})}
+
+/* 4 details */
+function details(){var h='<div class="eyebrow">Your details</div><h1>'+(found?"Check your details":"Tell us about you")+'</h1><div class="form"><div class="two"><div><label>First name</label><input class="i" id="f1" autocomplete="given-name" value="'+esc(me.first)+'"></div><div><label>Last name</label><input class="i" id="f2" autocomplete="family-name" value="'+esc(me.last)+'"></div></div>'+
+  '<label>Mobile</label><input class="i" id="f3" inputmode="tel" autocomplete="tel" value="'+esc(me.phone)+'">'+
+  '<label>Email'+(found&&found.emailHint?" (we have "+esc(found.emailHint)+", leave blank to keep it)":"")+'</label><input class="i" id="f4" type="email" autocomplete="email" value="'+esc(me.email)+'">'+
+  (found?"":'<label>Date of birth</label><input class="i" id="f6" type="date" value="'+esc(me.dob)+'">')+
+  '<label>Anything we should know? (optional)</label><textarea class="i" id="f5" rows="3">'+esc(me.notes)+'</textarea><input id="hp" style="display:none" tabindex="-1" autocomplete="off"><p class="err" id="er"></p></div>';
+  $("M").innerHTML=h;
+  var ok=function(){var p=$("f3").value.replace(/\D/g,"").replace(/^614/,"04"),e=$("f4").value.trim();return $("f1").value.trim().length>1&&/^04\d{8}$/.test(p)&&(found&&!e?true:/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))};
+  ["f1","f2","f3","f4"].forEach(function(i){$(i).oninput=function(){$("go").disabled=!ok()}});
+  bar("Continue to deposit",!ok(),function(){me.first=$("f1").value.trim();me.last=$("f2").value.trim();me.phone=$("f3").value.trim();me.email=$("f4").value.trim();me.notes=$("f5").value.trim();if($("f6"))me.dob=$("f6").value;
+    $("go").disabled=true;$("go").textContent="Holding your time...";
+    api("POST",API,{action:"book",clinic:b.clinic,service:b.svc.id,date:b.date,time:b.time,staff:b.pick||b.staff,first:me.first,last:me.last,phone:me.phone,email:me.email,notes:(me.notes+(me.dob?" (DOB "+me.dob+")":"")+(found?" Existing client.":" New client.")).trim(),website:$("hp").value}).then(function(d){
+      if(!d.ok){$("go").disabled=false;$("go").textContent="Continue to deposit";$("er").textContent=/taken|free/.test(d.error||"")?"Sorry, that time was just taken. Please go back and pick another.":(d.error||"That didn't go through.");return}
+      done=d.appt;go(done.deposit&&!done.paid?4:5)})})}
+
+/* 5 deposit ($100, non refundable, used on the day). Card and Afterpay go live once Stripe is connected. */
+var method="card";
+function pay(){var dep=done.deposit||100;
+  var h='<div class="eyebrow">Secure your booking</div><h1>Deposit</h1><div class="dep"><div class="amt">'+money(dep)+'</div><p style="margin:10px 0 0">A '+money(dep)+' deposit secures every booking. It\'s non refundable, and it comes off your treatment on the day.</p>'+
+  '<div class="pm"><button class="opt'+(method==="card"?" on":"")+'" data-m="card"><b>Card</b></button><button class="opt'+(method==="afterpay"?" on":"")+'" data-m="afterpay"><b>Afterpay</b></button></div>'+
+  '<p class="note" style="margin-top:6px">Sample page: no card details are taken yet. Card and Afterpay payments open once Skinlux connects Stripe.</p>'+
+  '<label class="pol"><input type="checkbox" id="pol"><span>I understand the deposit is non refundable and comes off my treatment on the day, and I agree to the <a href="../policies/refund.html" target="_blank" rel="noopener">cancellation policy</a> and <a href="../policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label><p class="err" id="er"></p></div>';
+  $("M").innerHTML=h;
+  [].forEach.call(document.querySelectorAll("[data-m]"),function(x){x.onclick=function(){method=x.dataset.m;pay()}});
+  $("pol").onchange=function(){$("go").disabled=!$("pol").checked};
+  bar("Pay "+money(dep)+" and book",true,function(){$("go").disabled=true;$("go").textContent="Please wait...";
+    api("POST","/api/skinlux-demo-pay",{action:"pay",clinic:done.clinic||b.clinic,client:(me.first+" "+me.last).trim(),phone:me.phone,item:b.svc.name+" deposit",amount:dep,policy:true,ref:done.ref,method:method==="afterpay"?"Afterpay":"Online card"});
+    api("POST",API,{action:"pay",ref:done.ref,phone:me.phone}).then(function(d){if(!d.ok){$("go").disabled=false;$("go").textContent="Try again";$("er").textContent=d.error;return}done=d.appt;go(5)})},"Your time is held while you pay")}
+
+/* 6 confirmed */
+function fin(){$("M").innerHTML='<div class="done"><div class="tick">&#10003;</div><div class="eyebrow">Booking confirmed</div><h1 style="margin-bottom:10px">See you soon'+(me.first?", "+esc(me.first):"")+'</h1><p>'+esc(clean(b.svc.name))+'<br>'+longD(b.date)+' at '+ampm(b.time)+(staffName()?" with "+esc(staffName()):"")+'<br>'+CL[b.clinic].name+', '+CL[b.clinic].line+'</p><p style="color:var(--mute)">Reference '+esc(done.ref)+(done.paid?" &middot; Deposit paid":"")+'</p></div>';
+  bar("Book another",false,function(){b={clinic:b.clinic,svc:null,staff:"",date:"",time:"",pick:""};plan=null;done=null;go(1)})}
+
+api("GET",API+"?view=public").then(function(d){if(!d.ok){$("M").innerHTML='<p class="err">Online booking is unavailable right now. Please call the clinic.</p>';return}D=d;go(0)});
+})();
+</script>
+</body></html>

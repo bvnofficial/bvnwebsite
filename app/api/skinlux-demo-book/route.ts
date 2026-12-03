@@ -5,6 +5,7 @@ import {
   BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo,
 } from "@/lib/skinlux-demobook";
 import { calOn } from "@/lib/skinlux-ghlcal";
+import { findClient, lookupAllowed } from "@/lib/skinlux-lookup";
 
 /**
  * Skinlux Bookings DEMO (the booking platform offered as a Timely replacement).
@@ -12,6 +13,7 @@ import { calOn } from "@/lib/skinlux-ghlcal";
  *   GET  ?view=public                                  menu, team, hours
  *   GET  ?view=slots&clinic=&service=&date=&staff=     free times that day, plus the next open days
  *   POST { action: "book", clinic, service, date, time, staff?, first, last?, phone, email?, notes? }
+ *   POST { action: "lookup", phone, dob }             existing client: first name, visits, balances, upcoming
  *   POST { action: "pay", ref, phone }                 demo deposit payment, no card involved
  *   POST { action: "cancel", ref, phone }
  * HQ password:
@@ -79,6 +81,14 @@ export async function POST(req: NextRequest) {
   if (!b) return out(400, { ok: false, error: "Bad request" });
   const action = str(b.action, 20);
   try {
+    if (action === "lookup") {
+      // existing client: mobile plus date of birth must both match one client
+      const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "x";
+      if (!lookupAllowed(ip)) return out(429, { ok: false, error: "Too many tries. Please call the clinic." });
+      const c = await findClient(str(b.phone, 30), str(b.dob, 10)).catch(() => null);
+      if (!c) return out(200, { ok: true, found: false });
+      return out(200, { ok: true, found: true, client: c });
+    }
     if (action === "book" || action === "desk-book") {
       const desk = action === "desk-book";
       if (desk && !(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
