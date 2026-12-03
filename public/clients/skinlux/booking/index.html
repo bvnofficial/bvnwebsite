@@ -120,7 +120,7 @@ input.i:focus,textarea.i:focus,select.i:focus{outline:0;border-color:var(--teal2
 var $=function(i){return document.getElementById(i)},API="/api/skinlux-demo-book",MED="../site-drafts/media/";
 var CL={booragoon:{name:"Skinlux Booragoon",line:"Suite 15/135 Riseley St, Booragoon WA 6154",ph:"0478 817 414"},leederville:{name:"Skinlux Leederville",line:"316 Vincent Street, Leederville WA 6007",ph:"0423 549 335"}};
 var STEPS=["Welcome","Treatment","Therapist and time","Your details","Deposit","Confirmed"];
-var D=null,step=0,who="",found=null,b={clinic:"booragoon",svc:null,staff:"",date:"",time:"",pick:""},plan=null,cat="Featured",q="",me={first:"",last:"",phone:"",email:"",dob:"",notes:""},done=null;
+var D=null,step=0,who="",found=null,b={clinic:"booragoon",svc:null,staff:"",date:"",time:"",pick:""},plan=null,cat="Offers",q="",me={first:"",last:"",phone:"",email:"",dob:"",notes:""},done=null;
 function api(m,u,body){return fetch(u,{method:m,headers:{"Content-Type":"application/json",Accept:"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:"Couldn't connect. Please try again."}})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function mins(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return h+" hr"+(r?" "+r+" min":"")}
@@ -129,14 +129,15 @@ function dO(s){return new Date(s+"T00:00:00Z")}
 function longD(s){return dO(s).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})}
 function money(n){return"$"+Number(n).toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 /* order (Jellie, 3 Dec): HIFU offers, Carbon Laser offer, Advanced Skin Consult + Treatment, Nurse consult, then the rest */
-/* Featured place, offer badge and usual price come from HQ (Services tab); 0 = not featured */
+/* Order, offer badge, usual price and photo come from HQ (Services tab); 0 = no set place */
 function tier(s){return s.feat>0?s.feat:999}
 function clean(n){return n.replace(/^\$\d[\d,]*\s*/,"").replace(/\s*\(Usually \$[\d,]+\)/i,"")}
 function was(n){var m=/Usually (\$[\d,]+)/i.exec(n);return m?m[1]:""}
 /* body areas get the body photo, never a face (owner, 3 Dec: "upper arms on face?") */
 var BODY=/\b(arms?|abdomen|thighs?|knees?|legs?|underarms?|back|buttocks|buttox|bikini|brazilian|chest|stomach|tummy|hands?|feet|toes|fingers|bra line|shoulders?|love handles|body area|body areas|body sculpting)\b/;
+function pic(s){var p=photo(s);return p.indexOf("__UP__")===0?API+"?view=photo&p="+encodeURIComponent(p.slice(6)):MED+p}
 function photo(s){var n=s.name.toLowerCase(),c=s.cat;
-  if(s.photo)return s.photo+".jpg";
+  if(/^svcphoto\//.test(s.photo||""))return"__UP__"+s.photo;if(s.photo)return s.photo+".jpg";
   if(c!=="Consultations"&&!/crowsfeet/.test(n)&&BODY.test(n))return"body.jpg";
   if(/hifu/.test(n))return/chin|jaw|neck/.test(n)&&!/full face|lower face/.test(n)?"glow.jpg":"hifu.jpg";if(/carbon/.test(n))return"carbon.jpg";if(/led/.test(n)&&!/needl|peel|plan/.test(n))return"led.jpg";
   if(c==="Cosmetic injections"||/nurse|cosmetic treatment/.test(n))return"inject.jpg";if(c==="Consultations")return"consult.jpg";
@@ -180,16 +181,16 @@ function welcomeBack(){var f=found,h='<div class="welcome" style="margin-top:24p
   return h+'</ul></div>'}
 
 /* 2 treatment grid */
-function cats(){var c=["Featured","All"],seen={};list().forEach(function(s){if(!seen[s.cat]){seen[s.cat]=1;c.push(s.cat)}});return c}
+function cats(){var c=["Offers","All"],seen={};list().forEach(function(s){if(!seen[s.cat]){seen[s.cat]=1;c.push(s.cat)}});return c}
 function treat(){var all=list(),pick;
   var qq=q.toLowerCase();
-  if(cat==="Featured")pick=all.filter(function(s){return tier(s)<999}).sort(function(a,c){return tier(a)-tier(c)});
+  if(cat==="Offers")pick=all.filter(function(s){return s.offer}).sort(function(a,c){return tier(a)-tier(c)});
   else pick=all.filter(function(s){return cat==="All"||s.cat===cat}).sort(function(a,c){return tier(a)-tier(c)});
   if(qq)pick=all.filter(function(s){return s.name.toLowerCase().indexOf(qq)>=0||s.cat.toLowerCase().indexOf(qq)>=0});
   var h='<div class="eyebrow">Treatments</div><h1>Choose your treatment</h1><div class="chips">'+cats().map(function(c){return'<button class="chip'+(c===cat&&!q?" on":"")+'" data-k="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>';
   h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search treatments" value="'+esc(q)+'"></div><div class="grid">';
   h+=pick.map(function(s){var off=typeof s.offer==="boolean"?s.offer:/^\$/.test(s.name),w=s.was?money(s.was):was(s.name);
-    return'<div class="tcard'+(b.svc===s?" on":"")+'" data-s="'+s.id+'" role="button" tabindex="0"><div class="ph" style="background-image:url('+MED+photo(s)+')"><span class="tag'+(off?" offer":"")+'">'+(off?"Offer":esc(s.cat))+'</span></div><div class="bd"><h3>'+esc(clean(s.name))+'</h3><div class="meta">'+mins(s.mins)+' &middot; '+esc(s.cat)+'</div><div class="ft"><span class="pr'+(/\$/.test(s.priceText)?"":" v")+'">'+esc(s.priceText)+(w?'<s>'+w+'</s>':"")+'</span><span class="plus">'+(b.svc===s?"&#10003;":"+")+'</span></div></div></div>'}).join("")+'</div>';
+    return'<div class="tcard'+(b.svc===s?" on":"")+'" data-s="'+s.id+'" role="button" tabindex="0"><div class="ph" style="background-image:url('+pic(s)+')"><span class="tag'+(off?" offer":"")+'">'+(off?"Offer":esc(s.cat))+'</span></div><div class="bd"><h3>'+esc(clean(s.name))+'</h3><div class="meta">'+mins(s.mins)+' &middot; '+esc(s.cat)+'</div><div class="ft"><span class="pr'+(/\$/.test(s.priceText)?"":" v")+'">'+esc(s.priceText)+(w?'<s>'+w+'</s>':"")+'</span><span class="plus">'+(b.svc===s?"&#10003;":"+")+'</span></div></div></div>'}).join("")+'</div>';
   if(!pick.length)h+='<p>No treatments match. Try another word.</p>';
   h+='<p class="note">Cosmetic injectables: price and product are discussed at your nurse consultation (TGA rules). '+(D.deposit>0?"Every booking takes a "+money(D.deposit)+" deposit that comes off your treatment on the day.":"")+'</p>';
   $("M").innerHTML=h;

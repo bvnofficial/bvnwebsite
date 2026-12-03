@@ -61,7 +61,7 @@ export async function loadStaffDocs(): Promise<StaffDoc[]> {
 }
 
 /** A data URL (photo or PDF) to a private file. Returns the path or "" if it isn't allowed. */
-export async function saveDataUrl(folder: "clientmsg" | "staffdocs" | "clientphoto", dataUrl: string, maxBytes: number): Promise<{ path: string; type: string }> {
+export async function saveDataUrl(folder: "clientmsg" | "staffdocs" | "clientphoto" | "svcphoto", dataUrl: string, maxBytes: number): Promise<{ path: string; type: string }> {
   const m = /^data:(image\/(?:jpeg|png)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ""));
   if (!m) return { path: "", type: "" };
   const bytes = Buffer.from(m[2], "base64");

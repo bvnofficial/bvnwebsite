@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
-import { storeConfigured } from "@/lib/skinlux-store";
+import { getFile, storeConfigured } from "@/lib/skinlux-store";
+import { saveDataUrl } from "@/lib/skinlux-team";
+
+const SVCPHOTO = /^svcphoto\/[a-z0-9]+\.(jpg|png)$/;
 import {
   BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo, svcExtras, PHOTOS,
 } from "@/lib/skinlux-demobook";
@@ -32,6 +35,14 @@ export async function GET(req: NextRequest) {
   try {
     const st = await loadState();
     if (view === "public") return out(200, { ok: true, ...publicView(st) });
+    if (view === "photo") {
+      // treatment photos the team uploaded in HQ; public, like the rest of the booking page
+      const path = str(u.get("p"), 60);
+      if (!SVCPHOTO.test(path)) return out(400, { ok: false });
+      const f = await getFile(path).catch(() => null);
+      if (!f) return out(404, { ok: false });
+      return new NextResponse(f, { headers: { "content-type": path.endsWith(".png") ? "image/png" : "image/jpeg", "cache-control": "public, max-age=86400" } });
+    }
     if (view === "slots") {
       const clinic = u.get("clinic") as DClinic;
       if (!CLINICS.includes(clinic)) return out(400, { ok: false, error: "Pick a clinic" });
@@ -126,6 +137,19 @@ export async function POST(req: NextRequest) {
         staff: str(b.staff, 20) || undefined, notes: typeof b.notes === "string" ? b.notes : undefined, by: str(b.by, 30) });
       return out(200, { ok: true, appt: x });
     }
+    if (action === "service-photo") {
+      // the team's own photo for a treatment or offer (jpg or png, under 3 MB), shown on the booking page
+      const id = str(b.id, 20);
+      const f = await saveDataUrl("svcphoto", String(b.file || ""), 3_000_000);
+      if (!f.path || f.type === "application/pdf") return out(400, { ok: false, error: "Use a JPG or PNG photo under 3 MB" });
+      const s = await mutate((st) => {
+        const x = st.services.find((y) => y.id === id);
+        if (!x) throw new BookErr("No such service");
+        x.photo = f.path;
+        return x;
+      });
+      return out(200, { ok: true, service: s });
+    }
     if (action === "service-remove") {
       // only treatments added in HQ (ids sNNNNN from a timestamp); the copied Timely menu is switched off instead
       const id = str(b.id, 20);
@@ -165,7 +189,7 @@ export async function POST(req: NextRequest) {
         if (typeof b.offer === "boolean") x.offer = b.offer;
         if (b.was !== undefined) { const w = Number(b.was); x.was = w > 0 ? Math.round(w) : null; }
         if (b.feat !== undefined) x.feat = Math.max(0, Math.min(99, Math.round(Number(b.feat) || 0)));
-        if (b.photo !== undefined) { const ph = str(b.photo, 40); if (ph && !PHOTOS.includes(ph)) throw new BookErr("Pick a photo from the list"); x.photo = ph || undefined; }
+        if (b.photo !== undefined) { const ph = str(b.photo, 60); if (ph && !PHOTOS.includes(ph) && !SVCPHOTO.test(ph)) throw new BookErr("Pick a photo from the list"); x.photo = ph || undefined; }
         return x;
       });
       return out(200, { ok: true, service: s });
