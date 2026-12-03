@@ -344,9 +344,10 @@
         '<td>' + (s.injectable ? "" : '<input type="number" data-f="was" value="' + (s.was || "") + '" placeholder="None">') + '</td>' +
         '<td><input type="number" min="0" max="99" data-f="feat" value="' + (s.feat || "") + '" placeholder="No" style="width:64px"></td>' +
         '<td><input type="number" step="15" min="15" data-f="mins" value="' + s.mins + '"></td>' +
-        '<td>' + esc(s.res) + '</td><td><input type="checkbox" data-f="online"' + (s.online ? " checked" : "") + ' style="width:auto"></td></tr>';
+        '<td>' + esc(s.res) + '</td><td><input type="checkbox" data-f="online"' + (s.online ? " checked" : "") + ' style="width:auto"></td>' +
+        '<td>' + (/^s[a-z0-9]{6,}$/.test(s.id) ? '<button class="btn sm ghost svcdel" data-id="' + s.id + '">Remove</button>' : "") + '</td></tr>';
     };
-    var head = "<tr><th>Treatment name (as clients see it)</th><th>Offer</th><th>Price</th><th>Usual price</th><th>Featured</th><th>Minutes</th><th>Machine or room</th><th>Online</th></tr>";
+    var head = "<tr><th>Treatment name (as clients see it)</th><th>Offer</th><th>Price</th><th>Usual price</th><th>Featured</th><th>Minutes</th><th>Machine or room</th><th>Online</th><th></th></tr>";
     var feat = S.services.filter(function (s) { return s.feat > 0; }).sort(function (a, b) { return a.feat - b.feat; });
     $("view").innerHTML = '<p class="sub">Your full menu, copied from your Timely online booking. Change anything here and the online booking page shows it straight away. <b>Offer</b> puts the Offer badge on it, <b>Usual price</b> shows crossed out next to the price, <b>Featured</b> is its place on the Featured tab (1 shows first, leave blank to take it off). Every booking takes the $100 deposit. Injectable prices are never shown online (TGA).</p>' +
       '<div class="card sec"><h2>Add a treatment or offer</h2><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">' +
@@ -361,6 +362,9 @@
       }).join("");
     [].forEach.call(document.querySelectorAll(".svcrow input"), function (i) {
       i.onchange = function () { var b = { action: "service", id: i.closest("tr").dataset.id }; b[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; post(b).then(function (r) { Q.toast(r.ok ? "Saved" : r.error); if (r.ok) load(); }); };
+    });
+    [].forEach.call(document.querySelectorAll(".svcdel"), function (x) {
+      x.onclick = function () { if (!confirm("Remove this treatment from the menu?")) return; post({ action: "service-remove", id: x.dataset.id }).then(function (r) { Q.toast(r.ok ? "Removed" : r.error); if (r.ok) load(); }); };
     });
     $("nadd").onclick = function () {
       post({ action: "service-add", name: $("na").value, cat: $("nc").value, price: $("np").value, was: $("nw").value, mins: $("nm").value, feat: $("nf").value, offer: $("no").checked })

@@ -126,6 +126,17 @@ export async function POST(req: NextRequest) {
         staff: str(b.staff, 20) || undefined, notes: typeof b.notes === "string" ? b.notes : undefined, by: str(b.by, 30) });
       return out(200, { ok: true, appt: x });
     }
+    if (action === "service-remove") {
+      // only treatments added in HQ (ids sNNNNN from a timestamp); the copied Timely menu is switched off instead
+      const id = str(b.id, 20);
+      if (!/^s[a-z0-9]{6,}$/.test(id)) return out(400, { ok: false, error: "Menu items copied from Timely can't be removed. Untick Online to hide it." });
+      await mutate((st) => {
+        if (st.appts.some((a) => a.svc === id && a.status !== "cancelled")) throw new BookErr("It has bookings. Untick Online to hide it instead.");
+        st.services = st.services.filter((y) => y.id !== id);
+        return true;
+      });
+      return out(200, { ok: true });
+    }
     if (action === "service-add") {
       const name = str(b.name, 120).trim(), cat = str(b.cat, 60).trim() || "Other treatments";
       if (name.length < 3) return out(400, { ok: false, error: "Give the treatment a name" });
