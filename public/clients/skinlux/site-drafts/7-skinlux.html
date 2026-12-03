@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skinlux Face & Body | Skin, laser and body clinic in Perth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"The Seasons";src:url(media/fonts/the-seasons-light.ttf) format("truetype");font-weight:300;font-display:swap}@font-face{font-family:"The Seasons";src:url(media/fonts/the-seasons-regular.ttf) format("truetype");font-weight:400;font-display:swap}@font-face{font-family:"The Seasons";src:url(media/fonts/the-seasons-italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"The Seasons";src:url(media/fonts/the-seasons-bold.ttf) format("truetype");font-weight:600 700;font-display:swap}</style>
+<style>
+:root{--ink:#393e40;--mute:#5f6668;--bg:#fff;--alt:#f6f8f8;--sand:#e4f4f2;--line:rgba(57,62,64,.13);--gold:#237f79;--teal:#81d8d0;--serif:"The Seasons",Georgia,serif;--sans:Lato,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 16px/1.7 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h2 em,h1 em{font-style:italic}
+.kick{display:block;font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.lede{font-size:17px;color:var(--mute);max-width:620px}
+/* Ocean style text buttons: caps, tracked, underlined */
+.tl{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding-bottom:9px;border-bottom:1px solid currentColor;transition:opacity .25s,border-color .25s;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;color:inherit}
+.tl:hover{opacity:.6}
+.btn{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:17px 30px;border:1px solid currentColor;transition:background .3s,color .3s}
+.btn.solid{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+.btn.solid:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.light{color:#fff}
+.btn.light:hover{background:#fff;color:var(--ink)}
+/* offer bar */
+.bar{background:var(--teal);color:var(--ink);text-align:center;font:400 12px/1 var(--sans);letter-spacing:.14em;padding:12px 16px;text-transform:uppercase}
+.bar a{color:var(--ink);text-underline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0);transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+header.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px}
+.nav{display:flex;gap:28px}
+.nav a{font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.nav a:hover{opacity:.6}
+.logo{text-align:center;text-decoration:none;display:block;line-height:0}.logo img{height:46px;width:auto;transition:filter .35s}header:not(.solid) .logo img{filter:brightness(0) invert(1)}footer .logo img{filter:brightness(0) invert(1);height:52px}
+.logo small{display:block;font:400 9px/1 var(--sans);letter-spacing:.5em;margin-top:7px}
+.hr{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.hr .ph{font:400 12px/1 var(--sans);letter-spacing:.14em;text-decoration:none}
+.hr .btn{padding:13px 22px}
+header:not(.solid) .hr .btn{color:#fff}
+header.solid .hr .btn{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+.burger{display:none;background:none;border:0;color:inherit;cursor:pointer;width:34px;height:34px}
+.burger i{display:block;height:1px;background:currentColor;margin:7px 4px}
+.drawer{position:fixed;inset:0;background:#fff;z-index:60;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.drawer.open{transform:none}
+.drawer a{font:300 34px/1 var(--serif);text-decoration:none}
+.drawer .x{position:absolute;top:24px;right:24px;font:300 34px/1 var(--sans);background:none;border:0;cursor:pointer}
+/* hero */
+.hero{position:relative;height:calc(100vh - 38px);min-height:560px;margin-top:-86px;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.05) 30%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.55) 100%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+.hero h1{font-size:clamp(44px,6.6vw,92px);max-width:900px;margin-bottom:22px}
+.hero p{max-width:560px;font-size:18px;opacity:.92;margin-bottom:36px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero .sound{position:absolute;left:28px;top:110px;z-index:2;font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:none;border:1px solid rgba(255,255,255,.5);padding:10px 14px;cursor:pointer}
+/* devices strip */
+.devs{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.devs .tr{display:inline-flex;gap:64px;animation:mq 38s linear infinite}
+.devs span{font:400 13px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:120px 0}
+.alt{background:var(--alt)}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.about p{color:var(--mute);margin:20px 0 30px;max-width:520px}
+.slides{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s,transform 7s ease-out;transform:scale(1.06)}
+.slides img.on{opacity:1;transform:scale(1)}
+.slides .pz{position:absolute;left:18px;bottom:18px;z-index:2;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);border:0;padding:9px 12px;cursor:pointer}
+.stats{display:flex;gap:44px;margin-top:10px}
+.stats b{display:block;font:300 44px/1 var(--serif)}
+.stats span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+/* founder */
+.founder{display:grid;grid-template-columns:1.05fr 1fr;min-height:640px}
+.founder .im{background:url(media/jellie.jpg) center 20%/cover}
+.founder .tx{background:var(--sand);display:flex;flex-direction:column;justify-content:center;padding:80px 9%}
+.founder h2{margin:6px 0 10px}
+.founder .sub{font:italic 300 22px/1.4 var(--serif);color:var(--mute);margin-bottom:26px}
+.founder p{color:var(--mute);margin-bottom:30px;max-width:460px}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.why p{color:var(--mute);margin-bottom:18px}
+.why .plan{border-left:1px solid var(--line);padding-left:60px}
+.why .plan h3{font-size:34px;margin-bottom:18px}
+/* concerns */
+.chead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cn{background:#fff;padding:26px 24px;text-align:left;border:0;cursor:pointer;font:300 24px/1.15 var(--serif);color:var(--ink);display:flex;justify-content:space-between;align-items:center;transition:background .25s}
+.cn:hover,.cn.on{background:var(--ink);color:#fff}
+.cn i{font:300 18px/1 var(--sans);font-style:normal;opacity:.5}
+.cpanel{display:none;margin-top:28px;background:#fff;border:1px solid var(--line);padding:34px}
+.cpanel.open{display:block}
+.cpanel h3{font-size:30px;margin-bottom:18px}
+.cpanel .list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cpanel .t b{display:block;font:400 22px/1.2 var(--serif);margin-bottom:6px}
+.cpanel .t p{font-size:14px;color:var(--mute)}
+.cpanel .t small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;color:var(--gold)}
+/* consults */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.tier{background:#fff;display:flex;flex-direction:column}
+.tier .im{aspect-ratio:4/3;background-size:cover;background-position:center}
+.tier .bd{padding:28px 26px 30px;display:flex;flex-direction:column;flex:1}
+.tier .who{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.tier h3{font-size:28px;margin:10px 0 12px}
+.tier p{font-size:14px;color:var(--mute);flex:1}
+.tier .fee{font:400 24px/1 var(--serif);margin:22px 0 4px}
+.tier .note{font-size:12px;color:var(--mute);margin-bottom:22px}
+.help{margin-top:46px;text-align:center;color:var(--mute)}
+.help a{margin-left:12px}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.pillars .n{font:300 15px/1 var(--serif);color:var(--gold);margin-bottom:22px;display:block}
+.pillars h3{font-size:30px;margin-bottom:14px}
+.pillars p{color:var(--mute)}
+/* offers */
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+.offer{position:relative;min-height:460px;color:#fff;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none}
+.offer .bgi{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.offer:hover .bgi{transform:scale(1.05)}
+.offer:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 60%)}
+.offer .bd{position:relative;z-index:2;padding:40px}
+.offer .pr{font:300 18px/1 var(--sans);letter-spacing:.1em}
+.offer .pr b{font:300 54px/1 var(--serif);letter-spacing:0;margin-left:8px}
+.offer h3{font-size:36px;margin:10px 0 10px}
+.offer p{max-width:420px;opacity:.9;margin-bottom:22px}
+/* marquee */
+.mq{background:var(--ink);color:#f6f8f8;overflow:hidden;white-space:nowrap;padding:30px 0}
+.mq .tr{display:inline-flex;gap:60px;animation:mq 40s linear infinite}
+.mq span{font:italic 300 40px/1 var(--serif)}
+.mq span:after{content:"\2726";font:300 16px/1 var(--sans);margin-left:60px;vertical-align:middle;color:var(--teal)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.cat{position:relative;aspect-ratio:3/4.2;overflow:hidden;color:#fff;text-decoration:none;display:flex;align-items:flex-end;cursor:pointer;border:0;text-align:left;font:inherit;background:none}
+.cat .bgi{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .bgi{transform:scale(1.06)}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.cat .bd{position:relative;z-index:2;padding:28px;width:100%}
+.cat h3{font-size:34px;margin-bottom:16px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .box{background:#fff;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:46px;position:relative}
+.modal .x{position:absolute;top:16px;right:20px;font:300 32px/1 var(--sans);background:none;border:0;cursor:pointer}
+.modal h3{font-size:40px;margin-bottom:24px}
+.modal .row{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px}
+.modal .row b{font:400 24px/1.2 var(--serif);display:block;margin-bottom:4px}
+.modal .row p{font-size:14px;color:var(--mute)}
+.modal .row span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:right;white-space:nowrap}
+/* shop */
+.shop{display:grid;grid-template-columns:340px 1fr;gap:50px;align-items:start}
+.shop .intro h2{margin-bottom:18px}
+.shop .intro p{color:var(--mute);margin-bottom:28px}
+.shop .arrows{display:flex;gap:10px;margin-top:30px}
+.shop .arrows button{width:48px;height:48px;border:1px solid var(--line);background:#fff;cursor:pointer;font:300 20px/1 var(--sans)}
+.shop .arrows button:hover{background:var(--ink);color:#fff}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.rail::-webkit-scrollbar{display:none}
+.prod{flex:0 0 250px;scroll-snap-align:start;text-decoration:none}
+.prod .pi{aspect-ratio:1;background:var(--alt);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.prod .pi img{width:78%;height:78%;object-fit:contain;transition:transform .8s}
+.prod:hover .pi img{transform:scale(1.06)}
+.prod .pi .add{position:absolute;left:12px;right:12px;bottom:12px;background:var(--ink);color:#fff;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:13px;opacity:0;transform:translateY(8px);transition:.3s}
+.prod:hover .pi .add{opacity:1;transform:none}
+.prod b{display:block;font:400 21px/1.25 var(--serif);margin:16px 0 4px}
+.prod span{font-size:14px;color:var(--mute)}
+/* technology */
+.tech{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.tech p{color:var(--mute);margin:18px 0 30px}
+.ttabs{display:flex;gap:30px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.ttabs button{background:none;border:0;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 0 16px;cursor:pointer;color:var(--mute);border-bottom:1px solid transparent;margin-bottom:-1px}
+.ttabs button.on{color:var(--ink);border-color:var(--ink)}
+.devlist{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.dev{background:#fff;padding:24px}
+.dev b{display:block;font:400 22px/1.2 var(--serif);margin-bottom:6px}
+.dev p{font-size:14px;color:var(--mute)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:50px}
+.mem .pi{aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.mem .pi img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:filter .6s,transform 1s}
+.mem:hover .pi img{filter:none;transform:scale(1.04)}
+.mem b{display:block;font:400 26px/1.2 var(--serif);margin:16px 0 2px}
+.mem span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.mem p{font-size:14px;color:var(--mute);margin-top:10px}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:50px}
+.rv q{display:block;font:italic 300 22px/1.45 var(--serif);quotes:none;margin-bottom:18px}
+.rv span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.stars{color:var(--gold);letter-spacing:.2em;font-size:13px;margin-bottom:14px}
+/* contact */
+.clinics{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+.cl{background:#fff;padding:46px}
+.cl h3{font-size:38px;margin-bottom:6px}
+.cl .open{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.cl .open i{width:8px;height:8px;border-radius:50%;background:#a4a4a4}
+.cl .open.yes i{background:#3c8a5a;box-shadow:0 0 0 4px rgba(60,138,90,.15)}
+.cl p{color:var(--mute);margin-bottom:4px}
+.cl table{margin:22px 0 28px;font-size:14px;border-collapse:collapse;width:100%}
+.cl td{padding:7px 0;border-top:1px solid var(--line)}
+.cl td+td{text-align:right;color:var(--mute)}
+.cl .acts{display:flex;gap:26px;flex-wrap:wrap}
+.closure{margin-top:30px;text-align:center;font:italic 300 22px/1.4 var(--serif);color:var(--mute)}
+/* join */
+.join{background:var(--sand);text-align:center}
+.join form{display:flex;gap:0;max-width:620px;margin:34px auto 14px;border-bottom:1px solid var(--ink)}
+.join input[type=text],.join input[type=email]{flex:1;border:0;background:transparent;font:300 16px var(--sans);padding:16px 6px;outline:0;min-width:0}
+.join button{background:none;border:0;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:0 6px}
+.join label{font-size:13px;color:var(--mute);display:inline-flex;gap:8px;align-items:center}
+.join .ok{margin-top:14px;min-height:22px;font-size:14px}
+/* footer */
+footer{background:var(--ink);color:#d9e8e5;padding:90px 0 40px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .logo{text-align:left;padding-left:0;color:#fff}
+footer h4{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:20px}
+footer a{display:block;text-decoration:none;font-size:14px;margin-bottom:10px;opacity:.8}
+footer a:hover{opacity:1}
+footer p{font-size:14px;opacity:.8}
+.fb{border-top:1px solid rgba(255,255,255,.12);margin-top:60px;padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;opacity:.6}
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}.devs .tr,.mq .tr{animation:none}}
+@media(max-width:980px){
+  .nav,.hr .ph{display:none}.burger{display:block}
+  .hd{grid-template-columns:auto 1fr auto}.logo img{height:36px}
+  .about,.why,.tech,.shop,.founder{grid-template-columns:1fr;gap:44px}
+  .founder .im{min-height:420px}
+  .why .plan{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:40px}
+  .tiers,.cats,.team{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:1fr 1fr}
+  .pillars,.revs{grid-template-columns:1fr;gap:40px}
+  .cpanel .list{grid-template-columns:1fr}
+  .offers,.clinics{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  section{padding:84px 0}
+}
+@media(max-width:560px){
+  .w{padding:0 20px}
+  .tiers,.cats,.team,.devlist{grid-template-columns:1fr}
+  .cats .cat{aspect-ratio:4/3}
+  .hr .btn{padding:11px 14px;font-size:10px;letter-spacing:.16em}
+  .bar{font-size:10px;letter-spacing:.08em}
+  .cl,.modal .box{padding:30px 24px}
+  .fg{grid-template-columns:1fr}
+  .stats{gap:26px}
+}
+</style>
+</head>
+<body>
+<div class="bar">Double chin HIFU from $174 and Carbon Laser with LED from $247. <a href="#offers">See this month's offers</a></div>
+<header id="hd"><div class="w hd">
+  <nav class="nav"><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#consult">Consultations</a><a href="#shop">Shop</a></nav>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  <a class="logo" href="#top"><img src="media/skinlux-logo.png" alt="Skinlux Face &amp; Body"></a>
+  <div class="hr"><a class="ph" href="tel:+61478817414">0478 817 414</a><a class="btn" id="bookTop" target="_blank" rel="noopener">Book now</a></div>
+</div></header>
+<div class="drawer" id="drawer"><button class="x" id="dx" aria-label="Close">&times;</button>
+  <a href="#about" data-close>About</a><a href="#concerns" data-close>Concerns</a><a href="#consult" data-close>Consultations</a><a href="#offers" data-close>Offers</a><a href="#treatments" data-close>Treatments</a><a href="#team" data-close>Our team</a><a href="#shop" data-close>Shop</a><a href="#contact" data-close>Contact</a>
+</div>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img class="poster" src="media/hero-poster.jpg" alt="">
+  <video id="film" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline></video>
+  <div class="w">
+    <h1>Perth skin, laser and body clinic, <em>by people who love skin</em></h1>
+    <p>Advanced treatments, honest advice and a plan built around your skin, at our Booragoon and Leederville clinics.</p>
+    <div class="acts"><a class="btn light" id="bookHero" target="_blank" rel="noopener">Book now</a><a class="btn light" id="checkHero">Free skin check</a></div>
+  </div>
+  <button class="sound" id="pz">Pause</button>
+</section>
+
+<div class="devs" aria-hidden="true"><div class="tr" id="devs"></div></div>
+
+<section id="about"><div class="w about">
+  <div data-reveal>
+    <span class="kick">About Skinlux</span>
+    <h2>Real results, <em>never overdone</em></h2>
+    <p>Skinlux is a skin and body clinic with two Perth locations, Booragoon and Leederville. Our dermal therapists and registered nurse pair proven technology with a plan made for you, so your skin looks like you on your best day.</p>
+    <div class="stats"><div><b>2007</b><span>Caring for Perth skin since</span></div><div><b>2</b><span>Clinics</span></div><div><b>16</b><span>Treatments</span></div></div>
+    <p style="margin-top:34px"><a class="tl" href="#treatments">Explore treatments</a></p>
+  </div>
+  <div class="slides" data-reveal id="slides">
+    <img src="media/clinic.jpg" alt="Skinlux clinic room" class="on"><img src="media/reception.jpg" alt="Skinlux reception"><img src="media/consult.jpg" alt="A skin consultation"><img src="media/led.jpg" alt="LED therapy"><img src="media/team.jpg" alt="The Skinlux team">
+    <button class="pz" id="spz">Pause slideshow</button>
+  </div>
+</div></section>
+
+<section class="founder" style="padding:0">
+  <div class="im" role="img" aria-label="Jellie, founder of Skinlux"></div>
+  <div class="tx" data-reveal>
+    <span class="kick">Our founder</span>
+    <h2>Meet <em>Jellie</em></h2>
+    <div class="sub">Founder and Director</div>
+    <p>Jellie has been passionate about skin health since her teens, and built Skinlux into two Perth clinics. Her own favourites are Rejuran and regular skin needling for smooth, strong skin.</p>
+    <a class="tl" href="#team">Meet the team</a>
+  </div>
+</section>
+
+<section><div class="w why">
+  <div data-reveal>
+    <span class="kick">Our why</span>
+    <h2>Healthy skin is a <em>long game</em></h2>
+  </div>
+  <div data-reveal>
+    <p>We'd rather tell you what your skin actually needs than sell you a package. Every visit starts with a proper look at your skin, your routine and what you want to change, and we're honest when a treatment isn't right for you.</p>
+    <p>Then we plan it in steps: a first treatment that shows results quickly, a course that builds on it, and skincare that keeps it going at home.</p>
+    <div class="plan" style="margin-top:34px">
+      <h3>Your skin, your <em>plan</em></h3>
+      <p>Pigmentation, breakouts, fine lines, a softer jawline or tired texture. Tell us what bothers you and we'll map a plan that fits your skin, your diary and your budget.</p>
+      <a class="tl" id="checkWhy">Start with a free skin check</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="concerns"><div class="w">
+  <div class="chead" data-reveal><div><span class="kick">Explore by concern</span><h2>What would you like <em>to change?</em></h2></div><p class="lede">Pick a concern to see the treatments we'd look at first.</p></div>
+  <div class="cgrid" id="cgrid" data-reveal></div>
+  <div class="cpanel" id="cpanel"></div>
+</div></section>
+
+<section id="consult"><div class="w">
+  <div data-reveal style="max-width:720px"><span class="kick">Book a consultation</span><h2>Expert advice. <em>A plan made for you.</em></h2><p class="lede" style="margin-top:20px">Every skin is different. Choose the consult that suits you and we'll pair you with the right person on our team.</p></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="help" data-reveal>Not sure where to start? Call us and we'll point you to the right consult.<a class="tl" href="tel:+61478817414">0478 817 414</a></p>
+</div></section>
+
+<section class="alt"><div class="w pillars">
+  <div data-reveal><span class="n">01</span><h3>Skin first, always</h3><p>We assess before we treat, and we tell you when something isn't right for you, even if it means a smaller booking.</p></div>
+  <div data-reveal><span class="n">02</span><h3>Results you can see</h3><p>Courses are planned in stages with check ins along the way, so every visit builds on the last.</p></div>
+  <div data-reveal><span class="n">03</span><h3>The right technology</h3><p>HIFU, IPL, Diamond Polar RF, Nano Fractional RF, carbon laser and LED, matched to your skin and your concern.</p></div>
+</div></section>
+
+<section id="offers"><div class="w">
+  <div data-reveal><span class="kick">This month</span><h2>Our latest <em>offers</em></h2></div>
+  <div class="offers" id="offers-g"></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section id="treatments"><div class="w">
+  <div class="chead" data-reveal><div><span class="kick">Treatments</span><h2>Face, skin <em>and body</em></h2></div><a class="tl" id="bookTreat" target="_blank" rel="noopener">See the full menu and book</a></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="alt" id="shop"><div class="w shop">
+  <div class="intro" data-reveal><span class="kick">Shop</span><h2>Keep the glow <em>going at home</em></h2><p>Skincare Doctor, the professional range our therapists use and recommend. Ask us which ones suit your skin.</p><a class="tl" id="shopAll" target="_blank" rel="noopener">Shop all products</a>
+    <div class="arrows"><button id="pl" aria-label="Previous">&larr;</button><button id="pr" aria-label="Next">&rarr;</button></div></div>
+  <div class="rail" id="rail"></div>
+</div></section>
+
+<section><div class="w tech">
+  <div data-reveal><span class="kick">Advanced technology</span><h2>Devices chosen <em>for results</em></h2><p>We invest in proven machines for skin, laser and body. The device is matched to your concern, never the other way around.</p><a class="tl" href="#consult">Ask which suits you</a></div>
+  <div data-reveal><div class="ttabs" id="ttabs"><button data-g="Light & Energy" class="on">Light and energy</button><button data-g="Medical grade">Medical grade</button><button data-g="Body">Body</button></div><div class="devlist" id="devlist"></div></div>
+</div></section>
+
+<section class="alt" id="team"><div class="w">
+  <div data-reveal><span class="kick">Our team</span><h2>The people <em>behind your skin</em></h2></div>
+  <div class="team" id="teamg"></div>
+</div></section>
+
+<section><div class="w">
+  <div data-reveal style="text-align:center"><span class="kick">Kind words</span><h2>From our <em>clients</em></h2></div>
+  <div class="revs" id="revs"></div>
+</div></section>
+
+<section class="alt" id="contact"><div class="w">
+  <div data-reveal><span class="kick">Get in touch</span><h2>Visit <em>us</em></h2></div>
+  <div class="clinics" id="clinics"></div>
+  <p class="closure" id="closure"></p>
+</div></section>
+
+<section class="join"><div class="w" data-reveal>
+  <span class="kick">Join the Skinlux list</span><h2>15% off your <em>first appointment</em></h2>
+  <form id="join"><input type="text" name="fn" placeholder="First name" required><input type="email" name="em" placeholder="Email" required><button type="submit">Sign up</button></form>
+  <label><input type="checkbox" name="ok" form="join"> Send me offers and skin tips by email (you can unsubscribe any time)</label>
+  <div class="ok" id="joinOk"></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><a class="logo" href="#top"><img src="media/skinlux-logo.png" alt="Skinlux Face &amp; Body"></a><p style="margin-top:22px;max-width:280px">Skin, laser and body treatments in Booragoon and Leederville, Perth.</p></div>
+    <div><h4>Book</h4><a id="fBook" target="_blank" rel="noopener">Book online</a><a id="fCheck">Free skin check</a><a id="fVouch" target="_blank" rel="noopener">Gift vouchers</a><a href="#consult">Consultations</a></div>
+    <div><h4>Explore</h4><a href="#treatments">Treatments</a><a href="#concerns">Concerns</a><a href="#offers">Offers</a><a id="fShop" target="_blank" rel="noopener">Shop</a></div>
+    <div><h4>Clinics</h4><a href="tel:+61478817414">Booragoon 0478 817 414</a><a href="tel:+61423549335">Leederville 0423 549 335</a><a href="/clients/skinlux/policies/refund.html">Refund policy</a><a href="/clients/skinlux/policies/privacy.html">Privacy policy</a></div>
+  </div>
+  <div class="fb"><span>&copy; Skinlux Face &amp; Body</span><span>Results vary from person to person. Cosmetic injectables are by consultation with our registered nurse.</span></div>
+</div></footer>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="mx" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+  var S=window.SL,H=window.SLh,$=function(s){return document.querySelector(s)},esc=H.esc;
+  var L=S.links;
+  [["#bookTop",L.book],["#bookHero",L.book],["#bookTreat",L.book],["#fBook",L.book],["#checkHero",L.skincheck],["#checkWhy",L.skincheck],["#fCheck",L.skincheck],["#fVouch",L.vouchers],["#shopAll",L.shop],["#fShop",L.shop]].forEach(function(x){var e=$(x[0]);if(e)e.href=x[1]});
+
+  // header turns white once past the hero
+  var hd=$("#hd");function hs(){hd.classList.toggle("solid",scrollY>innerHeight*.6)}addEventListener("scroll",hs,{passive:true});addEventListener("load",hs);hs();
+  $("#burger").onclick=function(){$("#drawer").classList.add("open")};
+  $("#dx").onclick=function(){$("#drawer").classList.remove("open")};
+  document.querySelectorAll("[data-close]").forEach(function(a){a.onclick=function(){$("#drawer").classList.remove("open")}});
+
+  // hero film
+  var film=$("#film");if(H.calm()){film.removeAttribute("autoplay");film.pause()}
+  $("#pz").onclick=function(){if(film.paused){film.play();this.textContent="Pause"}else{film.pause();this.textContent="Play"}};
+
+  // device strip
+  var devs=["HIFU","IPL","Diamond Polar RF","Nano Fractional RF","Carbon Laser","LED Therapy","Plasma Fibroblast","EMS LUX","Venus Legacy","SHR Hair Removal"];
+  $("#devs").innerHTML=devs.concat(devs).map(function(d){return"<span>"+d+"</span>"}).join("");
+
+  // about slideshow
+  var sl=[].slice.call(document.querySelectorAll("#slides img")),si=0,run=!H.calm(),st=setInterval(function(){if(!run)return;sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on")},4200);
+  $("#spz").onclick=function(){run=!run;this.textContent=run?"Pause slideshow":"Play slideshow"};void st;
+
+  // concerns
+  var tx=S.treatments,cmap={};
+  var picks=["Pigmentation","Acne scars","Fine lines","Sagging","Double chin","Pores","Redness","Dull skin","Texture","Melasma","Hooded eyelids","Stubborn fat"];
+  picks.forEach(function(c){cmap[c]=tx.filter(function(t){return t.concerns.indexOf(c)>-1})});
+  $("#cgrid").innerHTML=picks.map(function(c){return'<button class="cn" data-c="'+esc(c)+'">'+esc(c)+"<i>+</i></button>"}).join("");
+  document.querySelectorAll(".cn").forEach(function(b){b.onclick=function(){
+    var on=b.classList.contains("on");document.querySelectorAll(".cn").forEach(function(x){x.classList.remove("on")});
+    var p=$("#cpanel");if(on){p.classList.remove("open");return}
+    b.classList.add("on");var c=b.dataset.c,list=cmap[c];
+    p.innerHTML="<h3>"+esc(c)+"</h3><div class=\"list\">"+list.map(function(t){return'<div class="t"><b>'+esc(t.name)+"</b><p>"+esc(t.line)+"</p><small>"+esc(t.consult?"Consult first":"Downtime: "+t.downtime)+"</small></div>"}).join("")+'</div><p style="margin-top:26px"><a class="tl" href="'+L.book+'" target="_blank" rel="noopener">Book a consult</a></p>';
+    p.classList.add("open");p.scrollIntoView({behavior:"smooth",block:"nearest"})}});
+
+  // consults
+  var tiers=[
+    {who:"Skin therapists",h:"Complimentary skin consult",p:"Fifteen minutes with a therapist to look at your skin and choose a first step.",fee:"Free",note:"No obligation to book.",im:"dermal"},
+    {who:"Nurses and dermal therapists",h:"Advanced skin consult",p:"A full skin assessment and a written plan for your concerns. The fee comes off any treatment on the day.",fee:"Redeemable",note:"A deposit holds your time.",im:"analysis"},
+    {who:"Registered nurse",h:"Nurse consult",p:"For cosmetic injectables and collagen stimulators. Everyone sees our registered nurse before any injectable treatment.",fee:"Consult first",note:"Options talked through in person.",im:"inject"},
+    {who:"Online, two minutes",h:"Free skin check",p:"Take a selfie, pick your concerns and get the first treatment we'd suggest. Your photo never leaves your phone.",fee:"Free",note:"Then book in to talk it through.",im:"glow",link:L.skincheck}];
+  $("#tiers").innerHTML=tiers.map(function(t){return'<div class="tier" data-reveal><div class="im" style="background-image:url(media/'+t.im+'.jpg)"></div><div class="bd"><span class="who">'+esc(t.who)+"</span><h3>"+esc(t.h)+"</h3><p>"+esc(t.p)+'</p><div class="fee">'+esc(t.fee)+'</div><div class="note">'+esc(t.note)+'</div><a class="tl" href="'+(t.link||L.book)+'"'+(t.link?"":' target="_blank" rel="noopener"')+">"+(t.link?"Start the skin check":"Book this consult")+"</a></div></div>"}).join("");
+
+  // offers
+  var oim={hifu:"hifu",carbon:"carbon"};
+  $("#offers-g").innerHTML=S.offers.map(function(o){return'<a class="offer" data-reveal href="'+L.book+'" target="_blank" rel="noopener"><div class="bgi" style="background-image:url(media/'+oim[o.id]+'.jpg)"></div><div class="bd"><div class="pr">From<b>'+esc(o.from)+"</b></div><h3>"+esc(o.name)+"</h3><p>"+esc(o.line)+'</p><span class="tl">Claim this offer</span></div></a>'}).join("");
+
+  // marquee
+  var m=["Look like you, on your best day","Booragoon and Leederville","Skin first, always"];
+  $("#mq").innerHTML=m.concat(m,m,m).map(function(x){return"<span>"+x+"</span>"}).join("");
+
+  // treatment categories with a list popup
+  var cats=[["Light & Energy","laser"],["Medical grade","needle"],["Signature","facial"],["Body","body"]];
+  $("#cats").innerHTML=cats.map(function(c){return'<button class="cat" data-reveal data-g="'+esc(c[0])+'"><div class="bgi" style="background-image:url(media/'+c[1]+'.jpg)"></div><div class="bd"><h3>'+esc(c[0]==="Light & Energy"?"Laser and light":c[0])+'</h3><span class="tl">View treatments</span></div></button>'}).join("");
+  document.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){
+    var g=b.dataset.g,list=tx.filter(function(t){return t.group===g||(g==="Medical grade"&&t.group==="Cosmetic injectables")});
+    $("#mbody").innerHTML="<h3>"+esc(g==="Light & Energy"?"Laser and light":g)+"</h3>"+list.map(function(t){return'<div class="row"><div><b>'+esc(t.name)+"</b><p>"+esc(t.line)+"</p></div><span>"+esc(t.time)+"</span></div>"}).join("")+'<p style="margin-top:26px"><a class="btn solid" href="'+L.book+'" target="_blank" rel="noopener">Book now</a></p>';
+    $("#modal").classList.add("open")}});
+  $("#mx").onclick=function(){$("#modal").classList.remove("open")};
+  $("#modal").onclick=function(e){if(e.target===this)this.classList.remove("open")};
+  addEventListener("keydown",function(e){if(e.key==="Escape")$("#modal").classList.remove("open")});
+
+  // shop, from the live Shopify feed copied into products.json
+  fetch("media/products.json").then(function(r){return r.json()}).then(function(ps){
+    $("#rail").innerHTML=ps.map(function(p){return'<a class="prod" href="'+L.shop+"/products/"+encodeURIComponent(p.h)+'" target="_blank" rel="noopener"><div class="pi"><img src="'+esc(p.img)+'" alt="'+esc(p.t)+'" loading="lazy"><div class="add">View product</div></div><b>'+esc(p.t)+"</b><span>$"+esc(Number(p.p).toFixed(2))+"</span></a>"}).join("")}).catch(function(){});
+  $("#pl").onclick=function(){$("#rail").scrollBy({left:-280,behavior:"smooth"})};
+  $("#pr").onclick=function(){$("#rail").scrollBy({left:280,behavior:"smooth"})};
+
+  // technology tabs
+  function devlist(g){$("#devlist").innerHTML=tx.filter(function(t){return t.group===g}).map(function(t){return'<div class="dev"><b>'+esc(t.name)+"</b><p>"+esc(t.line)+"</p></div>"}).join("")}
+  document.querySelectorAll("#ttabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#ttabs button").forEach(function(x){x.classList.toggle("on",x===b)});devlist(b.dataset.g)}});
+  devlist("Light & Energy");
+
+  // team
+  $("#teamg").innerHTML=S.team.map(function(p){return'<div class="mem" data-reveal><div class="pi"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div><b>'+esc(p.name)+"</b><span>"+esc(p.role)+"</span><p>"+esc(p.line)+"</p></div>"}).join("");
+
+  // reviews
+  $("#revs").innerHTML=S.reviews.slice(0,6).map(function(r){return'<div class="rv" data-reveal><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><q>'+esc(r.t)+"</q><span>"+esc(r.n)+"</span></div>"}).join("");
+
+  // clinics with open now
+  $("#clinics").innerHTML=S.clinics.map(function(c){var on=H.openNow(c);return'<div class="cl" data-reveal><h3>'+esc(c.name)+'</h3><div class="open'+(on?" yes":"")+'"><i></i>'+(on?"Open now":"Closed now")+"</div><p>"+esc(c.address)+"</p><p>"+esc(c.note)+"</p><table>"+c.hours.map(function(h){return"<tr><td>"+esc(h[0])+"</td><td>"+esc(h[1])+"</td></tr>"}).join("")+'</table><div class="acts"><a class="tl" href="tel:'+c.tel+'">'+esc(c.phone)+'</a><a class="tl" href="'+c.map+'" target="_blank" rel="noopener">Directions</a><a class="tl" href="'+L.book+'" target="_blank" rel="noopener">Book here</a></div></div>'}).join("");
+  $("#closure").textContent=S.closure;
+
+  // sign up: 15% off first appointment, newsletter only when ticked
+  $("#join").addEventListener("submit",function(e){e.preventDefault();var f=e.target,ok=$("#joinOk"),tick=document.querySelector('input[name=ok]');
+    fetch("/api/skinlux-lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first_name:f.fn.value,email:f.em.value,source:"website",clinic:"booragoon",newsletter:!!tick.checked,interest:"15% off first appointment",message:"Website sign up for 15% off the first appointment"})})
+      .then(function(r){ok.textContent=r.ok?"You're in. We'll email your 15% off code shortly.":"Sorry, that didn't go through. Please call us on 0478 817 414.";if(r.ok){f.reset();tick.checked=false}})
+      .catch(function(){ok.textContent="Sorry, that didn't go through. Please call us on 0478 817 414."})});
+
+  H.reveal();
+
+  // live Skinlux chat
+  var cs=document.createElement("script");cs.src="https://widgets.leadconnectorhq.com/loader.js";
+  cs.setAttribute("data-resources-url","https://widgets.leadconnectorhq.com/chat-widget/loader.js");cs.setAttribute("data-widget-id","6b04743831ba0fcd4f05b95f");cs.async=true;document.body.appendChild(cs);
+})();
+</script>
+</body>
+</html>
