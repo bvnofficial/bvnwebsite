@@ -64,7 +64,8 @@ export const TREATMENTS: Treatment[] = [
     aftercare: "Keep the dressing on and the area dry for 24 hours, then apply your balm 2 to 3 times a day. Swelling, itching, pinpoint bleeding or blisters can happen. Don't pick or pop them, raise the area and keep it clean. SPF 30+ and no sun on the area." },
 ];
 
-export const THERAPISTS = ["Jellie", "Nurse Leo", "Nurse Maria", "Sharon Kim", "Shakira Hewitt"];
+// Shakira Hewitt left late Nov 2026 (Jellie, 3 Dec)
+export const THERAPISTS = ["Jellie", "Nurse Leo", "Nurse Maria", "Sharon Kim"];
 
 export const PRODUCTS: { name: string; lifeDays: number | null }[] = [
   "Skincare Doctor Barrier Build Cream", "Skincare Doctor Barrier Build Cleanser 120ml", "Skincare Doctor Hydrate + Repair Serum",
