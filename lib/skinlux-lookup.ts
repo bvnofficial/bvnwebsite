@@ -30,11 +30,13 @@ export async function findClient(phoneIn: string, dobIn: string): Promise<Found 
   const phone = normPhone(phoneIn), dob = day(dobIn);
   if (phone.replace(/\D/g, "").length < 9 || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
   const s = await ghl("booragoon", `/contacts/?locationId={loc}&query=${encodeURIComponent(phone)}&limit=20`);
-  const list: J[] = ((s && s.contacts) || []).filter((c: J) => normPhone(String(c.phone || "")) === phone && day(c.dateOfBirth) === dob);
+  // the search result has no date of birth, so read each phone match in full (at most 3)
+  const byPhone: J[] = ((s && s.contacts) || []).filter((c: J) => normPhone(String(c.phone || "")) === phone).slice(0, 3);
+  const fulls = await Promise.all(byPhone.map((c) => ghl("booragoon", `/contacts/${c.id}`)));
+  const list: J[] = fulls.map((f) => (f && f.contact) || null).filter((c): c is J => !!c && day(c.dateOfBirth) === dob);
   if (list.length !== 1) return null;
-  const c0 = list[0];
-  const [full, ids, ap] = await Promise.all([ghl("booragoon", `/contacts/${c0.id}`), fieldIds("booragoon"), ghl("booragoon", `/contacts/${c0.id}/appointments`)]);
-  const c: J = (full && full.contact) || c0;
+  const c: J = list[0];
+  const [ids, ap] = await Promise.all([fieldIds("booragoon"), ghl("booragoon", `/contacts/${c.id}/appointments`)]);
   const byId: Record<string, string> = Object.fromEntries(Object.entries(ids).map(([n, i]) => [i, n]));
   const f: Record<string, string> = {};
   for (const x of c.customFields || []) f[byId[x.id] || x.id] = Array.isArray(x.value) ? x.value.join(", ") : String(x.value ?? "");
