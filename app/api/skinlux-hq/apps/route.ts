@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   const link = req.nextUrl.searchParams.get("link") || "";
   const file = req.nextUrl.searchParams.get("file") || "";
   if (file) {
-    if (!/^(clientmsg|staffdocs)\/[a-z0-9]+\.(jpg|png|pdf)$/.test(file)) return out(400, { ok: false });
+    if (!/^(clientmsg|staffdocs|clientphoto)\/[a-z0-9]+\.(jpg|png|pdf)$/.test(file)) return out(400, { ok: false });
     const f = await getFile(file).catch(() => null);
     if (!f) return out(404, { ok: false, error: "Not found" });
     const type = file.endsWith(".pdf") ? "application/pdf" : file.endsWith(".png") ? "image/png" : "image/jpeg";

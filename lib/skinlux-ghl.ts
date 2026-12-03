@@ -156,6 +156,9 @@ export async function recordInGhl(clinic: Clinic, payload: J): Promise<string | 
     if (payload.package_name) fields["Package name"] = String(payload.package_name);
     if (payload.package_sessions_left) fields["Package sessions left"] = Number(payload.package_sessions_left);
     if (payload.injectable === "yes") fields["Injectable client"] = ["Yes"];
+    if (payload.freq_weeks) fields["Recommended frequency weeks"] = Number(payload.freq_weeks);
+    if (payload.next_treatment) fields["Recommended next treatment"] = String(payload.next_treatment);
+    if (payload.recommendations) fields["Therapist recommendations"] = String(payload.recommendations);
   } else if (ev === "product_sold") {
     tags.push("product-buyer");
     fields["Last product bought"] = String(payload.product || "");
@@ -177,6 +180,14 @@ export async function recordInGhl(clinic: Clinic, payload: J): Promise<string | 
   Object.assign(fields, await clinicFields(clinic));
   const id = await upsertContact(clinic, { ...base, source: source || undefined, tags, fields });
   if (id && (ev === "treatment_done" || ev === "product_sold")) await setAppLink(clinic, id);
+  if (id && ev === "treatment_done" && (payload.treatment_params || payload.freq_weeks || payload.next_treatment || payload.recommendations)) {
+    const lines = [`Treatment note: ${payload.treatment}${payload.therapist ? ` by ${payload.therapist}` : ""}, ${perthDate()}`,
+      `Treatment parameters: ${payload.treatment_params || "-"}`,
+      `Recommended treatment frequency: ${payload.freq_weeks ? payload.freq_weeks + " weeks" : "-"}`,
+      `Recommended treatment for next appointment: ${payload.next_treatment || "-"}`,
+      `Any other recommendations including products: ${payload.recommendations || "-"}`];
+    await addNote(clinic, id, lines.join("\n")).catch(() => false);
+  }
   if (id && ev === "new_lead") {
     const what = [payload.interest, payload.message].filter(Boolean).join(". ");
     await openLead(clinic, id, `${base.first_name} ${base.last_name}`.trim() + (payload.interest ? `: ${String(payload.interest).slice(0, 60)}` : ""), source || "website");

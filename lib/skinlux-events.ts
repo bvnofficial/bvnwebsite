@@ -81,10 +81,15 @@ export function buildEvent(body: Obj): Built {
     const t = findTreatment(s(body.treatment));
     if (!t) return { ok: false, error: "Pick a treatment from the list" };
     const days = treatmentDays(t.name) || { rebookDays: t.rebookDays, checkinDay: t.checkinDay }; // Jellie's HQ settings
+    // the therapist's note (Jellie's format, 3 Dec 2026); their frequency beats the default rebook interval
+    const weeks = Math.min(104, Math.max(0, Math.round(Number(body.freq_weeks) || 0)));
+    const rebookDays = weeks ? weeks * 7 : days.rebookDays;
     return { ok: true, clinic, kind, payload: { ...base,
       treatment: t.name, therapist: s(body.therapist), injectable: t.injectable ? "yes" : "no",
       aftercare_sms: aftercareSms(t, first, clinic), checkin_day: days.checkinDay,
-      next_due_date: days.rebookDays ? ghlDate(days.rebookDays) : "", hifu: t.name === "HIFU" ? "yes" : "no",
+      next_due_date: rebookDays ? ghlDate(rebookDays) : "", hifu: t.name === "HIFU" ? "yes" : "no",
+      treatment_params: s(body.treatment_params).slice(0, 1500), freq_weeks: weeks || "", next_treatment: s(body.next_treatment).slice(0, 200),
+      recommendations: s(body.recommendations).slice(0, 1500),
       package_name: s(body.package_name), package_sessions_left: Number(body.package_sessions_left) || 0,
     } };
   }

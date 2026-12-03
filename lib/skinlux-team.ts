@@ -61,7 +61,7 @@ export async function loadStaffDocs(): Promise<StaffDoc[]> {
 }
 
 /** A data URL (photo or PDF) to a private file. Returns the path or "" if it isn't allowed. */
-export async function saveDataUrl(folder: "clientmsg" | "staffdocs", dataUrl: string, maxBytes: number): Promise<{ path: string; type: string }> {
+export async function saveDataUrl(folder: "clientmsg" | "staffdocs" | "clientphoto", dataUrl: string, maxBytes: number): Promise<{ path: string; type: string }> {
   const m = /^data:(image\/(?:jpeg|png)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ""));
   if (!m) return { path: "", type: "" };
   const bytes = Buffer.from(m[2], "base64");
@@ -80,4 +80,22 @@ export async function addStaffDoc(member: string, title: string, dataUrl: string
   all.unshift(d);
   await writeDoc("staffdocs", { docs: all.slice(0, 500) });
   return d;
+}
+
+/* ---------- client photos taken by staff (Jellie, 3 Dec 2026: from the client file, saved with the date) ---------- */
+export type ClientPhoto = { id: string; at: number; clinic: string; contactId: string; by: string; note: string; path: string };
+export async function loadClientPhotos(contactId = ""): Promise<ClientPhoto[]> {
+  const d = await readDoc<{ photos: ClientPhoto[] }>("clientphotos").catch(() => null);
+  const all = (d && d.photos) || [];
+  return contactId ? all.filter((p) => p.contactId === contactId) : all;
+}
+export async function addClientPhoto(clinic: string, contactId: string, by: string, note: string, dataUrl: string): Promise<ClientPhoto | null> {
+  if (!/^[A-Za-z0-9]{8,40}$/.test(contactId)) return null;
+  const f = await saveDataUrl("clientphoto", dataUrl, 3_000_000);
+  if (!f.path || f.type === "application/pdf") return null;
+  const all = await loadClientPhotos();
+  const p: ClientPhoto = { id: newId(), at: Date.now(), clinic: clinic === "leederville" ? "leederville" : "booragoon", contactId, by: cut(by, 60), note: cut(note, 300), path: f.path };
+  all.unshift(p);
+  await writeDoc("clientphotos", { photos: all.slice(0, 5000) });
+  return p;
 }

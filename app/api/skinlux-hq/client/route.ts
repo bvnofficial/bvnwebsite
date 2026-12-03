@@ -6,6 +6,7 @@ import { timelyDiary } from "@/lib/skinlux-timely-feed";
 import { loadBookings } from "@/lib/skinlux-bookings";
 import { loadPay, digits } from "@/lib/skinlux-demopay";
 import { loadState } from "@/lib/skinlux-demobook";
+import { loadClientPhotos } from "@/lib/skinlux-team";
 
 /**
  * Skinlux HQ client profile (HQ password). Everything about one client in one place.
@@ -32,7 +33,7 @@ async function get(path: string, version = "2021-07-28"): Promise<J | null> {
   return (await r.json().catch(() => null)) as J | null;
 }
 
-type Item = { at: number; k: string; t: string; d?: string; v?: number; who?: string };
+type Item = { at: number; k: string; t: string; d?: string; v?: number; who?: string; file?: string };
 const KIND_LABEL: Record<string, string> = {
   treatment_done: "Treatment done", product_sold: "Product bought", new_lead: "New enquiry", booking_made: "Booked", incomplete_booking: "Started a booking but didn't pay",
   intake: "Intake form", waitlist: "Joined the waitlist", offer_claim: "Claimed an offer", client_app: "Client app",
@@ -97,6 +98,8 @@ export async function GET(req: NextRequest) {
     br.filter((b) => b.contactId === id || (ph && digits(b.phone) === ph)).forEach((b) => items.push({ at: b.at, k: "book", t: `AI booking request (${b.src === "ai-call" ? "phone" : "chat"}): ${b.what}`, d: `${b.when}. Status: ${b.status}${b.slot ? ", " + b.slot : ""}` }));
     const pay = await loadPay().catch(() => null);
     if (pay && ph) pay.payments.filter((p) => digits(p.phone) === ph).forEach((p) => items.push({ at: p.at, k: p.kind === "refund" ? "refund" : "pay", t: `${p.kind === "refund" ? "Refund" : "Payment"} (demo): ${p.item}`, d: `${p.method}${p.fee ? `, $${p.fee} service charge kept` : ""}`, v: p.amount }));
+    const photos = await loadClientPhotos(id).catch(() => []);
+    photos.forEach((p) => items.push({ at: p.at, k: "photo", t: `Client photo${p.by ? " by " + p.by : ""}`, d: p.note, file: p.path }));
     const demo = await loadState().catch(() => null);
     if (demo && ph) demo.appts.filter((a) => digits(a.client.phone) === ph && a.src !== "sample").forEach((a) => {
       const svc = demo.services.find((s) => s.id === a.svc), st = demo.staff.find((s) => s.id === a.staff);

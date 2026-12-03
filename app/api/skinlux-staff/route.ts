@@ -4,7 +4,7 @@ import { skinluxStaffMember, skinluxStaffReqOk } from "@/lib/skinlux-staff-gate"
 import { TREATMENTS } from "@/lib/skinlux-data";
 import { loadSettings } from "@/lib/skinlux-settings";
 import { loadTraining, markRead } from "@/lib/skinlux-apps";
-import { addStaffDoc, addTeamPost, closeClientMsg, loadClientMsgs, loadTeamBoard } from "@/lib/skinlux-team";
+import { addClientPhoto, addStaffDoc, addTeamPost, closeClientMsg, loadClientMsgs, loadTeamBoard } from "@/lib/skinlux-team";
 import { getFile } from "@/lib/skinlux-store";
 import { actOnBooking, loadBookings } from "@/lib/skinlux-bookings";
 import { addNote, addTags } from "@/lib/skinlux-ghl";
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
   if (u.get("view") === "file") {
     // a client's photo or a staff document (private files)
     const path = u.get("path") || "";
-    if (!/^(clientmsg|staffdocs)\/[a-z0-9]+\.(jpg|png|pdf)$/.test(path)) return out(400, { ok: false });
+    if (!/^(clientmsg|staffdocs|clientphoto)\/[a-z0-9]+\.(jpg|png|pdf)$/.test(path)) return out(400, { ok: false });
     const f = await getFile(path).catch(() => null);
     if (!f) return out(404, { ok: false, error: "Not found" });
     const type = path.endsWith(".pdf") ? "application/pdf" : path.endsWith(".png") ? "image/png" : "image/jpeg";
@@ -109,6 +109,15 @@ export async function POST(req: NextRequest) {
   if (x.action === "team-post") {
     const p = await addTeamPost(String(x.from || ""), String(x.clinic || ""), String(x.text || "")).catch(() => null);
     return p ? out(200, { ok: true }) : out(400, { ok: false, error: "Type a message first" });
+  }
+  if (x.action === "photo") {
+    // a client photo from the staff app, filed on the client's profile with the date
+    const clinic = String(x.clinic || "booragoon").toLowerCase();
+    const p = await addClientPhoto(clinic, String(x.contactId || ""), String(x.by || ""), String(x.note || ""), String(x.file || "")).catch(() => null);
+    if (!p) return out(400, { ok: false, error: "Pick a client from the search, then use a photo under 3 MB" });
+    const when = new Date(p.at + 8 * 3600_000).toISOString().slice(0, 10);
+    await addNote(clinic as "booragoon" | "leederville", p.contactId, `Client photo taken ${when} by ${p.by || "the team"} in the staff app${p.note ? ": " + p.note : ""}. View it on the client's HQ profile.`).catch(() => null);
+    return out(200, { ok: true, id: p.id });
   }
   if (x.action === "doc") {
     if (!x.member) return out(400, { ok: false, error: "Pick who you are at the top" });

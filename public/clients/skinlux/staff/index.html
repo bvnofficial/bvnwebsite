@@ -101,6 +101,14 @@
     <h2>Treatment done</h2>
     <label>Treatment</label><select id="treatment"></select>
     <p class="note" id="injNote" hidden>Injectable: the client gets the nurse aftercare message, never a price or brand name.</p>
+    <label>Treatment parameters</label><textarea id="tParams" rows="3" placeholder="For example: forehead 0.5mm, cheeks 1.25mm, 3 passes"></textarea>
+    <label>Recommended treatment frequency (weeks)</label><input id="tWeeks" type="number" min="0" max="104" inputmode="numeric" placeholder="For example: 4">
+    <label>Recommended treatment for next appointment</label><select id="tNext"><option value="">Choose a treatment</option></select>
+    <label>Any other recommendations including products</label><textarea id="tRecs" rows="3" placeholder="For example: Vitamin C serum every morning, SPF 50"></textarea>
+    <p class="note">The frequency sets when they're next due, and the next treatment and recommendations go into their "time for your next treatment" email.</p>
+    <label style="margin-top:14px">Client photo</label>
+    <input id="tPhoto" type="file" accept="image/*" capture="environment" hidden>
+    <button class="go" id="photoBtn" type="button" style="background:#fff;color:var(--ink);border:1.5px solid var(--line)">Take a photo for their file</button>
     <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input type="checkbox" id="reviewNow" style="width:20px;height:20px"> Happy client: text them our Google review link now</label>
     <button class="go" id="doneBtn">Treatment done, send aftercare</button>
     <p class="note">Sends their aftercare text in 30 minutes, a check in on day 2 or 3, and sets when they're next due.</p>
@@ -164,7 +172,7 @@
   api("/api/skinlux-staff?view=meta").then(function(m){
     meta=m;if(!m.ok)return;
     fillTeam();
-    m.treatments.forEach(function(t){$("treatment").add(new Option(t.name+(t.injectable?" (injectable)":""),t.name))});
+    m.treatments.forEach(function(t){$("treatment").add(new Option(t.name+(t.injectable?" (injectable)":""),t.name));$("tNext").add(new Option(t.name,t.name))});
     m.products.forEach(function(p){$("product").add(new Option(p,p))});
     try{var s=JSON.parse(localStorage.getItem("sl-staff")||"{}");if(s.c)$("clinic").value=s.c;fillTeam();if(s.t)$("therapist").value=s.t}catch(e){}
     // signed in with a PIN: the app knows who you are
@@ -282,7 +290,17 @@
       .then(function(d){btn.disabled=false;if(d.ok){toast("Done. "+(c.first_name)+" is all set.");picked=null;$("q").value="";$("results").innerHTML="";$("newForm").hidden=true;["fn","ln","ph","em"].forEach(function(i){$(i).value=""})}else toast(d.error||"That didn't go through",true)})
       .catch(function(){btn.disabled=false;toast("No connection, try again",true)});
   }
-  $("doneBtn").onclick=function(){send($("doneBtn"),{event:"treatment_done",treatment:$("treatment").value,review_now:$("reviewNow").checked});$("reviewNow").checked=false};
+  $("doneBtn").onclick=function(){send($("doneBtn"),{event:"treatment_done",treatment:$("treatment").value,review_now:$("reviewNow").checked,
+    treatment_params:$("tParams").value.trim(),freq_weeks:$("tWeeks").value,next_treatment:$("tNext").value,recommendations:$("tRecs").value.trim()});
+    $("reviewNow").checked=false;["tParams","tWeeks","tRecs"].forEach(function(i){$(i).value=""});$("tNext").value=""};
+  /* client photo: shrink on the phone, then file it on the client's profile with the date */
+  $("photoBtn").onclick=function(){if(!picked||!picked.id){toast("Search and pick the client first",true);return}$("tPhoto").click()};
+  $("tPhoto").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var btn=$("photoBtn");btn.disabled=true;btn.textContent="Saving photo...";
+    var img=new Image(),u=URL.createObjectURL(f);img.onload=function(){var k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      api("/api/skinlux-staff",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"photo",clinic:$("clinic").value,contactId:picked.id,by:$("therapist").value,note:$("treatment").value?"After "+$("treatment").value:"",file:c.toDataURL("image/jpeg",0.82)})})
+        .then(function(d){btn.disabled=false;btn.textContent="Take a photo for their file";toast(d.ok?"Photo saved to "+picked.first_name+"'s file":(d.error||"Couldn't save the photo"),!d.ok)})
+        .catch(function(){btn.disabled=false;btn.textContent="Take a photo for their file";toast("No connection, try again",true)})};
+    img.onerror=function(){btn.disabled=false;btn.textContent="Take a photo for their file";toast("That file isn't a photo",true)};img.src=u};
   $("soldBtn").onclick=function(){send($("soldBtn"),{event:"product_sold",product:$("product").value})};
 
   var TR=null;

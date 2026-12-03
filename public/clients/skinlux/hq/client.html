@@ -51,8 +51,8 @@
 <script>
 (function () {
   var Q = window.HQ, $ = Q.$, esc = Q.esc, T = null, P = null, filt = "all";
-  var ICON = { visit: "V", msg: "M", note: "N", pay: "$", buy: "P", refund: "R", book: "B", task: "T", lead: "L", event: "E", start: "+" };
-  var FILTERS = [["all", "Everything"], ["visit", "Visits"], ["msg", "Messages"], ["note", "Notes"], ["money", "Payments"], ["book", "Bookings"], ["other", "Forms and other"]];
+  var ICON = { photo: "F", visit: "V", msg: "M", note: "N", pay: "$", buy: "P", refund: "R", book: "B", task: "T", lead: "L", event: "E", start: "+" };
+  var FILTERS = [["all", "Everything"], ["visit", "Visits"], ["msg", "Messages"], ["note", "Notes"], ["photo", "Photos"], ["money", "Payments"], ["book", "Bookings"], ["other", "Forms and other"]];
   function ini(n) { return String(n || "?").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
   function day(t) { return t ? new Date(t).toLocaleDateString("en-AU", { timeZone: "Australia/Perth", day: "numeric", month: "short", year: "numeric" }) : ""; }
   function m2(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-AU", { maximumFractionDigits: 2 }); }
@@ -106,8 +106,13 @@
       if (filt === "other") return ["event", "task", "lead", "start"].indexOf(i.k) > -1; return i.k === filt;
     });
     $("tl").innerHTML = list.length ? list.map(function (i) {
-      return '<li><i class="' + i.k + '">' + (ICON[i.k] || "*") + '</i><span class="when">' + Q.when(i.at) + "</span><b>" + esc(i.t) + (typeof i.v === "number" && i.v ? '<span class="amt">' + m2(i.v) + "</span>" : "") + "</b>" + (i.who ? "<small>" + esc(i.who) + "</small>" : "") + (i.d ? "<p>" + esc(i.d) + "</p>" : "") + "</li>";
+      return '<li><i class="' + i.k + '">' + (ICON[i.k] || "*") + '</i><span class="when">' + Q.when(i.at) + "</span><b>" + esc(i.t) + (typeof i.v === "number" && i.v ? '<span class="amt">' + m2(i.v) + "</span>" : "") + "</b>" + (i.who ? "<small>" + esc(i.who) + "</small>" : "") + (i.d ? "<p>" + esc(i.d) + "</p>" : "") + (i.file ? '<p><img class="cph" data-file="' + esc(i.file) + '" alt="Client photo" style="max-width:220px;max-height:220px;border-radius:6px;cursor:zoom-in;background:#eee;min-height:60px"></p>' : "") + "</li>";
     }).join("") : '<li class="empty" style="padding-left:0">Nothing here yet.</li>';
+    var K = null; try { K = localStorage.getItem("skinluxhq-key"); } catch (e) {}
+    [].forEach.call(document.querySelectorAll("img.cph"), function (im) {
+      fetch("/api/skinlux-hq/apps?file=" + encodeURIComponent(im.dataset.file), { credentials: "include", headers: K ? { Authorization: "Bearer " + K } : {} })
+        .then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) { var u = URL.createObjectURL(bl); im.src = u; im.onclick = function () { window.open(u, "_blank"); }; }).catch(function () { im.alt = "Photo unavailable"; });
+    });
   }
   function kpi(l, v, sm) { return '<div class="card kpi"><div class="l">' + l + '</div><div class="v" style="font-size:22px">' + esc(String(v)) + "</div>" + (sm ? "<small>" + esc(sm) + "</small>" : "") + "</div>"; }
   function row(k, v) { return v ? "<span>" + esc(k) + "</span><div>" + esc(v) + "</div>" : ""; }
