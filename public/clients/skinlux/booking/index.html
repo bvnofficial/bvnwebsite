@@ -123,8 +123,11 @@ function money(n){return"$"+Number(n).toLocaleString("en-AU",{minimumFractionDig
 function tier(s){if(/^\$/.test(s.name)&&/hifu/i.test(s.name))return 1;if(/^\$/.test(s.name)&&/carbon/i.test(s.name))return 2;if(/^advanced skin consult w\/ treatment/i.test(s.name))return 3;if(/cosmetic treatment consultation/i.test(s.name))return 4;return 9}
 function clean(n){return n.replace(/^\$\d[\d,]*\s*/,"").replace(/\s*\(Usually \$[\d,]+\)/i,"")}
 function was(n){var m=/Usually (\$[\d,]+)/i.exec(n);return m?m[1]:""}
+/* body areas get the body photo, never a face (owner, 3 Dec: "upper arms on face?") */
+var BODY=/\b(arms?|abdomen|thighs?|knees?|legs?|underarms?|back|buttocks|buttox|bikini|brazilian|chest|stomach|tummy|hands?|feet|toes|fingers|bra line|shoulders?|love handles|body area|body areas|body sculpting)\b/;
 function photo(s){var n=s.name.toLowerCase(),c=s.cat;
-  if(/hifu/.test(n))return"hifu.jpg";if(/carbon/.test(n))return"carbon.jpg";if(/led/.test(n)&&!/needl|peel|plan/.test(n))return"led.jpg";
+  if(c!=="Consultations"&&!/crowsfeet/.test(n)&&BODY.test(n))return"body.jpg";
+  if(/hifu/.test(n))return/chin|jaw|neck/.test(n)&&!/full face|lower face/.test(n)?"glow.jpg":"hifu.jpg";if(/carbon/.test(n))return"carbon.jpg";if(/led/.test(n)&&!/needl|peel|plan/.test(n))return"led.jpg";
   if(c==="Cosmetic injections"||/nurse|cosmetic treatment/.test(n))return"inject.jpg";if(c==="Consultations")return"consult.jpg";
   if(c==="Skin needling")return"needle.jpg";if(/ipl|laser|tattoo/.test(n)||/IPL|Tattoo/.test(c))return"laser.jpg";
   if(c==="RF and skin tightening")return"rf.jpg";if(/peel/.test(n))return"peel.jpg";if(/dermaplan|facial|hydra/.test(n))return"facial.jpg";
