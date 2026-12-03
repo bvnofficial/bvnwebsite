@@ -79,6 +79,15 @@ input.i:focus,textarea.i:focus,select.i:focus{outline:0;border-color:var(--teal2
 .dep .amt{font:400 38px/1 var(--serif)}
 .pm{display:flex;gap:10px;margin:18px 0 6px}
 .pm .opt{flex:1;padding:14px}.pm .opt b{font-size:17px;margin:0}
+.express{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.xp{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 18px/1 -apple-system,system-ui,sans-serif;cursor:pointer;border:2px solid transparent}
+.xp.apple{background:#000;color:#fff}.xp.google{background:#fff;color:#3c4043;border-color:#dadce0}
+.xp.on{outline:3px solid var(--teal2);outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 10px;color:var(--mute);font-size:13px}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.pay-row{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:14px 16px;margin-top:8px;cursor:pointer;font:400 15px/1.2 var(--sans);color:var(--ink);text-align:left}
+.pay-row.on{border-color:var(--teal2)}.pay-row .rd{width:18px;height:18px;border-radius:50%;border:2px solid #b8c2c2;flex:none}.pay-row.on .rd{border:6px solid var(--teal2)}
+.pay-row .cards{margin-left:auto;display:flex;gap:4px}.pay-row .cards i{font:700 9px/1 var(--sans);font-style:normal;letter-spacing:.06em;border:1px solid var(--line);padding:4px 5px;color:var(--mute)}
+.cardf{border:1px solid var(--line);border-top:0;padding:4px 16px 16px;background:#fbfcfc}.cardf .i:disabled{background:#f1f4f4;cursor:not-allowed}
 .pol{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font:400 14px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:inherit}
 .pol input{margin-top:4px}
 .done{background:#fff;border:1px solid var(--line);padding:34px;max-width:620px;text-align:center}
@@ -92,7 +101,7 @@ input.i:focus,textarea.i:focus,select.i:focus{outline:0;border-color:var(--teal2
 .note{font-size:12px;color:var(--mute);margin-top:30px}
 .modal{position:fixed;inset:0;background:rgba(57,62,64,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
 .modal.on{display:flex}.modal .in{background:#fff;max-width:520px;width:100%;padding:28px;max-height:85vh;overflow:auto}
-@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.steps,.sel{display:none}.logo img{height:30px}main{padding:22px 18px 120px}h1{font-size:30px}.bar{left:0;padding:12px 18px}.choice,.two{grid-template-columns:1fr}.mstep{display:block!important}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.steps,.sel{display:none}.logo img{height:30px}main{padding:22px 18px 120px}h1{font-size:30px}.bar{left:0;padding:12px 18px}.choice,.two{grid-template-columns:1fr}.mstep{display:block!important}.what{display:none}.go{white-space:nowrap;padding-left:20px;padding-right:20px;letter-spacing:.12em}.cardf .two{grid-template-columns:1fr 1fr}}
 .mstep{display:none;font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 </style></head><body>
 <div class="app">
@@ -120,7 +129,8 @@ function dO(s){return new Date(s+"T00:00:00Z")}
 function longD(s){return dO(s).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})}
 function money(n){return"$"+Number(n).toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 /* order (Jellie, 3 Dec): HIFU offers, Carbon Laser offer, Advanced Skin Consult + Treatment, Nurse consult, then the rest */
-function tier(s){if(/^\$/.test(s.name)&&/hifu/i.test(s.name))return 1;if(/^\$/.test(s.name)&&/carbon/i.test(s.name))return 2;if(/^advanced skin consult w\/ treatment/i.test(s.name))return 3;if(/cosmetic treatment consultation/i.test(s.name))return 4;return 9}
+/* Featured place, offer badge and usual price come from HQ (Services tab); 0 = not featured */
+function tier(s){return s.feat>0?s.feat:999}
 function clean(n){return n.replace(/^\$\d[\d,]*\s*/,"").replace(/\s*\(Usually \$[\d,]+\)/i,"")}
 function was(n){var m=/Usually (\$[\d,]+)/i.exec(n);return m?m[1]:""}
 /* body areas get the body photo, never a face (owner, 3 Dec: "upper arms on face?") */
@@ -172,12 +182,12 @@ function welcomeBack(){var f=found,h='<div class="welcome" style="margin-top:24p
 function cats(){var c=["Featured","All"],seen={};list().forEach(function(s){if(!seen[s.cat]){seen[s.cat]=1;c.push(s.cat)}});return c}
 function treat(){var all=list(),pick;
   var qq=q.toLowerCase();
-  if(cat==="Featured")pick=all.filter(function(s){return tier(s)<9}).sort(function(a,c){return tier(a)-tier(c)});
+  if(cat==="Featured")pick=all.filter(function(s){return tier(s)<999}).sort(function(a,c){return tier(a)-tier(c)});
   else pick=all.filter(function(s){return cat==="All"||s.cat===cat}).sort(function(a,c){return tier(a)-tier(c)});
   if(qq)pick=all.filter(function(s){return s.name.toLowerCase().indexOf(qq)>=0||s.cat.toLowerCase().indexOf(qq)>=0});
   var h='<div class="eyebrow">Treatments</div><h1>Choose your treatment</h1><div class="chips">'+cats().map(function(c){return'<button class="chip'+(c===cat&&!q?" on":"")+'" data-k="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>';
   h+='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search treatments" value="'+esc(q)+'"></div><div class="grid">';
-  h+=pick.map(function(s){var off=/^\$/.test(s.name),w=was(s.name);
+  h+=pick.map(function(s){var off=typeof s.offer==="boolean"?s.offer:/^\$/.test(s.name),w=s.was?money(s.was):was(s.name);
     return'<div class="tcard'+(b.svc===s?" on":"")+'" data-s="'+s.id+'" role="button" tabindex="0"><div class="ph" style="background-image:url('+MED+photo(s)+')"><span class="tag'+(off?" offer":"")+'">'+(off?"Offer":esc(s.cat))+'</span></div><div class="bd"><h3>'+esc(clean(s.name))+'</h3><div class="meta">'+mins(s.mins)+' &middot; '+esc(s.cat)+'</div><div class="ft"><span class="pr'+(/\$/.test(s.priceText)?"":" v")+'">'+esc(s.priceText)+(w?'<s>'+w+'</s>':"")+'</span><span class="plus">'+(b.svc===s?"&#10003;":"+")+'</span></div></div></div>'}).join("")+'</div>';
   if(!pick.length)h+='<p>No treatments match. Try another word.</p>';
   h+='<p class="note">Cosmetic injectables: price and product are discussed at your nurse consultation (TGA rules). Every booking takes a $100 deposit that comes off your treatment on the day.</p>';
@@ -226,15 +236,23 @@ function details(){var h='<div class="eyebrow">Your details</div><h1>'+(found?"C
 /* 5 deposit ($100, non refundable, used on the day). Card and Afterpay go live once Stripe is connected. */
 var method="card";
 function pay(){var dep=done.deposit||100;
+  var LBL={apple:"Apple Pay",google:"Google Pay",card:"Debit or credit card",afterpay:"Afterpay"};
+  var radio=function(m,label,extra){return'<button class="pay-row'+(method===m?" on":"")+'" data-m="'+m+'"><span class="rd"></span><b>'+label+'</b>'+(extra||"")+'</button>'};
   var h='<div class="eyebrow">Secure your booking</div><h1>Deposit</h1><div class="dep"><div class="amt">'+money(dep)+'</div><p style="margin:10px 0 0">A '+money(dep)+' deposit secures every booking. It\'s non refundable, and it comes off your treatment on the day.</p>'+
-  '<div class="pm"><button class="opt'+(method==="card"?" on":"")+'" data-m="card"><b>Card</b></button><button class="opt'+(method==="afterpay"?" on":"")+'" data-m="afterpay"><b>Afterpay</b></button></div>'+
-  '<p class="note" style="margin-top:6px">Sample page: no card details are taken yet. Card and Afterpay payments open once Skinlux connects Stripe.</p>'+
+  '<div class="express"><button class="xp apple'+(method==="apple"?" on":"")+'" data-m="apple" aria-label="Apple Pay"><svg width="17" height="20" viewBox="0 0 17 20" fill="#fff"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span>Pay</span></button>'+
+  '<button class="xp google'+(method==="google"?" on":"")+'" data-m="google" aria-label="Google Pay"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.6-3.9-12.4-9.1H4.3v5.7C7.9 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.3C2.8 17.1 2 20.5 2 24s.8 6.9 2.3 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.2 30 2 24 2 15.4 2 7.9 6.9 4.3 14.1l7.3 5.7c1.8-5.2 6.6-9.1 12.4-9.1z"/></svg><span>Pay</span></button></div>'+
+  '<div class="or"><span>or pay another way</span></div>'+
+  radio("card","Debit or credit card",'<span class="cards"><i>VISA</i><i>MC</i><i>AMEX</i></span>')+
+  (method==="card"?'<div class="cardf"><label>Card number</label><input class="i" disabled placeholder="1234 1234 1234 1234"><div class="two"><div><label>Expiry</label><input class="i" disabled placeholder="MM / YY"></div><div><label>CVC</label><input class="i" disabled placeholder="123"></div></div><label>Name on card</label><input class="i" disabled placeholder="Full name"></div>':"")+
+  radio("afterpay","Afterpay",'<span class="cards"><i>4 payments</i></span>')+
+  (method==="afterpay"?'<p class="note" style="margin:8px 0 0">Pay '+money(dep)+' in 4 payments of '+money(dep/4)+', interest free. Afterpay opens in a new window to finish.</p>':"")+
+  '<p class="note" style="margin-top:10px">Sample page: no payment is taken and the card boxes are switched off. Apple Pay, Google Pay, card and Afterpay all go live once Skinlux connects Stripe. Apple Pay shows on iPhone and Safari, Google Pay on Android and Chrome.</p>'+
   '<label class="pol"><input type="checkbox" id="pol"><span>I understand the deposit is non refundable and comes off my treatment on the day, and I agree to the <a href="../policies/refund.html" target="_blank" rel="noopener">cancellation policy</a> and <a href="../policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label><p class="err" id="er"></p></div>';
   $("M").innerHTML=h;
   [].forEach.call(document.querySelectorAll("[data-m]"),function(x){x.onclick=function(){method=x.dataset.m;pay()}});
   $("pol").onchange=function(){$("go").disabled=!$("pol").checked};
   bar("Pay "+money(dep)+" and book",true,function(){$("go").disabled=true;$("go").textContent="Please wait...";
-    api("POST","/api/skinlux-demo-pay",{action:"pay",clinic:done.clinic||b.clinic,client:(me.first+" "+me.last).trim(),phone:me.phone,item:b.svc.name+" deposit",amount:dep,policy:true,ref:done.ref,method:method==="afterpay"?"Afterpay":"Online card"});
+    api("POST","/api/skinlux-demo-pay",{action:"pay",clinic:done.clinic||b.clinic,client:(me.first+" "+me.last).trim(),phone:me.phone,item:b.svc.name+" deposit",amount:dep,policy:true,ref:done.ref,method:method==="card"?"Online card":LBL[method]});
     api("POST",API,{action:"pay",ref:done.ref,phone:me.phone}).then(function(d){if(!d.ok){$("go").disabled=false;$("go").textContent="Try again";$("er").textContent=d.error;return}done=d.appt;go(5)})},"Your time is held while you pay")}
 
 /* 6 confirmed */

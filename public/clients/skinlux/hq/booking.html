@@ -336,16 +336,36 @@
   /* ---------- Services ---------- */
   function services() {
     var cats = {}; S.services.forEach(function (s) { (cats[s.cat] = cats[s.cat] || []).push(s); });
-    $("view").innerHTML = '<p class="sub">Your full menu, copied from your Timely online booking: names, times, prices and the deposits written in each description. Change a price, time or deposit and it applies to new bookings straight away. Injectable prices are never shown online (TGA).</p>' +
-      Object.keys(cats).sort().map(function (c) {
-        return '<div class="card sec"><h2>' + esc(c) + ' <small class="muted" style="font-size:13px">' + cats[c].length + "</small></h2><div class=\"scroll\"><table><tr><th>Treatment</th><th>Minutes</th><th>Price</th><th>Deposit</th><th>Machine or room</th><th>Online</th></tr>" +
-          cats[c].map(function (s) {
-            return '<tr class="svcrow" data-id="' + s.id + '"><td>' + esc(s.name) + '</td><td><input type="number" step="15" min="15" data-f="mins" value="' + s.mins + '"></td><td>' + (s.injectable ? "At consult" : '<input type="number" data-f="price" value="' + (s.price || "") + '" placeholder="Varies">') + '</td><td><input type="number" data-f="deposit" value="' + (s.deposit || 0) + '"></td><td>' + esc(s.res) + '</td><td><input type="checkbox" data-f="online"' + (s.online ? " checked" : "") + ' style="width:auto"></td></tr>';
-          }).join("") + "</table></div></div>";
+    var catNames = Object.keys(cats).sort();
+    var row = function (s) {
+      return '<tr class="svcrow" data-id="' + s.id + '"><td><input data-f="name" value="' + esc(s.name) + '" style="min-width:260px"></td>' +
+        '<td><input type="checkbox" data-f="offer"' + (s.offer ? " checked" : "") + ' style="width:auto"></td>' +
+        '<td>' + (s.injectable ? "At consult" : '<input type="number" data-f="price" value="' + (s.price || "") + '" placeholder="Varies">') + '</td>' +
+        '<td>' + (s.injectable ? "" : '<input type="number" data-f="was" value="' + (s.was || "") + '" placeholder="None">') + '</td>' +
+        '<td><input type="number" min="0" max="99" data-f="feat" value="' + (s.feat || "") + '" placeholder="No" style="width:64px"></td>' +
+        '<td><input type="number" step="15" min="15" data-f="mins" value="' + s.mins + '"></td>' +
+        '<td>' + esc(s.res) + '</td><td><input type="checkbox" data-f="online"' + (s.online ? " checked" : "") + ' style="width:auto"></td></tr>';
+    };
+    var head = "<tr><th>Treatment name (as clients see it)</th><th>Offer</th><th>Price</th><th>Usual price</th><th>Featured</th><th>Minutes</th><th>Machine or room</th><th>Online</th></tr>";
+    var feat = S.services.filter(function (s) { return s.feat > 0; }).sort(function (a, b) { return a.feat - b.feat; });
+    $("view").innerHTML = '<p class="sub">Your full menu, copied from your Timely online booking. Change anything here and the online booking page shows it straight away. <b>Offer</b> puts the Offer badge on it, <b>Usual price</b> shows crossed out next to the price, <b>Featured</b> is its place on the Featured tab (1 shows first, leave blank to take it off). Every booking takes the $100 deposit. Injectable prices are never shown online (TGA).</p>' +
+      '<div class="card sec"><h2>Add a treatment or offer</h2><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">' +
+      '<label style="flex:2 1 240px">Name<input id="na" placeholder="e.g. HIFU Full Face Christmas Offer"></label>' +
+      '<label style="flex:1 1 160px">Category<select id="nc">' + catNames.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + '</select></label>' +
+      '<label style="flex:0 1 90px">Price<input id="np" type="number"></label><label style="flex:0 1 100px">Usual price<input id="nw" type="number"></label>' +
+      '<label style="flex:0 1 80px">Minutes<input id="nm" type="number" step="15" value="60"></label><label style="flex:0 1 80px">Featured<input id="nf" type="number" min="0" placeholder="No"></label>' +
+      '<label style="flex:0 0 auto;display:flex;gap:6px;align-items:center"><input id="no" type="checkbox" style="width:auto"> Offer</label><button class="btn" id="nadd">Add</button></div></div>' +
+      '<div class="card sec"><h2>Featured now <small class="muted" style="font-size:13px">' + feat.length + ', in the order clients see them</small></h2><div class="scroll"><table>' + head + feat.map(row).join("") + "</table></div></div>" +
+      catNames.map(function (c) {
+        return '<div class="card sec"><h2>' + esc(c) + ' <small class="muted" style="font-size:13px">' + cats[c].length + '</small></h2><div class="scroll"><table>' + head + cats[c].map(row).join("") + "</table></div></div>";
       }).join("");
     [].forEach.call(document.querySelectorAll(".svcrow input"), function (i) {
       i.onchange = function () { var b = { action: "service", id: i.closest("tr").dataset.id }; b[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; post(b).then(function (r) { Q.toast(r.ok ? "Saved" : r.error); if (r.ok) load(); }); };
     });
+    $("nadd").onclick = function () {
+      post({ action: "service-add", name: $("na").value, cat: $("nc").value, price: $("np").value, was: $("nw").value, mins: $("nm").value, feat: $("nf").value, offer: $("no").checked })
+        .then(function (r) { Q.toast(r.ok ? "Added. It's on the booking page now." : r.error); if (r.ok) load(); });
+    };
   }
 
   /* ---------- Rooms ---------- */

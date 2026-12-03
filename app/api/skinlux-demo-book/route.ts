@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { skinluxHqReqOk } from "@/lib/skinlux-hq-gate";
 import { storeConfigured } from "@/lib/skinlux-store";
 import {
-  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo,
+  BookErr, CLINICS, DClinic, DStatus, book, dayFrom, externalEvents, findService, findSlots, loadState, primeCalendars, mutate, nextOpen, publicView, resetDemo, update, ampm, addDays, canDo, svcExtras,
 } from "@/lib/skinlux-demobook";
 import { calOn } from "@/lib/skinlux-ghlcal";
 import { findClient, lookupAllowed } from "@/lib/skinlux-lookup";
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
     if (view === "all") {
       if (!(await skinluxHqReqOk(req))) return out(401, { ok: false, error: "Not signed in" });
       if (u.get("fresh")) await primeCalendars(true);
-      return out(200, { ok: true, state: { ...st, ext: externalEvents(st), gcal: calOn() } });
+      return out(200, { ok: true, state: { ...st, services: st.services.map((s) => ({ ...s, ...svcExtras(s) })), ext: externalEvents(st), gcal: calOn() } });
     }
   } catch (e) {
     return out(502, { ok: false, error: e instanceof Error ? e.message : "Couldn't load the diary" });
@@ -126,6 +126,20 @@ export async function POST(req: NextRequest) {
         staff: str(b.staff, 20) || undefined, notes: typeof b.notes === "string" ? b.notes : undefined, by: str(b.by, 30) });
       return out(200, { ok: true, appt: x });
     }
+    if (action === "service-add") {
+      const name = str(b.name, 120).trim(), cat = str(b.cat, 60).trim() || "Other treatments";
+      if (name.length < 3) return out(400, { ok: false, error: "Give the treatment a name" });
+      const s = await mutate((st) => {
+        const like = st.services.find((y) => y.cat === cat);
+        const p = Number(b.price), w = Number(b.was);
+        const x = { id: "s" + Date.now().toString(36), cat, name, mins: Math.max(15, Math.min(480, Math.round((Number(b.mins) || 60) / 15) * 15)),
+          price: p > 0 ? Math.round(p) : null, priceText: p > 0 ? `$${Math.round(p)}` : "Varies", deposit: 100, injectable: false,
+          res: like ? like.res : "", online: true, offer: b.offer === true, was: w > 0 ? Math.round(w) : null, feat: Math.max(0, Math.min(99, Math.round(Number(b.feat) || 0))) };
+        st.services.push(x);
+        return x;
+      });
+      return out(200, { ok: true, service: s });
+    }
     if (action === "service") {
       const id = str(b.id, 20);
       const s = await mutate((st) => {
@@ -135,6 +149,11 @@ export async function POST(req: NextRequest) {
         if (b.deposit !== undefined) x.deposit = Math.max(0, Math.min(2000, Math.round(Number(b.deposit) || 0)));
         if (b.mins !== undefined) x.mins = Math.max(15, Math.min(480, Math.round((Number(b.mins) || 15) / 15) * 15));
         if (b.price !== undefined && !x.injectable) { const p = Number(b.price); x.price = p > 0 ? Math.round(p) : null; x.priceText = p > 0 ? `$${Math.round(p)}` : "Varies"; }
+        if (b.name !== undefined) { const n = str(b.name, 120).trim(); if (n.length < 3) throw new BookErr("Give the treatment a name"); x.name = n; }
+        if (b.cat !== undefined && str(b.cat, 60).trim()) x.cat = str(b.cat, 60).trim();
+        if (typeof b.offer === "boolean") x.offer = b.offer;
+        if (b.was !== undefined) { const w = Number(b.was); x.was = w > 0 ? Math.round(w) : null; }
+        if (b.feat !== undefined) x.feat = Math.max(0, Math.min(99, Math.round(Number(b.feat) || 0)));
         return x;
       });
       return out(200, { ok: true, service: s });

@@ -18,7 +18,27 @@ export type DClinic = "booragoon" | "leederville";
 export const CLINICS: DClinic[] = ["booragoon", "leederville"];
 export const CLINIC_NAME: Record<DClinic, string> = { booragoon: "Booragoon", leederville: "Leederville" };
 
-export type DService = { id: string; cat: string; name: string; mins: number; price: number | null; priceText: string; deposit: number; injectable: boolean; res: string; online: boolean };
+export type DService = { id: string; cat: string; name: string; mins: number; price: number | null; priceText: string; deposit: number; injectable: boolean; res: string; online: boolean;
+  /** set by Jellie in HQ (3 Dec): offer badge, usual price, Featured position (0 = not featured) */
+  offer?: boolean; was?: number | null; feat?: number };
+
+/** Jellie's default Featured order (3 Dec): HIFU offers, Carbon offer, Advanced skin consult with treatment, Cosmetic treatment consultation. */
+function defaultFeat(name: string): number {
+  if (/^\$/.test(name) && /hifu/i.test(name)) return 1;
+  if (/^\$/.test(name) && /carbon/i.test(name)) return 2;
+  if (/^advanced skin consult w\/ treatment/i.test(name)) return 3;
+  if (/cosmetic treatment consultation/i.test(name)) return 4;
+  return 0;
+}
+/** Offer, usual price and Featured spot: what Jellie set in HQ, else read from the Timely name. */
+export function svcExtras(s: DService): { offer: boolean; was: number | null; feat: number } {
+  const m = /Usually \$([\d,]+)/i.exec(s.name);
+  return {
+    offer: typeof s.offer === "boolean" ? s.offer : /^\$/.test(s.name),
+    was: s.was !== undefined ? s.was : m ? Number(m[1].replace(/,/g, "")) : null,
+    feat: typeof s.feat === "number" ? s.feat : defaultFeat(s.name),
+  };
+}
 export type DStaff = { id: string; name: string; role: string; color: string; nurse: boolean; days: Record<DClinic, number[]>; start: string; end: string };
 export type DResource = { id: string; clinic: DClinic; name: string; type: string };
 export type DClient = { first: string; last: string; phone: string; email: string };
@@ -392,7 +412,7 @@ export function dayFrom(text: string): string {
 /** What the public booking page may see: the menu, the team, opening hours. */
 export function publicView(st: DState) {
   return {
-    services: st.services.filter((s) => s.online).map((s) => ({ id: s.id, cat: s.cat, name: s.name, mins: s.mins, priceText: s.priceText, deposit: s.deposit, injectable: s.injectable })),
+    services: st.services.filter((s) => s.online).map((s) => ({ id: s.id, cat: s.cat, name: s.name, mins: s.mins, priceText: s.priceText, deposit: s.deposit, injectable: s.injectable, ...svcExtras(s) })),
     staff: st.staff.map((p) => ({ id: p.id, name: p.name, role: p.role, color: p.color, nurse: p.nurse, clinics: CLINICS.filter((c) => p.days[c].length) })),
     hours: st.hours, closures: st.closures, today: today(),
   };
