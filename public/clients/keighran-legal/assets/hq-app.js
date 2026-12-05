@@ -40,6 +40,7 @@ function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===2)
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast("Could not save on this device")}}
 function log(what){st.activity.unshift({at:new Date().toISOString(),by:st.me,what});st.activity=st.activity.slice(0,80)}
 st=load();
+(function(){let q=[];try{q=JSON.parse(localStorage.getItem("kl_hq_pending")||"[]")}catch(e){}if(!q.length)return;q.forEach(x=>{const id=Math.max(0,...st.enq.map(e=>e.id))+1;st.enq.push({id,name:x.name,contact:x.contact,email:x.email,area:x.area,matter:x.matter,value:0,src:x.src,ref:x.ref,via:x.via,received:x.at,stage:0,stageAt:x.at,owner:"caitlin",fu:[],lost:null,notes:"",history:[{at:x.at,by:"caitlin",what:"Logged from the phone ("+x.via+")"}]});st.activity.unshift({at:x.at,by:"caitlin",what:"New phone enquiry: "+x.name})});localStorage.removeItem("kl_hq_pending");try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}})();
 
 const me=()=>st.users.find(u=>u.id===st.me)||st.users[0];
 const userName=id=>(st.users.find(u=>u.id===id)||{}).short||id;
@@ -193,8 +194,8 @@ V.ceo=function(){
 };
 
 V.pipeline=function(){
-  return head("Enquiry pipeline","Every enquiry from first contact to trust funds received. Drag a card to move it.",`<button class="btn pri" id="addEnq">+ New enquiry</button>`)+
-  `<div class="note">Duane copies the intake address into his first reply, so new enquiries land here on their own once GoHighLevel is connected. Nobody's inbox is connected. Phone enquiries take 30 seconds in the phone app.</div>
+  return head("Enquiry pipeline","Every enquiry from first contact to trust funds received. Drag a card to move it.",`<a class="btn" href="log-enquiry.html">Log a phone enquiry</a><button class="btn pri" id="addEnq">+ New enquiry</button>`)+
+  `<div class="note">Duane copies the intake address into his first reply, so new enquiries land here on their own once GoHighLevel is connected. Nobody's inbox is connected. Phone enquiries take 30 seconds on the phone form.</div>
   <div class="kanban">${STAGES.map((s,i)=>col(s,i)).join("")}${col("Lost",-1)}</div>`;
   function col(s,i){const items=st.enq.filter(e=>e.stage===i);return`<div class="col" data-col="${i}"><h4><span>${s}</span><span>${items.length}</span></h4>${items.map(e=>{const n=nextStep(e);return`<div class="kc" draggable="true" data-card="${e.id}"><div class="t">${esc(e.name)}</div><small>${esc(e.matter)}</small><div class="meta"><span class="pill">${esc(e.area)}</span>${e.value?`<span class="pill info">${money(e.value)}</span>`:""}${n&&n.dueIn<=0?`<span class="pill warn">${esc(n.label)}</span>`:""}${e.lost?`<span class="pill bad">${esc(e.lost)}</span>`:""}</div><small style="margin-top:4px">${esc(e.src)}${e.ref?", "+esc(e.ref):""} · ${esc(userName(e.owner))}</small></div>`}).join("")||'<div class="empty">None</div>'}</div>`}
 };

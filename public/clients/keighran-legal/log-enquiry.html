@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log a phone enquiry · Keighran HQ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/keighran-k.png">
+<link rel="stylesheet" href="assets/hq.css">
+<style>
+body{background:var(--navy)}
+.wrap{max-width:440px;margin:0 auto;padding:18px 16px 40px}
+.top2{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
+.top2 img{width:38px;height:38px;border-radius:9px;background:#fff;padding:4px}
+.card{padding:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--ochre);border-color:var(--ochre);color:#fff;font-weight:600}
+.done{text-align:center;padding:30px 10px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:#1F7A4D;color:#fff;font-size:28px;display:grid;place-items:center;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo with sample data. Names, matters and figures are made up.</div>
+<div class="wrap">
+  <div class="top2"><img src="assets/keighran-k.png" alt=""><div><b>Log a phone enquiry</b><br><small style="opacity:.7">About 30 seconds, straight after the call</small></div></div>
+  <div class="card" id="formCard">
+    <label class="f"><span>Who took the call?</span><div class="seg" data-seg="by"><button class="on">Duane</button><button>Cindy</button><button>Caitlin</button></div></label>
+    <label class="f"><span>Client or company</span><input class="i" id="name" autocomplete="off"></label>
+    <label class="f"><span>Contact person</span><input class="i" id="contact" autocomplete="off"></label>
+    <label class="f"><span>Phone or email</span><input class="i" id="email" autocomplete="off"></label>
+    <label class="f"><span>Type of matter</span><div class="seg" data-seg="area"><button class="on">Real Estate</button><button>Hotels</button><button>Construction</button><button>Government</button></div></label>
+    <label class="f"><span>What it's about</span><input class="i" id="matter" placeholder="For example: lease for a new warehouse"></label>
+    <label class="f"><span>How did they find us?</span><div class="seg" data-seg="src"><button class="on">Referral</button><button>Hotel agent</button><button>Past client</button><button>Duane's network</button><button>Other</button></div></label>
+    <label class="f"><span>Referred by</span><input class="i" id="ref" placeholder="Person or firm, if referred"></label>
+    <button class="btn pri" id="save" style="width:100%;padding:12px;margin-top:6px">Add to HQ</button>
+    <p class="small muted" style="margin-top:10px">It lands in the enquiry pipeline as a New enquiry and Caitlin gets a task to reply. In the live system this form sits in the GoHighLevel phone app.</p>
+  </div>
+  <div class="card done hide" id="doneCard"><div class="tick">&#10003;</div><h2 style="margin:0 0 6px">Added to HQ</h2><p class="muted" id="doneTxt"></p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="again">Log another</button><a class="btn pri" href="hq.html">Open HQ</a></div></div>
+</div>
+<script>
+(function(){
+  const pick={by:"Duane",area:"Real Estate",src:"Referral"};
+  document.querySelectorAll("[data-seg]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=ev=>{ev.preventDefault();g.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");pick[g.dataset.seg]=b.textContent}));
+  const v=id=>document.getElementById(id).value.trim();
+  document.getElementById("save").onclick=()=>{
+    const name=v("name");if(!name){document.getElementById("name").focus();return}
+    const q=JSON.parse(localStorage.getItem("kl_hq_pending")||"[]");
+    q.push({name,contact:v("contact")||name,email:v("email"),area:pick.area,matter:v("matter")||"New matter",src:pick.src,ref:v("ref"),via:"Phone call to "+pick.by,at:new Date().toISOString()});
+    localStorage.setItem("kl_hq_pending",JSON.stringify(q));
+    document.getElementById("doneTxt").textContent=name+" is in the pipeline. Caitlin has a task to reply.";
+    document.getElementById("formCard").classList.add("hide");document.getElementById("doneCard").classList.remove("hide");
+  };
+  document.getElementById("again").onclick=()=>{["name","contact","email","matter","ref"].forEach(id=>document.getElementById(id).value="");document.getElementById("doneCard").classList.add("hide");document.getElementById("formCard").classList.remove("hide")};
+})();
+</script>
+</body>
+</html>
