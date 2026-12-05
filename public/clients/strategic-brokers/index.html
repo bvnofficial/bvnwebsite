@@ -8,266 +8,380 @@
 <style>
 :root{
   color-scheme:light;
-  --page:#f5f6f8; --surface:#ffffff; --ink:#16202c; --ink2:#5d6875; --ink3:#8a94a0;
-  --grid:#e5e8ec; --ring:rgba(16,24,40,0.10); --hover:rgba(16,24,40,0.04);
-  --side:#0f1b2a; --sideInk:#c9d2dd; --sideOn:#ffffff; --accent:#1f6fd1; --gold:#c99a2e;
-  --s1:#1f6fd1; --s2:#e2762f; --s3:#0f9f80; --s4:#c99a2e; --s5:#8a63d2;
-  --good:#0a9a3a; --goodBg:#e3f6e9; --warn:#b67a00; --warnBg:#fff3d6; --crit:#c9302c; --critBg:#fde6e5;
-  --banner:#fff4d6; --bannerInk:#5a4300; --chip:#eef1f4;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme:dark;
-    --page:#0c1118; --surface:#161d27; --ink:#e9edf2; --ink2:#a0aab6; --ink3:#77818d;
-    --grid:#2a333f; --ring:rgba(255,255,255,0.10); --hover:rgba(255,255,255,0.05);
-    --side:#080d13; --sideInk:#b3bdc9; --sideOn:#ffffff; --accent:#3d8ae6; --gold:#d9ab42;
-    --s1:#3d8ae6; --s2:#ec8546; --s3:#22b394; --s4:#d9ab42; --s5:#9c7be0;
-    --good:#42c46a; --goodBg:#173322; --warn:#e2ad3a; --warnBg:#3a2f10; --crit:#ef6b66; --critBg:#3d1a19;
-    --banner:#3a2f10; --bannerInk:#f6dc94; --chip:#222b37;
-  }
+  --page:#f3f5f9; --surface:#ffffff; --ink:#0f1a2b; --ink2:#5b6678; --ink3:#97a1b2; --line:#e8ecf2;
+  --navy:#0d1b2e; --navy2:#16294a; --gold:#d4a73c; --goldSoft:#fbf3df;
+  --blue:#2f6fed; --blueSoft:#e8f0fe; --green:#12a37a; --greenSoft:#e2f6ef; --orange:#ef7d3c; --orangeSoft:#fdeee4;
+  --purple:#7b5cf0; --purpleSoft:#efebfe; --red:#e0473f; --redSoft:#fde8e7; --amber:#d99a06; --amberSoft:#fdf4dc;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);display:flex}
-.side{width:232px;flex:none;background:var(--side);color:var(--sideInk);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
-.brand b{display:block;color:var(--sideOn);font-size:16px;letter-spacing:.2px}
-.brand span{font-size:12px;color:var(--gold)}
-.nav{padding:10px 8px;display:flex;flex-direction:column;gap:2px}
-.nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
-.nav button:hover{background:rgba(255,255,255,.06)}
-.nav button.on{background:rgba(255,255,255,.12);color:var(--sideOn);font-weight:600}
+body{font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);display:flex;-webkit-font-smoothing:antialiased}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* sidebar */
+.side{width:248px;flex:none;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#c3cede;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:22px 20px 20px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f0c75e,#c4912a);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 4px 14px rgba(212,167,60,.35)}
+.brand b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.brand span{font-size:12px;color:#8fa0b8}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f819b;padding:14px 22px 6px}
+.nav{padding:0 12px;display:flex;flex-direction:column;gap:2px}
+.nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;font-size:13.5px;display:flex;gap:12px;align-items:center;color:#c3cede;transition:background .15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--gold)}
 .nav button:focus-visible{outline:2px solid var(--gold)}
-.nav .n{font-size:11px;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:10px}
-.sidefoot{margin-top:auto;padding:14px 18px;font-size:11.5px;color:var(--ink3);border-top:1px solid rgba(255,255,255,.08)}
-main{flex:1;min-width:0;padding:22px 28px 60px}
-.banner{background:var(--banner);color:var(--bannerInk);padding:8px 14px;border-radius:8px;font-size:12.5px;margin-bottom:16px}
-header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-h1{font-size:22px;margin:0}
-.sub{color:var(--ink2);font-size:13px;margin-top:2px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-select,input[type=number]{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--grid);border-radius:8px;padding:6px 10px}
-.grid{display:grid;gap:14px}
-.k6{grid-template-columns:repeat(6,minmax(0,1fr))}
-.c2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.sidefoot{margin-top:auto;margin:auto 16px 18px;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);font-size:12px;color:#9fb0c6}
+.sidefoot b{color:#fff;display:block;font-size:12.5px;margin-bottom:2px}
+
+/* top bar */
+.wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 32px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.search{flex:1;max-width:380px;display:flex;align-items:center;gap:8px;background:var(--page);border-radius:10px;padding:8px 12px;color:var(--ink3);font-size:13px}
+.demo{font-size:12px;font-weight:600;color:#8a6410;background:var(--goldSoft);padding:6px 12px;border-radius:20px}
+.spacer{flex:1}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+main{padding:26px 32px 60px}
+
+/* header */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:24px;margin:0;letter-spacing:-.2px}
+.sub{color:var(--ink2);font-size:13.5px;margin-top:3px}
+.controls{display:flex;gap:10px;align-items:center}
+.seg{display:flex;background:var(--surface);border-radius:10px;padding:3px;box-shadow:var(--shadow)}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:8px;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:600}
+select,input[type=number]{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow)}
+
+/* cards */
+.grid{display:grid;gap:18px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.c11{grid-template-columns:repeat(2,minmax(0,1fr))}
 .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1200px){.k6{grid-template-columns:repeat(3,1fr)}.c2,.c3{grid-template-columns:1fr}}
-.card{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px}
-.card h2{font-size:14px;margin:0 0 2px}
-.card .hint{font-size:12px;color:var(--ink2);margin-bottom:12px}
-.kpi .l{font-size:12px;color:var(--ink2)}
-.kpi .v{font-size:24px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
-.kpi .d{font-size:12px;margin-top:2px}
-.up{color:var(--good)} .down{color:var(--crit)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-weight:600;color:var(--ink2);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+@media (max-width:1200px){.k4{grid-template-columns:repeat(2,1fr)}.c21,.c11,.c3{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ch h2{font-size:15px;margin:0}
+.ch .meta{font-size:12px;color:var(--ink3)}
+.sp{height:18px}
+
+.kpi{position:relative;overflow:hidden}
+.kpi .top{display:flex;justify-content:space-between;align-items:center}
+.ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:14px}
+.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.2}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill.up{background:var(--greenSoft);color:var(--green)} .pill.down{background:var(--redSoft);color:var(--red)} .pill.flat{background:#eef1f5;color:var(--ink2)}
+.spark{display:block;margin-top:10px;width:100%;height:42px}
+
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{fill:var(--ink3);font-size:11px;font-family:inherit}
+
+.donutwrap{display:flex;align-items:center;gap:20px}
+.dl{flex:1;display:flex;flex-direction:column;gap:10px}
+.dl div{display:flex;align-items:center;gap:10px;font-size:13px}
+.dl b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dl i{width:10px;height:10px;border-radius:50%;flex:none}
+
+.funnel{display:flex;flex-direction:column;gap:8px}
+.fs{display:grid;grid-template-columns:110px 1fr 46px;align-items:center;gap:12px;font-size:13px}
+.fs .t{height:30px;background:#f0f3f8;border-radius:8px;overflow:hidden}
+.fs .f{height:100%;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:12px;transition:width .4s}
+.fs .p{font-size:12px;color:var(--ink3);text-align:right}
+
+.alert{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;margin-bottom:10px}
+.alert .ic{width:34px;height:34px;border-radius:10px;background:#fff}
+.alert b{display:block;font-size:13.5px}
+.alert span{font-size:12px;color:var(--ink2)}
+
+.lb{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lb:last-child{border:0}
+.lb .rk{width:22px;font-weight:700;color:var(--ink3);font-size:13px}
+.lb .nm{flex:1;font-weight:600;font-size:13.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.who b{white-space:nowrap}
+.donutwrap{flex-wrap:wrap;justify-content:center}
+.dl div{white-space:nowrap}
+.lb .nm small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.lb .bar{width:100%;margin-top:6px;height:8px;background:#eef1f5;border-radius:4px;overflow:hidden}
+.lb .bar div{height:100%;background:linear-gradient(90deg,var(--green),#3cc79b);border-radius:4px}
+.lb .val{width:62px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--ink3);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f8fafc}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr:hover td{background:var(--hover)}
-.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--chip);color:var(--ink2);white-space:nowrap}
-.tag.good{background:var(--goodBg);color:var(--good)} .tag.warn{background:var(--warnBg);color:var(--warn)} .tag.crit{background:var(--critBg);color:var(--crit)}
-.bars .row{display:grid;grid-template-columns:140px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
-.bars .track{height:12px;background:var(--chip);border-radius:6px;overflow:hidden}
-.bars .fill{height:100%;border-radius:6px}
-.bars .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
-.funnel .step{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:6px 0}
-.funnel .bar{height:26px;border-radius:6px;background:var(--s1);display:flex;align-items:center;padding-left:10px;color:#fff;font-size:12px;font-weight:600;min-width:34px}
-.funnel .rate{font-size:12px;color:var(--ink2);text-align:right}
-.kanban{display:grid;grid-template-columns:repeat(8,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
-.col{background:var(--chip);border-radius:10px;padding:10px;min-height:200px}
-.col h3{font-size:12.5px;margin:0 0 8px;display:flex;justify-content:space-between}
-.col h3 small{color:var(--ink3);font-weight:500}
-.lc{background:var(--surface);border-radius:8px;box-shadow:0 0 0 1px var(--ring);padding:8px 10px;margin-bottom:8px;font-size:12.5px}
-.lc b{display:block}
-.lc .m{color:var(--ink2);font-size:11.5px;margin-top:2px}
-.sys{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--grid)}
-.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
-.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-.flow .box{padding:8px 12px;border-radius:8px;box-shadow:0 0 0 1px var(--ring);background:var(--surface);font-size:12.5px;font-weight:600}
-.flow .box small{display:block;font-weight:400;color:var(--ink2)}
-.flow .arr{color:var(--ink3)}
-.note{font-size:12px;color:var(--ink2);margin-top:10px}
-.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
-.seat{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
-.seat input{width:90px}
-section{display:none} section.on{display:block}
-.sp{height:14px}
-svg text{fill:var(--ink2);font-size:11px}
+.who{display:flex;align-items:center;gap:10px}
+.who .avatar{width:32px;height:32px;font-size:11.5px}
+.who b{display:block;font-size:13.5px}
+.who small{color:var(--ink3);font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-good{background:var(--greenSoft);color:var(--green)} .t-warn{background:var(--amberSoft);color:var(--amber)} .t-crit{background:var(--redSoft);color:var(--red)} .t-blue{background:var(--blueSoft);color:var(--blue)} .t-grey{background:#eef1f5;color:var(--ink2)} .t-purple{background:var(--purpleSoft);color:var(--purple)}
+
+.kanban{display:grid;grid-template-columns:repeat(8,minmax(200px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.col{background:#eef1f6;border-radius:14px;padding:12px}
+.col h3{font-size:13px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.col h3 .cnt{margin-left:auto;background:#fff;border-radius:10px;padding:1px 8px;font-size:12px;color:var(--ink2)}
+.col .tot{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.lc{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.06);border-left:3px solid var(--c)}
+.lc .r1{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.lc .r1 span{font-variant-numeric:tabular-nums;color:var(--ink)}
+.lc .m{color:var(--ink3);font-size:12px;margin-top:4px;display:flex;justify-content:space-between}
+.more{font-size:12px;color:var(--ink3);text-align:center;padding:4px}
+
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--page);border-radius:14px;padding:16px;text-align:center;position:relative}
+.node .ic{margin:0 auto 10px}
+.node b{display:block;font-size:13.5px}
+.node small{color:var(--ink3);font-size:12px}
+.arrow{display:grid;place-items:center;width:34px;color:var(--ink3)}
+
+.sys{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sys:last-child{border:0}
+.sys .ic{width:42px;height:42px;border-radius:12px}
+.sys .tx{flex:1}
+.sys .tx b{font-size:14px}
+.sys .tx div{color:var(--ink2);font-size:12.5px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.8px;color:var(--green)}
+.seat{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.seat input{width:90px;text-align:right}
+.note{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.6}
+.hbar{display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:12px;margin:12px 0;font-size:13px}
+.hbar .t{height:14px;background:#eef1f5;border-radius:7px;overflow:hidden}
+.hbar .f{height:100%;border-radius:7px}
+.hbar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+section{display:none;animation:fade .25s ease} section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <aside class="side">
-  <div class="brand"><b>Strategic Brokers HQ</b><span>Lead to settlement, one screen</span></div>
+  <div class="brand"><div class="logo">SB</div><div><b>Strategic Brokers</b><span>HQ</span></div></div>
+  <div class="navlabel">Workspace</div>
   <nav class="nav" id="nav" aria-label="HQ sections"></nav>
-  <div class="sidefoot">Demo with sample data.<br>Built by Benjamin Vincent Yson, BVN.</div>
+  <div class="sidefoot"><b>Demo workspace</b>Sample data only. Built by Benjamin Vincent Yson, BVN.</div>
 </aside>
-<main>
-  <div class="banner">Demo only. Every name, number and loan below is made up sample data. Nothing is connected to a live system yet.</div>
-  <header class="top">
-    <div><h1 id="title">Overview</h1><div class="sub" id="subtitle"></div></div>
-    <div class="filters">
-      <label class="sr" style="font-size:12px;color:var(--ink2);align-self:center">Period</label>
-      <select id="period" aria-label="Period"><option value="1">This month</option><option value="3" selected>Last 3 months</option><option value="12">Last 12 months</option></select>
-      <select id="brokerF" aria-label="Broker"><option value="all">All brokers</option></select>
+<div class="wrap">
+  <div class="topbar">
+    <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search clients, loans, brokers</div>
+    <div class="spacer"></div>
+    <span class="demo">Demo with sample data</span>
+    <span class="avatar" style="background:var(--navy)">HQ</span>
+  </div>
+  <main>
+    <div class="head">
+      <div><h1 id="title">Overview</h1><div class="sub" id="subtitle"></div></div>
+      <div class="controls">
+        <div class="seg" id="seg"><button data-p="1">Month</button><button data-p="3" class="on">Quarter</button><button data-p="12">Year</button></div>
+        <select id="brokerF" aria-label="Broker"><option value="all">All brokers</option></select>
+      </div>
     </div>
-  </header>
-
-  <section id="s-overview"></section>
-  <section id="s-leads"></section>
-  <section id="s-pipeline"></section>
-  <section id="s-brokers"></section>
-  <section id="s-handover"></section>
-  <section id="s-import"></section>
-  <section id="s-ads"></section>
-  <section id="s-after"></section>
-  <section id="s-health"></section>
-  <section id="s-stack"></section>
-</main>
+    <section id="s-overview"></section><section id="s-leads"></section><section id="s-pipeline"></section><section id="s-brokers"></section><section id="s-handover"></section>
+    <section id="s-import"></section><section id="s-ads"></section><section id="s-after"></section><section id="s-health"></section><section id="s-stack"></section>
+  </main>
+</div>
 
 <script>
-// ---------- sample data (all made up) ----------
+const ICONS={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ board:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="3" height="9"/><rect x="14" y="7" width="3" height="5"/>',
+ award:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+ swap:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+ trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+ heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+ pulse:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+ dollar:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+ send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+ check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+ alert:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ bank:'<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+ arrow:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/><line x1="16" y1="18" x2="16" y2="18.01"/>',
+ x:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+};
+const I=(n,c)=>`<svg class="i" viewBox="0 0 24 24"${c?` style="color:${c}"`:""}>${ICONS[n]}</svg>`;
+const icBox=(n,c,bg)=>`<div class="ic" style="background:${bg};color:${c}">${I(n)}</div>`;
+
 const SECTIONS=[
- ["overview","Overview","What came in, what moved, what settled"],
- ["leads","Leads","Every new enquiry from GoHighLevel, with speed to lead and the servicing check"],
- ["pipeline","Pipeline","From first contact to settled, one board"],
- ["brokers","Brokers","Who is converting, who needs help"],
- ["handover","Handover","Leads passed from GoHighLevel to the loan platform, and status coming back"],
- ["import","Contact import","Old contacts brought into GoHighLevel, cleaned and tagged for consent"],
- ["ads","Marketing","Ads and sources, judged by settlements, not clicks"],
- ["after","After settlement","Rate expiries, reviews and refinance chances"],
- ["health","System health","Every connection and whether it is working"],
- ["stack","Software costs","What the current tools cost per seat, against one GoHighLevel account"]
+ ["overview","Overview","grid","Your pipeline at a glance"],
+ ["leads","Leads","users","Every new enquiry, scored and assigned"],
+ ["pipeline","Pipeline","board","From first contact to settled"],
+ ["brokers","Brokers","award","Who is converting"],
+ ["handover","Handover","swap","GoHighLevel to your loan platform and back"],
+ ["import","Contact import","upload","Old contacts cleaned and ready"],
+ ["ads","Marketing","trend","Ads judged by settled loans"],
+ ["after","Client care","heart","Rate expiries, reviews, refinance chances"],
+ ["health","System health","pulse","Every connection, live"],
+ ["stack","Software costs","dollar","What your tools cost per seat"]
 ];
 const BROKERS=["Broker A","Broker B","Broker C","Broker D","Broker E","Broker F"];
-const SOURCES=[["Website",'--s1'],["Meta ads",'--s2'],["Google ads",'--s3'],["Referral partners",'--s4'],["Past clients",'--s5']];
+const SOURCES=[["Website","#2f6fed"],["Meta ads","#ef7d3c"],["Google ads","#12a37a"],["Referral partners","#d4a73c"],["Past clients","#7b5cf0"]];
 const STAGES=["New","Contacted","Fact find","Docs in","Broker ready","Lodged","Approved","Settled"];
+const SC=["#97a1b2","#5b8def","#2f6fed","#4f5fd6","#7b5cf0","#ef7d3c","#d99a06","#12a37a"];
+const AV=["#2f6fed","#12a37a","#ef7d3c","#7b5cf0","#d4a73c","#e0473f","#0d9cb8","#4f5fd6"];
 const FIRST=["Liam","Olivia","Noah","Ava","Jack","Mia","Ethan","Chloe","Lucas","Grace","Henry","Zoe","Mason","Ruby","Leo","Ella","Oscar","Isla","Max","Sienna","Tom","Lily","Sam","Aria","Ben","Ivy","Dan","Nina","Raj","Mei"];
 const LAST=["Tran","Nguyen","Smith","Wong","Patel","Brown","Lee","Kelly","Chen","Singh","Martin","Ryan","Walker","Ng","Hall","Young","King","Wright","Lam","Scott"];
 const PURPOSE=["First home","Refinance","Investment","Upgrade","Construction"];
-let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
-const pick=a=>a[Math.floor(rnd()*a.length)];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const pick=a=>a[Math.floor(rnd()*a.length)];
 const LEADS=[];
-for(let i=0;i<180;i++){
-  const st=Math.min(7,Math.floor(Math.pow(rnd(),1.6)*8));
-  const amt=Math.round((350+rnd()*1250)/5)*5*1000;
-  const days=Math.floor(rnd()*365);
-  LEADS.push({id:1000+i,name:pick(FIRST)+" "+pick(LAST),src:Math.floor(Math.pow(rnd(),1.2)*5),broker:pick(BROKERS),stage:st,amount:amt,
-    purpose:pick(PURPOSE),days, speed:Math.round(2+Math.pow(rnd(),3)*90), consent:rnd()>0.08,
-    servicing:rnd()>0.22?"Passes":(rnd()>0.5?"Tight":"Short")});
-}
-const fmt=n=>n.toLocaleString("en-AU");
-const money=n=>"$"+(n>=1e6?(n/1e6).toFixed(1)+"m":fmt(Math.round(n/1000))+"k");
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+for(let i=0;i<220;i++){const st=Math.min(7,Math.floor(Math.pow(rnd(),1.5)*8));
+  LEADS.push({id:1000+i,name:pick(FIRST)+" "+pick(LAST),src:Math.floor(Math.pow(rnd(),1.2)*5),broker:pick(BROKERS),stage:st,amount:Math.round((350+rnd()*1250)/5)*5000,
+  purpose:pick(PURPOSE),days:Math.floor(rnd()*365),speed:Math.round(2+Math.pow(rnd(),3)*90),consent:rnd()>0.08,servicing:rnd()>0.22?"Passes":(rnd()>0.5?"Tight":"Short")});}
+const fmt=n=>Math.round(n).toLocaleString("en-AU");
+const money=n=>!n?"$0":"$"+(n>=1e6?(n/1e6).toFixed(1)+"m":fmt(n/1000)+"k");
+const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+const avc=n=>AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
+const avatar=(n,s)=>`<span class="avatar" style="background:${avc(n)}${s?";width:"+s+"px;height:"+s+"px":""}">${ini(n)}</span>`;
+const stageTag=i=>`<span class="tag" style="background:${SC[i]}1f;color:${SC[i]}">${STAGES[i]}</span>`;
+const tag=(t,c)=>`<span class="tag t-${c}">${t}</span>`;
+const servTag=s=>tag(s,{Passes:"good",Tight:"warn",Short:"crit"}[s]);
 
-// ---------- nav ----------
+// state
+let current="overview",period=3;
 const nav=document.getElementById("nav");
-SECTIONS.forEach(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
+SECTIONS.forEach(([id,label,ic])=>{const b=document.createElement("button");b.innerHTML=I(ic)+label;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b)});
 BROKERS.forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;document.getElementById("brokerF").appendChild(o)});
-let current="overview";
-function show(id){current=id;
-  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{period=+b.dataset.p;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));render()});
+document.getElementById("brokerF").onchange=render;
+const bf=()=>document.getElementById("brokerF").value;
+function data(){return LEADS.filter(l=>l.days<period*30.4&&(bf()==="all"||l.broker===bf()))}
+function weekly(fn){const w=Array(12).fill(0);LEADS.filter(l=>(bf()==="all"||l.broker===bf())&&l.days<84&&fn(l)).forEach(l=>w[11-Math.floor(l.days/7)]++);return w}
+function show(id){current=id;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
-  const s=SECTIONS.find(x=>x[0]===id);document.getElementById("title").textContent=s[1];document.getElementById("subtitle").textContent=s[2];
-  render();}
-function data(){const months=+document.getElementById("period").value,bf=document.getElementById("brokerF").value;
-  return LEADS.filter(l=>l.days<months*30.4&&(bf==="all"||l.broker===bf));}
-document.getElementById("period").onchange=render;document.getElementById("brokerF").onchange=render;
+  const s=SECTIONS.find(x=>x[0]===id);document.getElementById("title").textContent=s[1];document.getElementById("subtitle").textContent=s[3];render()}
 
-function bars(rows,max){return '<div class="bars">'+rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${max?Math.max(2,r[1]/max*100):0}%;background:var(${r[2]||'--s1'})"></div></div><span class="val">${r[3]??fmt(r[1])}</span></div>`).join("")+'</div>'}
-function tag(t){const c={Passes:"good",Tight:"warn",Short:"crit",Synced:"good",Waiting:"warn",Failed:"crit",Connected:"good",Approval:"warn",Retire:"crit"}[t]||"";return `<span class="tag ${c}">${t}</span>`}
+// charts
+function spark(vals,color){const w=200,h=42,mx=Math.max(1,...vals),st=w/(vals.length-1);
+  const pts=vals.map((v,i)=>[i*st,h-4-(v/mx)*(h-10)]);const line=pts.map(p=>p.join(",")).join(" ");const id="g"+Math.random().toString(36).slice(2,7);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${h} ${line} ${w},${h}" fill="url(#${id})"/><polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+function area(series){const W=640,H=240,L=34,B=26,T=10,mx=Math.ceil(Math.max(1,...series.flatMap(s=>s.v))/5)*5,st=(W-L-10)/11;
+  const y=v=>T+(H-T-B)*(1-v/mx);let g="";for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eef1f5"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
+  const lab=Array.from({length:12},(_,i)=>`<text x="${L+i*st}" y="${H-6}" text-anchor="middle">W${i+1}</text>`).join("");
+  const paths=series.map((s,si)=>{const pts=s.v.map((v,i)=>[L+i*st,y(v)]);const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+    return `<defs><linearGradient id="ar${si}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".22"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts[11][0]} ${y(0)} L${L} ${y(0)} Z" fill="url(#ar${si})"/><path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#fff" stroke="${s.c}" stroke-width="2"/>`).join("")}`}).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}${lab}${paths}</svg>`}
+function donut(parts,center,sub){const r=58,c=2*Math.PI*r,tot=parts.reduce((a,p)=>a+p[1],0)||1;let off=0;
+  const segs=parts.map(p=>{const len=p[1]/tot*c;const s=`<circle r="${r}" cx="80" cy="80" fill="none" stroke="${p[2]}" stroke-width="22" stroke-dasharray="${Math.max(0,len-2)} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=len;return s}).join("");
+  return `<svg viewBox="0 0 160 160" width="160" height="160"><circle r="${r}" cx="80" cy="80" fill="none" stroke="#eef1f5" stroke-width="22"/>${segs}<text x="80" y="78" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#0f1a2b">${center}</text><text x="80" y="98" text-anchor="middle">${sub}</text></svg>`}
+function kpi(label,val,delta,dir,icon,c,bg,sp){return `<div class="card kpi"><div class="top">${icBox(icon,c,bg)}<span class="pill ${dir}">${delta}</span></div><div class="l">${label}</div><div class="v">${val}</div>${spark(sp,c)}</div>`}
 
-// ---------- renderers ----------
 const R={
 overview(d){
-  const settled=d.filter(l=>l.stage===7),lodged=d.filter(l=>l.stage>=5),ready=d.filter(l=>l.stage>=4);
-  const spd=d.length?Math.round(d.reduce((a,l)=>a+l.speed,0)/d.length):0;
-  const vol=settled.reduce((a,l)=>a+l.amount,0);
-  const k=[["New leads",fmt(d.length),"+12% on last period","up"],["Avg speed to lead",spd+" min",spd<30?"Under target":"Target 15 min",spd<30?"up":"down"],["Broker ready",fmt(ready.length),"handed to the loan platform",""],["Lodged",fmt(lodged.length),"status from the loan platform",""],["Settled",fmt(settled.length),"loans",""],["Settled volume",money(vol),"+8% on last period","up"]];
+  const settled=d.filter(l=>l.stage===7),lodged=d.filter(l=>l.stage>=5);
+  const spd=d.length?Math.round(d.reduce((a,l)=>a+l.speed,0)/d.length):0,vol=settled.reduce((a,l)=>a+l.amount,0);
+  const wl=weekly(()=>true),wr=weekly(l=>l.stage>=4),ws=weekly(l=>l.stage===7);
   const counts=STAGES.map((s,i)=>d.filter(l=>l.stage>=i).length);
-  const src=SOURCES.map((s,i)=>{const a=d.filter(l=>l.src===i);return [s[0],a.filter(l=>l.stage===7).length,s[1],a.length+" leads, "+a.filter(l=>l.stage===7).length+" settled"]});
-  const alerts=[["crit","7 new leads waiting more than 1 hour for a first call"],["warn","3 fact finds sitting with no documents for 5 days"],["warn","12 fixed rates roll off in the next 60 days"],["good","Handover sync ran 214 times this month, 2 retries, 0 failures"]];
-  return `<div class="grid k6">${k.map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d ${x[3]}">${x[2]}</div></div>`).join("")}</div><div class="sp"></div>
-  <div class="grid c2"><div class="card"><h2>Lead to settlement</h2><div class="hint">How many reach each stage. Stages 6 to 8 come back from the loan platform.</div>
-  <div class="funnel">${STAGES.map((s,i)=>`<div class="step"><span>${s}</span><div><div class="bar" style="width:${counts[0]?Math.max(6,counts[i]/counts[0]*100):0}%;background:var(${i<5?'--s1':'--s3'})">${fmt(counts[i])}</div></div><span class="rate">${i&&counts[i-1]?Math.round(counts[i]/counts[i-1]*100)+"% of previous":""}</span></div>`).join("")}</div></div>
-  <div class="card"><h2>Needs attention</h2><div class="hint">Updated every 15 minutes</div>${alerts.map(a=>`<div class="sys"><span class="dot" style="background:var(--${a[0]==='good'?'good':a[0]})"></span><div>${a[1]}</div></div>`).join("")}
-  <div class="sp"></div><h2>Settlements by source</h2><div class="hint">Which source turns into loans</div>${bars(src,Math.max(1,...src.map(s=>s[1])))}</div></div>`;
+  const src=SOURCES.map((s,i)=>[s[0],d.filter(l=>l.src===i).length,s[1]]);
+  const bro=BROKERS.map(b=>{const s=d.filter(l=>l.broker===b&&l.stage===7);return [b,s.reduce((a,l)=>a+l.amount,0),s.length]}).sort((a,b)=>b[1]-a[1]).filter(b=>b[1]>0).slice(0,5);const bmax=Math.max(1,...bro.map(b=>b[1]));
+  const sel=[[0,4,7]];
+  return `<div class="grid k4">
+   ${kpi("New leads",fmt(d.length),"+12%","up","users","#2f6fed","#e8f0fe",wl)}
+   ${kpi("Avg speed to lead",spd+" min",spd<=30?"On target":"Slow",spd<=30?"up":"down","clock","#ef7d3c","#fdeee4",wl.map(v=>Math.max(1,20-v)))}
+   ${kpi("Loans lodged",fmt(lodged.length),"+9%","up","send","#7b5cf0","#efebfe",wr)}
+   ${kpi("Settled volume",money(vol),"+8%","up","dollar","#12a37a","#e2f6ef",ws.map((v,i)=>v+wl[i]*.15))}
+  </div><div class="sp"></div>
+  <div class="grid c21">
+   <div class="card"><div class="ch"><h2>Leads and broker ready, last 12 weeks</h2><div class="legend"><span><i style="background:#2f6fed"></i>New leads</span><span><i style="background:#12a37a"></i>Broker ready</span></div></div>${area([{v:wl,c:"#2f6fed"},{v:wr,c:"#12a37a"}])}</div>
+   <div class="card"><div class="ch"><h2>Where leads come from</h2><span class="meta">${period===1?"This month":period===3?"This quarter":"This year"}</span></div>
+    <div class="donutwrap">${donut(src,fmt(d.length),"leads")}<div class="dl">${src.map(s=>`<div><i style="background:${s[2]}"></i>${s[0]}<b>${s[1]}</b></div>`).join("")}</div></div></div>
+  </div><div class="sp"></div>
+  <div class="grid c3">
+   <div class="card"><div class="ch"><h2>Lead to settlement</h2><span class="meta">conversion</span></div><div class="funnel">${STAGES.map((s,i)=>`<div class="fs"><span>${s}</span><div class="t"><div class="f" style="width:${counts[0]?Math.max(8,counts[i]/counts[0]*100):0}%;background:${SC[i]}">${counts[i]}</div></div><span class="p">${i&&counts[i-1]?Math.round(counts[i]/counts[i-1]*100)+"%":""}</span></div>`).join("")}</div></div>
+   <div class="card"><div class="ch"><h2>Needs attention</h2><span class="meta">live</span></div>
+    <div class="alert" style="background:var(--redSoft)">${icBox("clock","#e0473f","#fff")}<div><b>7 leads waiting over 1 hour</b><span>No first call yet</span></div></div>
+    <div class="alert" style="background:var(--amberSoft)">${icBox("file","#d99a06","#fff")}<div><b>3 fact finds stuck</b><span>No documents for 5 days</span></div></div>
+    <div class="alert" style="background:var(--blueSoft)">${icBox("calc","#2f6fed","#fff")}<div><b>12 fixed rates rolling off</b><span>Next 60 days</span></div></div>
+    <div class="alert" style="background:var(--greenSoft)">${icBox("check","#12a37a","#fff")}<div><b>Handover healthy</b><span>214 syncs, 0 failures</span></div></div></div>
+   <div class="card"><div class="ch"><h2>Top brokers</h2><span class="meta">settled volume</span></div>${bro.map((b,i)=>`<div class="lb"><span class="rk">${i+1}</span>${avatar(b[0],32)}<div class="nm">${b[0]} <small style="display:inline;margin-left:4px">${b[2]} settled</small><div class="bar"><div style="width:${b[1]/bmax*100}%"></div></div></div><span class="val">${money(b[1])}</span></div>`).join("")}</div>
+  </div>`;
 },
 leads(d){
-  const rows=[...d].sort((a,b)=>a.days-b.days).slice(0,40);
-  return `<div class="card"><h2>Latest enquiries</h2><div class="hint">Captured in GoHighLevel. Servicing check is an indicative Quickli result from the fact find, never an approval.</div>
-  <div style="overflow-x:auto"><table><thead><tr><th>Lead</th><th>Source</th><th>Purpose</th><th class="num">Loan size</th><th>Broker</th><th>Stage</th><th class="num">First call</th><th>Servicing check</th><th>Marketing consent</th></tr></thead><tbody>
-  ${rows.map(l=>`<tr><td><b>${l.name}</b><br><span style="color:var(--ink3);font-size:11.5px">#${l.id}, ${l.days} days ago</span></td><td>${SOURCES[l.src][0]}</td><td>${l.purpose}</td><td class="num">${money(l.amount)}</td><td>${l.broker}</td><td>${STAGES[l.stage]}</td><td class="num">${l.speed} min</td><td>${tag(l.servicing)}</td><td>${l.consent?tag("Synced").replace("Synced","Yes"):'<span class="tag crit">No, service only</span>'}</td></tr>`).join("")}
+  const rows=[...d].sort((a,b)=>a.days-b.days).slice(0,25);
+  const pass=d.filter(l=>l.servicing==="Passes").length,fast=d.filter(l=>l.speed<=15).length;
+  return `<div class="grid c3">
+   ${kpi("New this period",fmt(d.length),"+12%","up","users","#2f6fed","#e8f0fe",weekly(()=>true))}
+   ${kpi("Called within 15 min",d.length?Math.round(fast/d.length*100)+"%":"0%","Target 80%","flat","clock","#ef7d3c","#fdeee4",weekly(l=>l.speed<=15))}
+   ${kpi("Servicing check passes",d.length?Math.round(pass/d.length*100)+"%":"0%","Quickli","flat","calc","#12a37a","#e2f6ef",weekly(l=>l.servicing==="Passes"))}
+  </div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Latest enquiries</h2><span class="meta">Servicing check is indicative only, never an approval</span></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Source</th><th>Purpose</th><th class="num">Loan</th><th>Broker</th><th>Stage</th><th class="num">First call</th><th>Servicing</th><th>Consent</th></tr></thead><tbody>
+  ${rows.map(l=>`<tr><td><div class="who">${avatar(l.name)}<div><b>${l.name}</b><small>${l.days===0?"Today":l.days+"d ago"}</small></div></div></td><td><span style="display:inline-flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:${SOURCES[l.src][1]}"></i>${SOURCES[l.src][0]}</span></td><td>${l.purpose}</td><td class="num"><b>${money(l.amount)}</b></td><td>${l.broker}</td><td>${stageTag(l.stage)}</td><td class="num" style="color:${l.speed<=15?"var(--green)":l.speed>45?"var(--red)":"var(--ink)"}">${l.speed} min</td><td>${servTag(l.servicing)}</td><td>${l.consent?tag("Marketing","good"):tag("Service only","grey")}</td></tr>`).join("")}
   </tbody></table></div></div>`;
 },
 pipeline(d){
-  return `<div class="card"><h2>Pipeline board</h2><div class="hint">First five columns live in GoHighLevel. Lodged, Approved and Settled are read back from the loan platform, so brokers never type it twice.</div>
-  <div class="kanban">${STAGES.map((s,i)=>{const c=d.filter(l=>l.stage===i);return `<div class="col"><h3>${s}<small>${c.length}, ${money(c.reduce((a,l)=>a+l.amount,0))}</small></h3>${c.slice(0,6).map(l=>`<div class="lc"><b>${l.name}</b><div class="m">${money(l.amount)}, ${l.purpose}</div><div class="m">${l.broker}, ${SOURCES[l.src][0]}</div></div>`).join("")}${c.length>6?`<div class="m" style="font-size:11.5px;color:var(--ink3)">and ${c.length-6} more</div>`:""}</div>`}).join("")}</div></div>`;
+  return `<div class="kanban">${STAGES.map((s,i)=>{const c=d.filter(l=>l.stage===i).sort((a,b)=>b.amount-a.amount);return `<div class="col"><h3><i style="width:9px;height:9px;border-radius:50%;background:${SC[i]}"></i>${s}<span class="cnt">${c.length}</span></h3><div class="tot">${money(c.reduce((a,l)=>a+l.amount,0))}${i>=5?" from loan platform":""}</div>${c.slice(0,5).map(l=>`<div class="lc" style="--c:${SC[i]}"><div class="r1">${l.name}<span>${money(l.amount)}</span></div><div class="m"><span>${l.purpose}</span><span>${l.broker}</span></div></div>`).join("")}${c.length>5?`<div class="more">+ ${c.length-5} more</div>`:""}</div>`}).join("")}</div>`;
 },
 brokers(d){
-  const rows=BROKERS.map(b=>{const a=d.filter(l=>l.broker===b),s=a.filter(l=>l.stage===7);return {b,n:a.length,ready:a.filter(l=>l.stage>=4).length,lodged:a.filter(l=>l.stage>=5).length,s:s.length,vol:s.reduce((x,l)=>x+l.amount,0),spd:a.length?Math.round(a.reduce((x,l)=>x+l.speed,0)/a.length):0}});
-  const max=Math.max(1,...rows.map(r=>r.vol));
-  return `<div class="grid c2"><div class="card"><h2>Broker scorecard</h2><div class="hint">Same rules for everyone, from GoHighLevel and the loan platform</div>
-  <table><thead><tr><th>Broker</th><th class="num">Leads</th><th class="num">Avg first call</th><th class="num">Broker ready</th><th class="num">Lodged</th><th class="num">Settled</th><th class="num">Conversion</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><td><b>${r.b}</b></td><td class="num">${r.n}</td><td class="num">${r.spd} min</td><td class="num">${r.ready}</td><td class="num">${r.lodged}</td><td class="num">${r.s}</td><td class="num">${r.n?Math.round(r.s/r.n*100):0}%</td></tr>`).join("")}</tbody></table></div>
-  <div class="card"><h2>Settled volume by broker</h2><div class="hint">Selected period</div>${bars(rows.map(r=>[r.b,r.vol,'--s3',money(r.vol)]),max)}</div></div>`;
+  const rows=BROKERS.map(b=>{const a=d.filter(l=>l.broker===b),s=a.filter(l=>l.stage===7);return{b,n:a.length,lodged:a.filter(l=>l.stage>=5).length,s:s.length,vol:s.reduce((x,l)=>x+l.amount,0),spd:a.length?Math.round(a.reduce((x,l)=>x+l.speed,0)/a.length):0}}).sort((a,b)=>b.vol-a.vol);
+  const mx=Math.max(1,...rows.map(r=>r.vol));
+  return `<div class="grid c3">${rows.slice(0,3).map((r,i)=>`<div class="card"><div class="ch">${avatar(r.b,44)}<span class="pill ${i===0?"up":"flat"}">#${i+1}</span></div><div style="font-weight:700;font-size:16px">${r.b}</div><div class="v" style="font-size:26px;font-weight:800;margin-top:6px">${money(r.vol)}</div><div style="color:var(--ink2);font-size:12.5px">${r.s} settled, ${r.lodged} lodged, ${r.n} leads</div></div>`).join("")}</div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Scorecard</h2><span class="meta">same rules for everyone</span></div><table><thead><tr><th>Broker</th><th class="num">Leads</th><th class="num">First call</th><th class="num">Lodged</th><th class="num">Settled</th><th>Volume</th><th class="num">Conversion</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><div class="who">${avatar(r.b)}<b>${r.b}</b></div></td><td class="num">${r.n}</td><td class="num">${r.spd} min</td><td class="num">${r.lodged}</td><td class="num">${r.s}</td><td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;background:#eef1f5;border-radius:4px;overflow:hidden"><div style="width:${r.vol/mx*100}%;height:100%;background:linear-gradient(90deg,#12a37a,#3cc79b)"></div></div><b style="width:60px;text-align:right">${money(r.vol)}</b></div></td><td class="num">${tag((r.n?Math.round(r.s/r.n*100):0)+"%",r.n&&r.s/r.n>.12?"good":"grey")}</td></tr>`).join("")}</tbody></table></div>`;
 },
 handover(d){
-  const ev=[...d].filter(l=>l.stage>=4).sort((a,b)=>a.days-b.days).slice(0,18);
-  return `<div class="card"><h2>How a lead moves</h2><div class="hint">One direction in, status back out. No screen scraping, approved connections only.</div>
-  <div class="flow"><div class="box">Website, ads, partners<small>forms and lead ads</small></div><span class="arr">&rarr;</span><div class="box">GoHighLevel<small>nurture, fact find, documents</small></div><span class="arr">&rarr;</span><div class="box">Broker ready<small>checkpoint, broker signs off</small></div><span class="arr">&rarr;</span><div class="box">Loan platform<small>Salestrekker, Mercury or BrokerEngine</small></div><span class="arr">&rarr;</span><div class="box">Lender<small>lodged by the broker</small></div></div>
-  <div class="flow"><div class="box">Lodged, approved, settled</div><span class="arr">&rarr;</span><div class="box">Back to GoHighLevel and HQ<small>stops sales messages, starts client care</small></div></div></div><div class="sp"></div>
-  <div class="card"><h2>Handover log</h2><div class="hint">Last 18 events</div><table><thead><tr><th>When</th><th>Lead</th><th>Event</th><th>Checkpoint</th><th>Result</th></tr></thead><tbody>
-  ${ev.map((l,i)=>{const r=i===3?"Waiting":(i===9?"Failed":"Synced");return `<tr><td>${l.days===0?"Today":l.days+" days ago"}</td><td>${l.name}</td><td>${l.stage===4?"Sent to loan platform":"Status back: "+STAGES[l.stage]}</td><td>${l.stage===4?"Fact find complete, credit guide signed, docs in":"From loan platform"}</td><td>${tag(r)}${r==="Failed"?' <span style="font-size:11.5px;color:var(--ink2)">missing mobile, admin alerted</span>':''}</td></tr>`}).join("")}</tbody></table></div>`;
+  const ev=[...d].filter(l=>l.stage>=4).sort((a,b)=>a.days-b.days).slice(0,12);
+  const node=(ic,c,bg,t,s)=>`<div class="node">${icBox(ic,c,bg)}<b>${t}</b><small>${s}</small></div>`,ar=`<div class="arrow">${I("arrow")}</div>`;
+  return `<div class="card"><div class="ch"><h2>How a lead moves</h2><span class="meta">approved connections only</span></div><div class="flow">
+   ${node("globe","#2f6fed","#e8f0fe","Website and ads","Forms, lead ads, partners")}${ar}${node("users","#ef7d3c","#fdeee4","GoHighLevel","Nurture, fact find, docs")}${ar}${node("shield","#7b5cf0","#efebfe","Broker ready","Checkpoint, broker signs off")}${ar}${node("swap","#d4a73c","#fbf3df","Loan platform","Salestrekker or Mercury")}${ar}${node("bank","#12a37a","#e2f6ef","Lender","Lodged by the broker")}
+  </div><div class="note">Lodged, approved and settled flow back into GoHighLevel and HQ: sales messages stop, client care starts.</div></div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Sync log</h2><span class="meta">latest 12</span></div><table><thead><tr><th>Client</th><th>Event</th><th>When</th><th>Result</th></tr></thead><tbody>
+  ${ev.map((l,i)=>{const r=i===3?["Retrying","warn"]:i===8?["Missing mobile","crit"]:["Synced","good"];return `<tr><td><div class="who">${avatar(l.name)}<b>${l.name}</b></div></td><td>${l.stage===4?"Sent to loan platform":"Status back: "+STAGES[l.stage]}</td><td style="color:var(--ink2)">${l.days===0?"Today":l.days+"d ago"}</td><td>${tag(r[0],r[1])}</td></tr>`}).join("")}</tbody></table></div>`;
 },
 import(){
-  const steps=[["Exported from old systems",18420],["Duplicates merged",2310],["Bad emails and numbers removed",640],["Imported to GoHighLevel",15470],["Consent to market confirmed",9880],["Service messages only",5590]];
-  return `<div class="grid c2"><div class="card"><h2>Contact import</h2><div class="hint">Sample run. Contacts without marketing consent get service messages only until they opt in.</div>${bars(steps.map((s,i)=>[s[0],s[1],i===5?'--s2':(i===4?'--s3':'--s1')]),18420)}</div>
-  <div class="card"><h2>Rules we follow</h2><div class="hint">Spam Act and privacy</div>
-  <div class="sys"><span class="dot" style="background:var(--good)"></span><div>Every SMS and email has a working opt out, honoured straight away</div></div>
-  <div class="sys"><span class="dot" style="background:var(--good)"></span><div>Consent source and date kept on every contact</div></div>
-  <div class="sys"><span class="dot" style="background:var(--good)"></span><div>No tax file numbers stored in GoHighLevel</div></div>
-  <div class="sys"><span class="dot" style="background:var(--good)"></span><div>No "pre approval" or approval promises in any message</div></div>
-  <div class="sys"><span class="dot" style="background:var(--warn)"></span><div>Re permission campaign for older contacts, scheduled</div></div></div></div>`;
+  const st=[["Exported",18420,"#97a1b2"],["Duplicates merged",2310,"#ef7d3c"],["Bad data removed",640,"#e0473f"],["Imported",15470,"#2f6fed"],["Marketing consent",9880,"#12a37a"],["Service only",5590,"#d4a73c"]];
+  return `<div class="grid k4">${kpi("Contacts imported","15,470","84%","up","upload","#2f6fed","#e8f0fe",[2,4,7,9,12,14,15,15,15,15,15,15])}${kpi("Duplicates merged","2,310","cleaned","flat","users","#ef7d3c","#fdeee4",[1,3,5,8,10,12,14,15,15,15,15,15])}${kpi("Can be marketed to","9,880","64%","up","check","#12a37a","#e2f6ef",[1,2,4,6,8,9,10,10,10,10,10,10])}${kpi("Service messages only","5,590","no consent","flat","shield","#d4a73c","#fbf3df",[1,2,3,4,5,5,6,6,6,6,6,6])}</div><div class="sp"></div>
+  <div class="grid c11"><div class="card"><div class="ch"><h2>Import run</h2><span class="meta">sample</span></div>${st.map(s=>`<div class="hbar"><span>${s[0]}</span><div class="t"><div class="f" style="width:${s[1]/18420*100}%;background:${s[2]}"></div></div><span class="v">${fmt(s[1])}</span></div>`).join("")}</div>
+  <div class="card"><div class="ch"><h2>Compliance built in</h2></div>${[["Opt out on every SMS and email","check","#12a37a","#e2f6ef"],["Consent source and date on every contact","check","#12a37a","#e2f6ef"],["No tax file numbers in GoHighLevel","shield","#12a37a","#e2f6ef"],["No approval promises in any message","shield","#12a37a","#e2f6ef"],["Re permission campaign for older contacts","clock","#d99a06","#fdf4dc"]].map(x=>`<div class="sys">${icBox(x[1],x[2],x[3])}<div class="tx"><b>${x[0]}</b></div></div>`).join("")}</div></div>`;
 },
 ads(d){
-  const c=[["Meta: first home buyers",4200,1],["Meta: refinance",3100,1],["Google: mortgage broker Sydney",5600,2],["Google: refinance home loan",2700,2],["Website organic",0,0]];
-  const rows=c.map(x=>{const n=Math.round(d.filter(l=>l.src===x[2]).length*(0.3+rnd()*0.5))||1;const s=Math.max(0,Math.round(n*0.12));return [x[0],x[1],n,s]});
-  return `<div class="card"><h2>Campaigns</h2><div class="hint">Spend, leads and settlements per campaign. Cost per settled loan is the number that matters.</div>
-  <table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost per lead</th><th class="num">Settled</th><th class="num">Cost per settled loan</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]?"$"+fmt(r[1]):"n/a"}</td><td class="num">${r[2]}</td><td class="num">${r[1]?"$"+fmt(Math.round(r[1]/r[2])):"n/a"}</td><td class="num">${r[3]}</td><td class="num">${r[1]&&r[3]?"$"+fmt(Math.round(r[1]/r[3])):"n/a"}</td></tr>`).join("")}</tbody></table>
-  <div class="note">Tracking: GA4, Meta pixel and Conversions API, Google Ads conversions, UTM source on every lead.</div></div>`;
+  const c=[["Meta: first home buyers",4200,1,"#ef7d3c"],["Meta: refinance",3100,1,"#ef7d3c"],["Google: mortgage broker Sydney",5600,2,"#12a37a"],["Google: refinance home loan",2700,2,"#12a37a"]];
+  const rows=c.map((x,i)=>{const n=[38,27,44,21][i]*period/3|0||3;return [x[0],x[1]*period/3,n,Math.max(1,Math.round(n*[.1,.14,.12,.16][i])),x[3]]});
+  const spend=rows.reduce((a,r)=>a+r[1],0),leads=rows.reduce((a,r)=>a+r[2],0),set=rows.reduce((a,r)=>a+r[3],0);
+  return `<div class="grid k4">${kpi("Ad spend","$"+fmt(spend),"budget","flat","dollar","#2f6fed","#e8f0fe",[5,6,6,7,7,8,8,8,9,9,9,10])}${kpi("Leads from ads",fmt(leads),"+18%","up","users","#ef7d3c","#fdeee4",[3,4,6,5,7,8,7,9,10,9,11,12])}${kpi("Cost per lead","$"+fmt(spend/leads),"-6%","up","trend","#7b5cf0","#efebfe",[9,9,8,8,8,7,7,7,6,6,6,6])}${kpi("Cost per settled loan","$"+fmt(spend/set),"the number that matters","flat","award","#12a37a","#e2f6ef",[8,7,8,7,6,6,7,6,5,5,5,5])}</div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Campaigns</h2><span class="meta">GA4, Meta pixel and Conversions API, Google Ads</span></div><table><thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Leads</th><th class="num">Cost per lead</th><th class="num">Settled</th><th class="num">Cost per settled loan</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><span style="display:inline-flex;align-items:center;gap:10px"><i style="width:8px;height:8px;border-radius:50%;background:${r[4]}"></i><b>${r[0]}</b></span></td><td class="num">$${fmt(r[1])}</td><td class="num">${r[2]}</td><td class="num">$${fmt(r[1]/r[2])}</td><td class="num">${r[3]}</td><td class="num">${tag("$"+fmt(r[1]/r[3]),r[1]/r[3]<1600?"good":"warn")}</td></tr>`).join("")}</tbody></table></div>`;
 },
 after(){
-  const list=[];for(let i=0;i<14;i++)list.push({n:pick(FIRST)+" "+pick(LAST),t:pick(["Fixed rate rolls off","Annual review due","Rate above market","Equity for upgrade","Settlement anniversary"]),w:Math.floor(rnd()*90),b:pick(BROKERS),a:Math.round((400+rnd()*900))*1000});
+  seed=99;const list=[];for(let i=0;i<10;i++)list.push({n:pick(FIRST)+" "+pick(LAST),t:pick([["Fixed rate rolls off","warn"],["Annual review due","blue"],["Rate above market","crit"],["Equity for upgrade","purple"],["Settlement anniversary","good"]]),w:Math.floor(rnd()*90),b:pick(BROKERS),a:Math.round(400+rnd()*900)*1000});seed=7;
   list.sort((a,b)=>a.w-b.w);
-  return `<div class="grid c3"><div class="card kpi"><div class="l">Fixed rates rolling off, 90 days</div><div class="v">31</div><div class="d">${money(19800000)} in loans</div></div><div class="card kpi"><div class="l">Annual reviews due</div><div class="v">46</div><div class="d">auto booked by SMS</div></div><div class="card kpi"><div class="l">Refinance chances</div><div class="v">18</div><div class="d">rate above market</div></div></div><div class="sp"></div>
-  <div class="card"><h2>Client care queue</h2><div class="hint">Each one starts an automatic message, then a task for the broker</div><table><thead><tr><th>Client</th><th>Reason</th><th class="num">Loan</th><th>Broker</th><th class="num">Due in</th></tr></thead><tbody>
-  ${list.map(x=>`<tr><td>${x.n}</td><td>${x.t}</td><td class="num">${money(x.a)}</td><td>${x.b}</td><td class="num">${x.w} days</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="grid c3">${kpi("Fixed rates rolling off","31","next 90 days","flat","clock","#d99a06","#fdf4dc",[2,3,2,4,3,5,4,3,2,1,1,1])}${kpi("Annual reviews due","46","auto booked by SMS","up","heart","#e0473f","#fde8e7",[3,4,4,5,4,4,5,4,4,3,3,3])}${kpi("Refinance chances","18",money(9400000)+" in loans","up","trend","#12a37a","#e2f6ef",[1,1,2,2,3,3,4,4,5,5,6,6])}</div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Client care queue</h2><span class="meta">automatic message first, then a broker task</span></div><table><thead><tr><th>Client</th><th>Reason</th><th class="num">Loan</th><th>Broker</th><th class="num">Due</th></tr></thead><tbody>
+  ${list.map(x=>`<tr><td><div class="who">${avatar(x.n)}<b>${x.n}</b></div></td><td>${tag(x.t[0],x.t[1])}</td><td class="num"><b>${money(x.a)}</b></td><td>${x.b}</td><td class="num" style="color:${x.w<14?"var(--red)":"var(--ink2)"}">${x.w} days</td></tr>`).join("")}</tbody></table></div>`;
 },
 health(){
-  const s=[["GoHighLevel","Connected","Leads, nurture, fact find, documents, calendars"],["Website forms","Connected","5 forms posting into GoHighLevel, last lead 4 minutes ago"],["Meta lead ads","Connected","2 forms syncing"],["Loan platform (Salestrekker or Mercury)","Approval","API key needs sign off from the platform and the aggregator"],["BrokerEngine","Connected","Zapier app, stage changes and new deals"],["Quickli servicing","Approval","Needs your Quickli account API key"],["Effi","Retire","Seats can be cancelled once fact find and documents run in GoHighLevel"]];
-  return `<div class="card"><h2>Connections</h2><div class="hint">Checked every 15 minutes. An alert goes to admin if anything stops.</div>${s.map(x=>`<div class="sys"><span class="dot" style="background:var(--${x[1]==='Connected'?'good':x[1]==='Approval'?'warn':'crit'})"></span><div style="flex:1"><b>${x[0]}</b> ${tag(x[1])}<div style="color:var(--ink2);font-size:12.5px">${x[2]}</div></div></div>`).join("")}</div>`;
+  const s=[["GoHighLevel","Leads, nurture, fact find, documents, calendars","good","Connected","users"],["Website forms","5 forms, last lead 4 minutes ago","good","Connected","globe"],["Meta lead ads","2 forms syncing","good","Connected","trend"],["BrokerEngine","Zapier app: new deals and stage changes","good","Connected","swap"],["Salestrekker or Mercury","API key needs sign off from the platform and your aggregator","warn","Awaiting approval","bank"],["Quickli servicing","Needs your Quickli API key","warn","Awaiting key","calc"],["Effi","Cancel seats once fact find and documents run in GoHighLevel","crit","To retire","x"]];
+  const col={good:["#12a37a","#e2f6ef"],warn:["#d99a06","#fdf4dc"],crit:["#e0473f","#fde8e7"]};
+  return `<div class="grid c3">${kpi("Connected","4 of 6","live","up","check","#12a37a","#e2f6ef",[3,3,3,4,4,4,4,4,4,4,4,4])}${kpi("Syncs this month","214","0 failures","up","swap","#2f6fed","#e8f0fe",[10,14,16,15,18,20,17,19,21,20,22,22])}${kpi("Checked every","15 min","alerts to admin","flat","pulse","#7b5cf0","#efebfe",[5,5,5,5,5,5,5,5,5,5,5,5])}</div><div class="sp"></div>
+  <div class="card"><div class="ch"><h2>Connections</h2></div>${s.map(x=>`<div class="sys">${icBox(x[4],col[x[2]][0],col[x[2]][1])}<div class="tx"><b>${x[0]}</b><div>${x[1]}</div></div>${tag(x[3],x[2])}</div>`).join("")}</div>`;
 },
 stack(){
-  return `<div class="grid c2"><div class="card"><h2>Your seats</h2><div class="hint">Type your real numbers. Prices are each vendor's published price, checked Dec 2026, before any aggregator discount.</div>
+  return `<div class="grid c11"><div class="card"><div class="ch"><h2>Your team</h2><span class="meta">type your real numbers</span></div>
   <div class="seat"><span>Brokers</span><input type="number" id="nb" min="0" value="10"></div>
   <div class="seat"><span>Support and admin staff</span><input type="number" id="ns" min="0" value="5"></div>
   <div class="seat"><span>Paying for Effi</span><select id="ue"><option value="1">Yes</option><option value="0">No</option></select></div>
   <div class="seat"><span>Paying for Salestrekker direct</span><select id="ust"><option value="0">No, aggregator covers it</option><option value="1">Yes</option></select></div>
   <div class="seat"><span>Paying for BrokerEngine</span><select id="ube"><option value="1">Yes</option><option value="0">No</option></select></div>
-  <div class="note">Effi Professional AUD 180 a broker and AUD 120 a non broker user. Salestrekker Premium AUD 249.99 and Support AUD 99.99 plus GST. BrokerEngine AUD 163.90 a broker and AUD 108.90 a support user. GoHighLevel about USD 297 a month for the whole team, plus SMS and call usage.</div></div>
-  <div class="card"><h2>Monthly software cost</h2><div class="hint">Per seat tools against one flat account</div><div id="stackOut"></div></div></div>`;
+  <div class="note">Published prices, Dec 2026, before any aggregator discount. Effi Professional AUD 180 per broker, AUD 120 per non broker. Salestrekker AUD 249.99 and AUD 99.99 plus GST. BrokerEngine AUD 163.90 and AUD 108.90. GoHighLevel about USD 297 a month for the whole team, plus SMS and call usage.</div></div>
+  <div class="card"><div class="ch"><h2>Monthly software cost</h2><span class="meta">per seat against one flat account</span></div><div id="stackOut"></div></div></div>`;
 }
 };
-function stackCalc(){
-  const nb=+document.getElementById("nb").value||0,ns=+document.getElementById("ns").value||0;
-  const e=+document.getElementById("ue").value?nb*180+ns*120:0, st=+document.getElementById("ust").value?(nb*249.99+ns*99.99)*1.1:0, be=+document.getElementById("ube").value?nb*163.9+ns*108.9:0;
-  const ghl=450, now=e+st+be, keep=st+be;
-  document.getElementById("stackOut").innerHTML=bars([["Effi",e,'--s2'],["Salestrekker",st,'--s5'],["BrokerEngine",be,'--s4'],["GoHighLevel",ghl,'--s3']].map(r=>[r[0],r[1],r[2],"$"+fmt(Math.round(r[1]))]),Math.max(ghl,e,st,be,1))+
-  `<div class="sp"></div><div class="l" style="font-size:12px;color:var(--ink2)">Cancel Effi, keep one loan platform, add GoHighLevel</div><div class="big">${e>ghl?"$"+fmt(Math.round((e-ghl)*12))+" a year saved":"No saving on these numbers"}</div><div class="note">Today: $${fmt(Math.round(now))} a month. After: $${fmt(Math.round(keep+ghl))} a month. GoHighLevel converted at about AUD 450. Lodgement stays in the loan platform your aggregator supports.</div>`;
-}
+function stackCalc(){const nb=+document.getElementById("nb").value||0,ns=+document.getElementById("ns").value||0;
+  const e=+document.getElementById("ue").value?nb*180+ns*120:0,st=+document.getElementById("ust").value?(nb*249.99+ns*99.99)*1.1:0,be=+document.getElementById("ube").value?nb*163.9+ns*108.9:0,ghl=450,mx=Math.max(ghl,e,st,be,1);
+  const rows=[["Effi",e,"#ef7d3c"],["Salestrekker",st,"#7b5cf0"],["BrokerEngine",be,"#d4a73c"],["GoHighLevel",ghl,"#12a37a"]];
+  document.getElementById("stackOut").innerHTML=rows.map(r=>`<div class="hbar"><span>${r[0]}</span><div class="t"><div class="f" style="width:${r[1]/mx*100}%;background:${r[2]}"></div></div><span class="v">$${fmt(r[1])}</span></div>`).join("")+
+  `<div style="margin-top:20px;padding:18px;border-radius:14px;background:var(--greenSoft)"><div style="font-size:13px;color:var(--ink2)">Cancel Effi, keep one loan platform, add GoHighLevel</div><div class="big">${e>ghl?"$"+fmt((e-ghl)*12)+" a year":"No saving on these numbers"}</div><div style="font-size:12.5px;color:var(--ink2)">Today $${fmt(e+st+be)} a month, after $${fmt(st+be+ghl)} a month</div></div><div class="note">Lodgement stays in the loan platform your aggregator supports.</div>`}
 function render(){const el=document.getElementById("s-"+current);el.innerHTML=R[current](data());
-  if(current==="stack"){["nb","ns","ue","ust","ube"].forEach(i=>document.getElementById(i).oninput=stackCalc);stackCalc();}}
+  if(current==="stack"){["nb","ns","ue","ust","ube"].forEach(i=>document.getElementById(i).oninput=stackCalc);stackCalc()}}
 show("overview");
 </script>
 </body>
