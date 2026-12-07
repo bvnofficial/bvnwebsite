@@ -506,16 +506,15 @@ textarea.inp{resize:vertical;line-height:1.5}
     </div>
     <div class="grid2" style="margin-top:16px">
       <div class="card">
-        <h2>This week, per person</h2>
-        <div class="sub">Calls, conversations, meetings and quotes. Reviewed in the weekly pipeline meeting.</div>
-        <div style="overflow-x:auto"><table>
-          <thead><tr><th>Person</th><th class="n">Calls</th><th class="n">Conversations</th><th class="n">Meetings</th><th class="n">Quotes sent</th><th class="n hide-s">Won</th></tr></thead>
-          <tbody>
-            <tr><td><span class="row" style="gap:7px"><span class="av" style="background:#066AAB">D</span>Darnell</span></td><td class="n">96</td><td class="n">21</td><td class="n">5</td><td class="n">6</td><td class="n hide-s">3</td></tr>
-            <tr><td><span class="row" style="gap:7px"><span class="av" style="background:#7A5BC7">R</span>Renee</span></td><td class="n">38</td><td class="n">14</td><td class="n">2</td><td class="n">1</td><td class="n hide-s">2</td></tr>
-            <tr><td><span class="row" style="gap:7px"><span class="av" style="background:#E9A21B">L</span>Lee</span></td><td class="n">12</td><td class="n">9</td><td class="n">1</td><td class="n">7</td><td class="n hide-s">1</td></tr>
-          </tbody>
+        <div class="row" style="justify-content:space-between">
+          <div><h2>Your weekly scorecard, filled in for you</h2><div class="sub" style="margin-bottom:0">Your iSafe Dashboard keeps scoring the week. The CRM works out these numbers from what the team actually did, so nobody has to count and type them in.</div></div>
+          <button class="btn sm" id="pushScore">Send to scorecard</button>
+        </div>
+        <div style="overflow-x:auto;margin-top:12px"><table>
+          <thead><tr><th>Measure</th><th class="hide-s">Owner</th><th class="n">This week</th><th class="hide-s">Worked out from</th></tr></thead>
+          <tbody id="scoreFeed"></tbody>
         </table></div>
+        <div style="font-size:12px;color:var(--soft);margin-top:10px">Click a number to see the clients behind it. Sent every Monday at 7am, either straight into your dashboard or as an email to Renee, whichever your dashboard can take.</div>
       </div>
       <div class="card">
         <h2>Leads by source</h2>
@@ -700,6 +699,17 @@ const onShow={
   $('#funnel').innerHTML=f.map(r=>`<div class="fr"><span>${r[0]}</span><span class="fb"><i style="width:0" data-w="${r[2]}"></i></span><span class="pc">${r[1]} · ${r[2]}%</span></div>`).join('');
   setTimeout(()=>$$('#funnel i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
   bars('#seg',[['Strata',71,'#69BF4A'],['Education',64,'#69BF4A'],['Facility manager',58,'#69BF4A'],['Government',43,'#066AAB'],['Builder',52,'#E9A21B'],['Roofer',47,'#E9A21B']],100,'%');
+  const SF=[['Recerts due in 30 days booked','R','92%','GoHighLevel renewal tasks','s-ghl',['Lakeside Aged Care','Ridgeway Apartments SP 4410','Bayview Primary School']],
+   ['Recert retention (12 months)','R','96%','GoHighLevel renewals, won and lost','s-ghl',['Parkview Strata','Oakridge Retirement Village']],
+   ['Enquiries answered within 24 hours','D','100%','GoHighLevel speed to lead timer','s-ghl',['Westbrook Strata Mgmt','Hillview Public School']],
+   ['Recerts booked','R','14','GoHighLevel renewal tasks marked done','s-ghl',['Southgate Logistics DC','Bayview Primary School']],
+   ['Overdue recerts left','R','2','GoHighLevel open renewal tasks','s-ghl',['Lakeside Aged Care','Ridgeway Apartments SP 4410']],
+   ['New compliance clients','D','4','GoHighLevel deals won','s-ghl',['Northgate Shopping Centre','Greenway Strata SP 4471']],
+   ['Debtors over 30 days','R','11%','Xero','s-xer',['Kingsford Medical Hub']],
+   ['Jobs invoiced the same week','R','88%','Xero, matched to won deals','s-xer',['Northgate Shopping Centre']]];
+  $('#scoreFeed').innerHTML=SF.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td class="hide-s"><span class="row" style="gap:6px">${av(r[1])}${OWN[r[1]]}</span></td><td class="n"><span class="lnk" data-sf="${i}">${r[2]}</span></td><td class="hide-s"><span class="src ${r[4]}" style="margin:0">${r[3]}</span></td></tr>`).join('');
+  $('#scoreFeed').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;const r=SF[+b.dataset.sf];modalOpen(`<div style="font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.05em">${r[3]}</div><h2 style="margin:4px 0 12px">${r[0]}: ${r[2]}</h2><div class="sub">Some of the clients behind this number. Click one to open the record.</div>${r[5].map(n=>`<div class="task" data-client="${n}" style="cursor:pointer">${av(CL[n].o)}<div class="tx"><b>${n}</b><small>${CL[n].contact.name} · ${statusOf(CL[n])}</small></div></div>`).join('')}`);$$('#mbox [data-client]').forEach(el=>el.onclick=()=>{modalClose();openClient(el.dataset.client)})};
+  $('#pushScore').onclick=()=>toast('This week\'s numbers sent to the iSafe Dashboard scorecard. Next send: Monday 7am.');
   bars('#src',[['Firmable outreach',24,'#066AAB'],['Phone',17,'#69BF4A'],['Referral',12,'#7A5BC7'],['Repeat client',9,'#E9A21B'],['Website form',6,'#9AA2A9'],['Email',3,'#C9CED3']],24);
  },
  tgt(){drawTargets()}
