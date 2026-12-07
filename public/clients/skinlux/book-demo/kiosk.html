@@ -334,7 +334,7 @@
   function tapToPay(pay) {
     var v = document.createElement("div"); v.className = "tapv";
     v.innerHTML = '<div class="tapbox"><div class="tapwave"><i></i><i></i><i></i><svg viewBox="0 0 64 64" width="64" height="64"><path d="M22 18c6 6 6 22 0 28M32 12c9 9 9 31 0 40M42 6c12 12 12 40 0 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>' +
-      '<h3>Hold your card or phone here</h3><p>$' + pay.amount + ' deposit &middot; ' + esc(pay.item) + '</p><small>By paying you agree to our refund and cancellation policy: with 24 hours' notice the deposit is refunded less a 10% service charge.</small>' +
+      '<h3>Hold your card or phone here</h3><p>$' + pay.amount + ' deposit &middot; ' + esc(pay.item) + '</p><small>By paying you agree to our refund and cancellation policy: the deposit is non refundable and moves with you if you change your time with 24 hours' notice.</small>' +
       '<button class="big" id="tapNow">Tap (demo)</button><button class="big ghost" id="tapCancel">Pay at the desk instead</button></div>';
     document.body.appendChild(v);
     function close() { if (v.parentNode) v.parentNode.removeChild(v); }

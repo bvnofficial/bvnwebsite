@@ -413,7 +413,7 @@
     $("main").innerHTML = '<div class="pane"><h2>Lock in your spot</h2><p class="muted">A $' + done.deposit + " deposit secures " + ampm(done.start) + " on " + niceD(done.date) + ". It comes off the cost of your treatment. Move it free with 24 hours' notice.</p>" +
       '<div class="hold"><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#efe7df" stroke-width="4"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="#2b2420" stroke-width="4" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg><div><span class="muted">We\'re holding this time for you</span><br><b id="clk">15:00</b></div></div>' +
       '<div class="note">Demo: no card details are taken here. In the real system this is a secure card payment.</div>' +
-      '<label class="pol"><input type="checkbox" id="pol"> <span>I agree to the <a href="../policies/refund.html" target="_blank" rel="noopener">refund and cancellation policy</a> and the <a href="../policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>. Cancelling with 24 hours' notice refunds the deposit less a 10% service charge; later than that, the deposit is kept.</span></label>' +
+      '<label class="pol"><input type="checkbox" id="pol"> <span>I agree to the <a href="../policies/refund.html" target="_blank" rel="noopener">refund and cancellation policy</a> and the <a href="../policies/privacy.html" target="_blank" rel="noopener">privacy policy</a>. The deposit is non refundable. Move with 24 hours' notice and it carries over; later than that, it's kept.</span></label>' +
       '<label class="pol" style="display:block"><span>Referral code (optional)</span><input id="rc" placeholder="e.g. AMELIA50" style="display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;text-transform:uppercase"></label>' +
       '<p class="err" id="er"></p><button class="go" id="pay" disabled>Pay $' + done.deposit + ' deposit (demo)</button><button class="back" id="later">I\'ll pay later</button></div>';
     clearInterval(holdT);
@@ -457,7 +457,7 @@
     };
     $("map").onclick = function () { window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Skinlux " + ADDR[done.clinic]), "_blank", "noopener"); };
     $("cx").onclick = function () {
-      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " With 24 hours' notice the deposit is refunded less a 10% service charge." : ""))) return;
+      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " With the deposit is non refundable." : ""))) return;
       api("POST", "/api/skinlux-demo-book", { action: "cancel", ref: done.ref, phone: me.phone }).then(function (d) { if (d.ok) $("main").innerHTML = '<div class="pane"><h2>Cancelled</h2><p class="muted">Booking ' + esc(done.ref) + " is cancelled. Hope to see you soon.</p></div>"; else alert(d.error); });
     };
     $("again").onclick = function () { done = null; b = { clinic: b.clinic, svc: null, staff: "", date: "", time: "", pick: "" }; plan = null; go(1); };
