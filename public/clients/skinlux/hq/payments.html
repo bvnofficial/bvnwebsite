@@ -41,7 +41,7 @@
 
   <section id="t-pay">
     <div class="kpis sec" id="kpis"></div>
-    <div class="card sec"><h2>Every payment</h2><p class="sub">Online deposits, tablet taps, desk card and cash in one list. Tap Refund on any line: HQ works out the 10% service charge for you, per the <a class="rlink" href="../policies/refund.html" target="_blank" rel="noopener">refund policy</a>.</p>
+    <div class="card sec"><h2>Every payment</h2><p class="sub">Online deposits, tablet taps, desk card and cash in one list. Skinlux has a no refund policy. Tap Refund only for a faulty product or service, or a goodwill refund you approve, per the <a class="rlink" href="../policies/refund.html" target="_blank" rel="noopener">refund policy</a>.</p>
       <input id="q" type="search" placeholder="Search a client, treatment or reference">
       <div class="scroll sec"><table id="tbl"></table></div>
       <div id="rbox"></div>
@@ -65,7 +65,7 @@
           <li><b>At the desk:</b> the tablet becomes the card reader (Stripe Tap to Pay). The client taps their card or phone, no extra machine.</li>
           <li><b>Cash:</b> the team records it here so the takings report adds up.</li>
           <li><b>Every payment</b> lands in GoHighLevel on the client and shows here and in the client's history.</li>
-          <li><b>Refunds</b> are done from HQ: pick the payment, HQ shows the 10% charge and what goes back, one tap sends it back to the card.</li>
+          <li><b>Refunds</b> are done from HQ: pick the payment, only for a faulty product or service (consumer law) or a goodwill refund the owner approves. Change of mind and cancellations aren't refunded.</li>
           <li><b>Money</b> lands in the Skinlux bank account from Stripe, usually two business days later.</li>
         </ol>
         <p class="sub">The internet drops? Turn on a phone's hotspot for the tablet, or take cash and record it here once you're back online.</p>
@@ -125,7 +125,7 @@
   function draw() {
     var r = D.report, q = ($("q").value || "").toLowerCase();
     $("kpis").innerHTML = kpi("Taken", m2(r.gross), r.count + " payments, last " + days + " days") + kpi("Refunded", m2(r.refunds), "Back to cards") +
-      kpi("Service charge kept", m2(r.feesKept), "10% on change of mind refunds") + kpi("Net", m2(r.net), "GST inside: " + m2(r.gst));
+      kpi("Refund policy", "No refunds", "Only faulty products or services, or owner goodwill") + kpi("Net", m2(r.net), "GST inside: " + m2(r.gst));
     var list = mine().filter(function (p) { return !q || (p.client + " " + p.item + " " + p.ref + " " + p.phone).toLowerCase().indexOf(q) > -1; });
     $("tbl").innerHTML = "<tr><th>When</th><th>Client</th><th>For</th><th>How</th><th>Amount</th><th></th></tr>" + (list.length ? list.map(function (p) {
       var left = p.kind === "refund" ? 0 : p.amount - (p.refunded || 0);
@@ -152,11 +152,11 @@
     var left = Math.round((p.amount - (p.refunded || 0)) * 100) / 100;
     $("rbox").innerHTML = '<div class="refund"><h2>Refund ' + esc(p.client) + "</h2><p class=\"sub\">" + esc(p.item) + ", " + m2(p.amount) + " by " + esc(p.method) + ". " + m2(left) + " can still be refunded.</p>" +
       '<label>How much to refund ($)</label><input id="rAmt" type="number" step="0.5" value="' + left + '">' +
-      '<label>Why</label><select id="rWhy"><option value="cancel">Cancelled with 24 hours\' notice (10% kept)</option><option value="mind">Change of mind on a product (10% kept)</option><option value="legal">Faulty product or service problem (full refund, consumer law)</option><option value="goodwill">Goodwill, owner approved (full refund)</option></select>' +
-      '<div class="sum" id="rSum"></div><div class="row" style="gap:8px"><button class="btn" id="rGo">Refund to card (demo)</button><button class="btn ghost" id="rNo">Close</button></div><p class="err" id="rErr"></p></div>';
+      '<label>Why</label><select id="rWhy"><option value="legal">Faulty product or service problem (full refund, consumer law)</option><option value="goodwill">Goodwill, owner approved (full refund)</option></select>' +
+      '<p class="sub" style="margin:8px 0 0">No refunds for change of mind, cancelling or no shows. The deposit stays.</p><div class="sum" id="rSum"></div><div class="row" style="gap:8px"><button class="btn" id="rGo">Refund to card (demo)</button><button class="btn ghost" id="rNo">Close</button></div><p class="err" id="rErr"></p></div>';
     function quote() {
       var legal = ["legal", "goodwill"].indexOf($("rWhy").value) > -1, a = Math.min(left, Math.max(0, parseFloat($("rAmt").value) || 0)), fee = legal ? 0 : Math.round(a * 10) / 100;
-      $("rSum").innerHTML = "<span>Refund amount</span><b>" + m2(a) + "</b><span>Service charge kept" + (legal ? " (none, full refund)" : " (10%)") + "</span><b>" + m2(fee) + '</b><span class="big">Back to the client\'s card</span><b class="big">' + m2(a - fee) + "</b>";
+      $("rSum").innerHTML = "<span>Refund amount</span><b>" + m2(a) + '</b><span class="big">Back to the client\'s card</span><b class="big">' + m2(a - fee) + "</b>";
     }
     $("rAmt").oninput = quote; $("rWhy").onchange = quote; quote();
     $("rNo").onclick = function () { open = null; $("rbox").innerHTML = ""; };

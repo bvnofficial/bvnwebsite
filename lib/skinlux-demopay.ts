@@ -1,7 +1,7 @@
 // Skinlux payments and referrals, a DEMO for the booking platform pitch
 // (meeting with Jellie, 2 Dec 2026). Shows how Stripe payments would work
 // without Timely: online deposits with the refund policy tick box, tap to pay
-// on the reception tablet, cash, refunds with the 10% service charge worked out
+// on the reception tablet, cash, refunds only where the law requires one or the owner approves (no refund policy)
 // for the team, a GST and takings report, and the referral program with points.
 //
 // Nothing here charges a card or texts anyone. Data lives in the private
@@ -9,7 +9,7 @@
 import { readDoc, writeDoc } from "@/lib/skinlux-store";
 
 const DOC = "demopay";
-export const FEE_RATE = 0.1; // refund service charge, from the refund policy
+export const FEE_RATE = 0; // no refund policy (7 Dec 2026): no change of mind refunds, so nothing is kept
 export const POINTS_PER_REFERRAL = 500; // 500 points = $50 off
 export const POINT_VALUE = 0.1; // dollars per point
 
@@ -53,11 +53,11 @@ function seed(): PState {
   const payments: Payment[] = S.map(([ago, clinic, client, phone, item, kind, method, amount]) => ({
     id: rid(), at: now - ago * d, clinic, client, phone, item, kind, method, amount, fee: 0, policy: kind === "deposit" || method === "Online card", ref: ref(), by: "Sample", sample: true,
   }));
-  // one sample refund, 10% kept
+  // one sample refund: a consumer law refund, in full
   const r = payments[9];
   payments.push({ id: rid(), at: now - 4.5 * d, clinic: r.clinic, client: r.client, phone: r.phone, item: "Refund: " + r.item, kind: "refund", method: r.method,
-    amount: -r2(r.amount * (1 - FEE_RATE)), fee: r2(r.amount * FEE_RATE), policy: true, ref: ref(), refundOf: r.id, by: "Sample", sample: true, note: "Cancelled with more than 24 hours' notice" });
-  r.refunded = r2(r.amount * (1 - FEE_RATE));
+    amount: -r.amount, fee: 0, policy: true, ref: ref(), refundOf: r.id, by: "Sample", sample: true, note: "Consumer law refund: product faulty" });
+  r.refunded = r.amount;
   const referrals: Referral[] = [
     { code: "AMELIA50", name: "Sample: Amelia Hart", phone: "0400 000 101", at: now - 20 * d, points: 1000, sample: true,
       friends: [{ name: "Sample: Jess Kerr", at: now - 12 * d, status: "visited" }, { name: "Sample: Lily Shaw", at: now - 6 * d, status: "visited" }, { name: "Sample: Zoe Park", at: now - 1 * d, status: "booked" }] },
@@ -108,22 +108,23 @@ export function take(input: { clinic: string; client: string; phone?: string; it
   });
 }
 
-/** Works out a refund: 10% kept on a change of mind, nothing kept when the law gives a refund. */
+/** Works out a refund. Skinlux has a no refund policy, so refunds are only for consumer law or owner goodwill, always in full. */
 export function refundQuote(p: Payment, amount: number | null, legal: boolean) {
   const left = r2(p.amount - (p.refunded || 0));
   const base = Math.min(left, amount && amount > 0 ? r2(amount) : left);
-  const fee = legal ? 0 : r2(base * FEE_RATE);
+  const fee = legal ? 0 : r2(base * FEE_RATE); // FEE_RATE is 0; refund() refuses anything that isn't legal or goodwill
   return { left, base, fee, back: r2(base - fee) };
 }
 export function refund(id: string, opts: { amount?: number; legal?: boolean; reason?: string; by?: string }): Promise<Payment> {
   return mutatePay((s) => {
     const p = s.payments.find((x) => x.id === id);
     if (!p || p.kind === "refund") throw new PayErr("That payment isn't there");
+    if (!opts.legal) throw new PayErr("No refunds for change of mind or cancelling. Refund only for a faulty product or service, or a goodwill refund the owner approved.");
     const q = refundQuote(p, opts.amount ?? null, !!opts.legal);
     if (q.left <= 0) throw new PayErr("Already refunded in full");
     const r: Payment = { id: rid(), at: Date.now(), clinic: p.clinic, client: p.client, phone: p.phone, item: "Refund: " + p.item, kind: "refund", method: p.method,
       amount: -q.back, fee: q.fee, policy: p.policy, ref: ref(), refundOf: p.id, by: cut(opts.by, 30) || "HQ",
-      note: (opts.legal ? "Consumer law refund, no service charge. " : "10% service charge kept. ") + cut(opts.reason, 160) };
+      note: cut(opts.reason, 160) };
     p.refunded = r2((p.refunded || 0) + q.base);
     s.payments.push(r);
     return r;
