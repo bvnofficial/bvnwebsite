@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duane's assistant | Keighran Legal + Advisory</title>
+<link rel="icon" href="keighran-k.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 5h14v15H5z M5 10h14 M9 3v4 M15 3v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4 M6 4h11l-2 4 2 4H6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14c2 .7 3 2.7 3 6"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z M12 13l8-9"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7 M20 4v4h-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <img src="keighran-k.png" alt="">
+    <div><b>Keighran Legal + Advisory</b><span>Duane's assistant</span></div>
+  </div>
+  <span class="pill" id="mode" hidden>Sample data</span>
+  <div class="grow"></div>
+  <span class="updated" id="updated"></span>
+  <button class="ghost" id="reload" title="Load the latest"><svg><use href="#i-refresh"/></svg>Refresh</button>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hello">
+      <div class="date" id="today"></div>
+      <h1 id="hello">Good morning</h1>
+      <p id="heroLine">Getting your day ready...</p>
+    </div>
+    <div class="kpis">
+      <a class="kpi" href="#emails"><svg><use href="#i-mail"/></svg><b id="kMail">0</b><span>emails need you</span></a>
+      <a class="kpi" href="#calendarCard"><svg><use href="#i-cal"/></svg><b id="kMeet">0</b><span>meetings today</span></a>
+      <a class="kpi" href="#tasks"><svg><use href="#i-check"/></svg><b id="kTasks">0</b><span>tasks to approve</span></a>
+      <a class="kpi" href="#enquiriesCard"><svg><use href="#i-funnel"/></svg><b id="kFollow">0</b><span>follow ups due</span></a>
+      <a class="kpi" href="#keyDatesCard"><svg><use href="#i-flag"/></svg><b id="kDates">0</b><span>key dates this week</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    <section class="card brief">
+      <div class="card-h"><span class="ico ochre"><svg><use href="#i-sun"/></svg></span>
+        <h2>Morning summary</h2><span class="grow"></span>
+        <span class="small muted" id="briefTime"></span>
+        <button class="icon-btn" id="briefListen" title="Read it to me"><svg><use href="#i-speaker"/></svg></button>
+        <button class="small" id="briefRefresh">Update</button></div>
+      <div id="brief" class="brief-text"><div class="empty">Loading...</div></div>
+    </section>
+
+    <div class="two">
+      <section class="card" id="calendarCard">
+        <div class="card-h"><span class="ico"><svg><use href="#i-cal"/></svg></span><h2>Calendar</h2><span class="grow"></span>
+          <span class="seg"><button data-view="day" class="on">Today</button><button data-view="week">Week</button></span></div>
+        <div id="calendar"></div>
+        <p class="note">Dashed entries are held from your emails or by your assistant, tentative with nobody invited.</p>
+      </section>
+
+      <section class="card" id="keyDatesCard">
+        <div class="card-h"><span class="ico"><svg><use href="#i-flag"/></svg></span><h2>Key dates</h2><span class="grow"></span>
+          <span class="small muted">next 14 days</span></div>
+        <ul class="dates" id="keyDates"></ul>
+      </section>
+    </div>
+
+    <section class="card" id="emails">
+      <div class="card-h"><span class="ico"><svg><use href="#i-mail"/></svg></span><h2>Emails</h2><span class="grow"></span>
+        <span class="small muted">last 48 hours</span></div>
+      <div class="chips" id="mailStats"></div>
+      <ul class="mail" id="needsReply"></ul>
+      <details><summary>For your information</summary><ul class="mail" id="forInfo"></ul></details>
+      <details><summary>Moved to the Not client mail folder</summary><ul class="mail" id="moved"></ul></details>
+      <p class="note">Replies wait in your Outlook Drafts, marked "Assistant draft". Nothing is sent until you send it.</p>
+    </section>
+
+    <section class="card" id="tasks">
+      <div class="card-h"><span class="ico"><svg><use href="#i-users"/></svg></span><h2>Tasks you've given out</h2></div>
+      <div class="sub-h">To approve <span class="count" id="approveCount">0</span></div>
+      <ul class="approve" id="toApprove"></ul>
+      <div class="people" id="openTasks"></div>
+      <details><summary>Add a task</summary>
+        <form class="row add" id="addTask">
+          <input type="text" name="task" placeholder="What needs doing" required>
+          <select name="assignee_email" id="addAssignee"></select>
+          <input type="date" name="due">
+          <button class="primary" type="submit">Add</button>
+        </form>
+      </details>
+      <details><summary>Done recently</summary><ul class="mail" id="doneTasks"></ul></details>
+    </section>
+
+    <section class="card" id="enquiriesCard">
+      <div class="card-h"><span class="ico"><svg><use href="#i-funnel"/></svg></span><h2>Enquiries</h2><span class="grow"></span>
+        <a class="btn small" id="enqLink" href="#" target="_blank" rel="noopener" hidden>Open in GoHighLevel</a></div>
+      <div id="enquiries"><div class="empty">Loading...</div></div>
+      <p class="note">Read only. Follow ups go to Cindy or Caitlin, never to you. Days are working days in the current stage.</p>
+    </section>
+  </main>
+
+  <aside class="chat" id="chat" aria-label="Talk to your assistant">
+    <div class="chat-h">
+      <span class="avatar"><svg><use href="#i-spark"/></svg></span>
+      <div><b>Your assistant</b><span id="chatStatus">Type, or press the mic and talk</span></div>
+      <span class="grow"></span>
+      <button class="icon-btn light" id="speakToggle" title="Read replies aloud" aria-pressed="false"><svg><use href="#i-speaker"/></svg></button>
+      <button class="icon-btn light close" id="chatClose" title="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="suggest" id="suggest">
+      <button>What's on today?</button>
+      <button>Who needs a reply?</button>
+      <button>How are enquiries looking?</button>
+      <button>What's Caitlin working on?</button>
+      <button>Ask Caitlin to send the capability statement to Westgate by Friday</button>
+      <button>What notice period do we usually see for terminating an HMA?</button>
+    </div>
+    <form class="composer" id="chatForm">
+      <button type="button" class="mic" id="mic" title="Talk"><svg><use href="#i-mic"/></svg></button>
+      <textarea id="chatInput" rows="1" placeholder="Ask about your day, emails, tasks, enquiries or the firm's documents"></textarea>
+      <button type="submit" class="send" title="Send"><svg><use href="#i-send"/></svg></button>
+    </form>
+    <div class="chat-foot">It can save drafts, hold tentative time and add tasks. It never sends, deletes or invites.</div>
+  </aside>
+</div>
+
+<button class="chat-fab" id="chatOpen" title="Talk to your assistant"><svg><use href="#i-chat"/></svg><span>Talk to me</span></button>
+<div class="toast" id="toast"></div>
+<script src="demo-data.js"></script>
+<script src="demo-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

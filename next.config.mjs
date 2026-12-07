@@ -17,6 +17,7 @@ const nextConfig = {
       { source: "/clients/skinlux", destination: "/clients/skinlux/index.html", permanent: false },
       // Keighran Legal and Legend Lending app suite demos (sample data, relative links).
       { source: "/clients/keighran-legal", destination: "/clients/keighran-legal/index.html", permanent: false },
+      { source: "/clients/keighran-legal/duane-assistant", destination: "/clients/keighran-legal/duane-assistant/index.html", permanent: false },
       { source: "/clients/legend-lending", destination: "/clients/legend-lending/index.html", permanent: false },
       // Rogalski Lawyers "Claim Command" demo (sample data).
       { source: "/clients/rogalski-lawyers", destination: "/clients/rogalski-lawyers/index.html", permanent: false },
