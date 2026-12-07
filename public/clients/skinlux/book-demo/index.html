@@ -457,7 +457,7 @@
     };
     $("map").onclick = function () { window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Skinlux " + ADDR[done.clinic]), "_blank", "noopener"); };
     $("cx").onclick = function () {
-      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " With the deposit is non refundable." : ""))) return;
+      if (!confirm("Cancel your booking?" + (done.paid && done.deposit ? " The deposit is non refundable." : ""))) return;
       api("POST", "/api/skinlux-demo-book", { action: "cancel", ref: done.ref, phone: me.phone }).then(function (d) { if (d.ok) $("main").innerHTML = '<div class="pane"><h2>Cancelled</h2><p class="muted">Booking ' + esc(done.ref) + " is cancelled. Hope to see you soon.</p></div>"; else alert(d.error); });
     };
     $("again").onclick = function () { done = null; b = { clinic: b.clinic, svc: null, staff: "", date: "", time: "", pick: "" }; plan = null; go(1); };
