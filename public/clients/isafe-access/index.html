@@ -157,7 +157,93 @@ th.n{text-align:right}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--char);color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;transition:all .3s;z-index:60;max-width:90%}
 .toast.on{opacity:1;transform:translateX(-50%)}
 footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font-size:12px}
+/* client record */
+[data-client]{cursor:pointer}
+.bc[data-client]:hover{border-color:var(--green);box-shadow:0 2px 10px rgba(36,39,42,.1)}
+tr[data-client]:hover td{background:var(--bg)}
+.task .tx[data-client]:hover b,.cname:hover{color:var(--blue)}
+.lnk{color:var(--blue);font-weight:600;cursor:pointer;border-bottom:1px dotted currentColor}
+.lnk:hover{color:var(--green-deep)}
+.ovl{position:fixed;inset:0;background:rgba(20,22,24,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.ovl.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:45;transform:translateX(104%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:-12px 0 34px rgba(0,0,0,.18)}
+.drawer.on{transform:none}
+.dh{background:var(--char-3);color:#fff;padding:16px 18px 14px}
+.dh small{color:#AEB4BA;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.dh h2{font-size:21px;margin:2px 0 3px}
+.dh .dm{color:#C9CED3;font-size:13px}
+.dh .x{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 4px}
+.dh select{border-radius:9px;border:1px solid #3A3F44;background:#2E3236;color:#fff;padding:6px 8px;font-size:12px;font-family:inherit}
+.dtabs{display:flex;gap:2px;background:var(--char);padding:0 12px;overflow-x:auto;flex:none}
+.dtabs button{background:none;border:0;color:#AEB4BA;font-weight:600;font-size:13px;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.dtabs button.on{color:#fff;border-bottom-color:var(--green)}
+.db{flex:1;overflow:auto;padding:16px 18px 30px}
+.db .card{padding:14px 16px;margin-bottom:12px}
+.db .card h2{font-size:15px}
+.db .kv span:last-child{word-break:break-word}
+.doc{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc:last-child{border-bottom:0}
+.doc .ic{width:40px;height:46px;border-radius:7px;background:var(--blue-pale);color:var(--blue);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+.doc .ic.x{background:var(--green-pale);color:var(--green-deep)}
+.doc .ic.z{background:var(--violet-pale);color:var(--violet)}
+.doc .tx{flex:1;min-width:0}
+.doc .tx small{display:block;color:var(--soft);font-size:12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.tl li:last-child{border-bottom:0}
+.tl li .t{color:var(--soft);font-size:12px;min-width:92px;padding-top:1px}
+.inp{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+textarea.inp{resize:vertical;line-height:1.5}
+.mbox.wide{max-width:780px;max-height:88vh;overflow:auto}
+.docp{border:1px solid var(--line);border-radius:10px;padding:18px;font-size:12.5px;background:#fff}
+.docp h3{font-size:16px}
+.docp th,.docp td{padding:6px 8px}
+.docp .ft{margin-top:14px;font-size:11px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.stamp{display:inline-block;border:3px solid var(--green-deep);color:var(--green-deep);font-weight:800;padding:2px 12px;border-radius:6px;transform:rotate(-7deg);font-family:var(--display);font-size:18px}
+/* messages */
+.inbox{display:grid;grid-template-columns:330px 1fr;height:640px}
+.ilist{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ilist .hd{padding:14px 14px 4px}
+.convs{overflow:auto;flex:1}
+.conv{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px}
+.conv:hover{background:var(--bg)}
+.conv.on{background:var(--green-pale)}
+.conv .tx{flex:1;min-width:0}
+.conv .tx b{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.conv .tx b span{font-weight:500;color:var(--soft);font-size:11px;white-space:nowrap}
+.conv .tx small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.un .tx small{color:var(--ink);font-weight:600}
+.ch{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
+.ch-SMS{background:var(--green-pale);color:var(--green-deep)}.ch-Email{background:var(--blue-pale);color:var(--blue)}.ch-Call{background:var(--amber-pale);color:#9A6508}.ch-Webchat{background:var(--violet-pale);color:var(--violet)}
+.udot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;margin-top:5px}
+.ithread{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ith{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.msgs{flex:1;overflow:auto;padding:16px;background:var(--bg)}
+.bub{max-width:78%;padding:9px 12px;border-radius:12px;margin-bottom:9px;font-size:13px;white-space:pre-wrap;animation:fade .3s ease}
+.bub.in{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub small{display:block;opacity:.7;font-size:11px;margin-top:4px}
+.bub.sys{max-width:none;background:none;text-align:center;color:var(--soft);font-size:12px;padding:2px 0}
+.comp{border-top:1px solid var(--line);padding:10px 12px;background:#fff}
+.comp select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;background:#fff}
+.back{display:none}
+/* calendar */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.dayc{background:#EEF0F2;border-radius:12px;padding:9px;min-height:270px}
+.dayc h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:2px 2px 9px}
+.dayc.today h3{color:var(--green-deep)}
+.ev{background:#fff;border-left:4px solid var(--blue);border-radius:8px;padding:8px 9px;margin-bottom:8px;font-size:12px;animation:fade .3s ease}
+.ev b{display:block;font-size:12.5px}
+.ev .m{color:var(--soft);font-size:11.5px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 @media (max-width:1020px){
+  .inbox{grid-template-columns:1fr;height:auto}
+  .inbox .ithread{display:none;height:600px}
+  .inbox.th .ilist{display:none}
+  .inbox.th .ithread{display:flex}
+  .back{display:inline-block}
+  .ilist{max-height:600px}
+  .week{grid-template-columns:1fr 1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .grid2,.grid2e{grid-template-columns:1fr}
   .board{grid-template-columns:repeat(8,190px)}
@@ -175,6 +261,8 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
   .fr{grid-template-columns:96px 1fr 44px}
   .hb{grid-template-columns:110px 1fr 34px}
   .hide-s{display:none}
+  .week{grid-template-columns:1fr}
+  .dayc{min-height:0}
 }
 </style>
 </head>
@@ -190,6 +278,9 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
 
 <nav class="tabs" id="tabs">
   <button data-v="pipe" class="on">Sales pipeline</button>
+  <button data-v="cli">Clients</button>
+  <button data-v="msg">Messages <span class="pill p-ok" id="msgBadge" style="margin-left:3px"></span></button>
+  <button data-v="cal">Calendar</button>
   <button data-v="lead">New lead to qualified</button>
   <button data-v="renew">Renewals</button>
   <button data-v="hand">Won to Tradify</button>
@@ -218,7 +309,7 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
   <section class="view on" id="v-pipe">
     <div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:6px">
-        <div><h2>New compliance clients</h2><div class="sub" style="margin-bottom:0">The stages from the brief. Under $5k goes straight to a quote; over $5k gets a proposal and a sales meeting.</div></div>
+        <div><h2>New compliance clients</h2><div class="sub" style="margin-bottom:0">The stages from the brief. Under $5k goes straight to a quote; over $5k gets a proposal and a sales meeting. Click any deal to open the full client record.</div></div>
         <button class="btn" id="advance">Run today's automations</button>
       </div>
       <div class="chips" id="segChips" style="margin-top:12px"></div>
@@ -244,6 +335,66 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
     </div>
   </section>
 
+  <!-- CLIENTS -->
+  <section class="view" id="v-cli">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><h2>Clients and prospects</h2><div class="sub" style="margin-bottom:0">Every company in one place: open deals, compliance clients and the Firmable target list. Click a row for the full record, documents and history.</div></div>
+        <input class="inp" id="cSearch" placeholder="Search company or contact" style="max-width:270px" aria-label="Search clients">
+      </div>
+      <div class="chips" id="cChips" style="margin-top:12px"></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Company</th><th>Type</th><th class="hide-s">Segment</th><th class="hide-s">Contact</th><th>Stage or status</th><th class="n hide-s">Documents</th><th>Owner</th></tr></thead>
+        <tbody id="cRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section class="view" id="v-msg">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="inbox" id="inbox">
+        <div class="ilist">
+          <div class="hd"><h2>Conversations</h2><div class="sub" style="margin:4px 0 10px">Texts, emails, calls and website chat in one inbox, each on the client's record.</div><div class="chips" id="mChips" style="margin-bottom:8px"></div></div>
+          <div class="convs" id="convs"></div>
+        </div>
+        <div class="ithread">
+          <div class="ith" id="ith"></div>
+          <div class="msgs" id="msgs"></div>
+          <div class="comp">
+            <div class="row" style="gap:6px;margin-bottom:8px" id="snips"></div>
+            <textarea class="inp" id="mText" rows="3" placeholder="Type a reply"></textarea>
+            <div class="row" style="justify-content:space-between;margin-top:8px">
+              <div class="row" style="gap:6px"><select id="mCh" aria-label="Send as"><option>SMS</option><option>Email</option></select><span style="font-size:12px;color:var(--soft)">Sent from the 1300 number or the shared inbox. Demo: nothing is sent.</span></div>
+              <button class="btn" id="mSend">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-cal">
+    <div class="grid2" style="grid-template-columns:2.2fr 1fr">
+      <div class="card">
+        <h2>This week</h2>
+        <div class="sub">Site visits with Lee, sales meetings and calls with Darnell, renewal bookings with Renee. Synced with each person's work calendar. Click any booking for the client record.</div>
+        <div class="week" id="week"></div>
+        <div class="row" style="margin-top:10px;font-size:12px;color:var(--soft)" id="calKey"></div>
+      </div>
+      <div class="card">
+        <h2>Booking link</h2>
+        <div class="sub">What a client sees from the link in an email or text. They pick a time and it lands here, with a confirmation and a reminder text the day before.</div>
+        <div class="chips" id="bType"></div>
+        <label style="font-size:12px;color:var(--soft)">Company</label>
+        <select class="inp" id="bCo" style="margin:4px 0 6px"></select>
+        <div style="font-size:12px;color:var(--soft)" id="bDay"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- LEAD -->
   <section class="view" id="v-lead">
     <div class="grid2">
@@ -254,7 +405,7 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
         </div>
         <div class="lead-card">
           <div class="row" style="justify-content:space-between">
-            <div><b style="font-family:var(--display);font-size:16px">Westbrook Strata Management</b><div style="color:var(--soft);font-size:13px">Priya Nair, Portfolio Manager · 23 buildings · Parramatta</div></div>
+            <div><b class="cname" data-client="Westbrook Strata Mgmt" style="font-family:var(--display);font-size:16px">Westbrook Strata Management</b><div style="color:var(--soft);font-size:13px">Priya Nair, Portfolio Manager · 23 buildings · Parramatta</div></div>
             <div class="row"><span class="pill p-blue">Strata</span><span class="pill p-ok">Tier 1</span><span class="pill p-grey">Website form</span></div>
           </div>
           <div class="attempts" id="attempts"></div>
@@ -317,7 +468,7 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
         <h2>Won: handover to ops</h2>
         <div class="sub">Tradify has no open connection for GoHighLevel to write to, so the handover is a ready made job sheet and a task for Renee. Nothing gets retyped from emails.</div>
         <div class="sheet">
-          <div class="hd"><div><small style="color:#AEB4BA">Handover task for Renee</small><div style="font-family:var(--display);font-weight:700">Northgate Shopping Centre</div></div><span class="pill p-ok">Won · Proposal</span></div>
+          <div class="hd"><div><small style="color:#AEB4BA">Handover task for Renee</small><div class="cname" data-client="Northgate Shopping Centre" style="font-family:var(--display);font-weight:700">Northgate Shopping Centre</div></div><span class="pill p-ok">Won · Proposal</span></div>
           <div class="bd">
             <div class="kv"><span>Client contact</span><span>Mark Ellis, Centre Manager</span></div>
             <div class="kv"><span>Segment</span><span>Shopping centre · Tier 1</span></div>
@@ -399,6 +550,8 @@ footer{max-width:1260px;margin:0 auto;padding:0 20px 34px;color:var(--soft);font
 
 <footer>Demo prepared for iSafe Access by Benjamin Vincent Yson (BVN). Sample data only; nothing here is connected to your systems.</footer>
 
+<div class="ovl" id="ovl"></div>
+<aside class="drawer" id="drawer" aria-label="Client record"><div class="dh" id="dHead"></div><div class="dtabs" id="dTabs"></div><div class="db" id="dBody"></div></aside>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -450,14 +603,16 @@ $('#segChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;seg=b.
 function drawBoard(flash){
   $('#board').innerHTML=stages.map((st,i)=>{
     const list=deals.filter(d=>d.s===i&&(seg==='All'||d.sg===seg));
-    return `<div class="col"><h3>${st}<span>${list.length}</span></h3>${list.map(d=>`<div class="bc${flash&&flash.includes(d)?' flash':''}${d.st?' stuck':''}"><b>${d.n}</b><div class="m">${d.sg} · Tier ${d.t} · ${d.src}</div><div class="f"><span class="pill ${d.v==='Proposal'?'p-vio':'p-blue'}">${d.v==='Proposal'?'Over $5k':'Under $5k'}</span>${i===1?`<span class="m">Attempt ${d.a||1}/8</span>`:''}${av(d.o)}</div></div>`).join('')}</div>`}).join('');
+    return `<div class="col"><h3>${st}<span>${list.length}</span></h3>${list.map(d=>`<div class="bc${flash&&flash.includes(d)?' flash':''}${d.st?' stuck':''}" data-client="${d.n}"><b>${d.n}</b><div class="m">${d.sg} · Tier ${d.t} · ${d.src}</div><div class="f"><span class="pill ${d.v==='Proposal'?'p-vio':'p-blue'}">${d.v==='Proposal'?'Over $5k':'Under $5k'}</span>${i===1?`<span class="m">Attempt ${d.a||1}/8</span>`:''}${av(d.o)}</div></div>`).join('')}</div>`}).join('');
 }
 drawBoard();
 const lost=[['Not now (has a provider)',41,'#E9A21B'],['No response after 8 attempts',23,'#9AA2A9'],['Price',14,'#C9372C'],['Timing',12,'#066AAB'],['Not ICP',10,'#7A5BC7']];
 function bars(el,rows,max,suffix){$(el).innerHTML=rows.map(r=>`<div class="hb"><span>${r[0]}</span><span class="fb"><i style="width:0;background:${r[2]}" data-w="${r[1]/max*100}"></i></span><span style="text-align:right;font-variant-numeric:tabular-nums">${r[1]}${suffix||''}</span></div>`).join('');setTimeout(()=>$$(el+' i').forEach(i=>i.style.width=i.dataset.w+'%'),60)}
 bars('#lost',lost,41,'%');
 const nowT=()=>new Date().toLocaleTimeString('en-AU',{timeZone:'Australia/Sydney',hour:'2-digit',minute:'2-digit',hour12:false});
-function addFeed(c,t){const li=document.createElement('li');li.innerHTML=`<span class="t">${nowT()}</span><span class="dot" style="background:${c}"></span><span>${t}</span>`;$('#feed').prepend(li)}
+var CLN=null;
+function linkify(t){if(!CLN)return t;CLN.forEach(n=>{if(t.includes(n)&&!t.includes('data-client="'+n))t=t.replace(n,`<span class="lnk" data-client="${n}">${n}</span>`)});return t}
+function addFeed(c,t){const li=document.createElement('li');li.innerHTML=`<span class="t">${nowT()}</span><span class="dot" style="background:${c}"></span><span class="ft">${linkify(t)}</span>`;$('#feed').prepend(li)}
 [['#069','Website enquiry from Westbrook Strata Mgmt. Darnell notified, call task due in 15 minutes.'],
  ['#E9A21B','Coastal Council Depots: attempt 3 of 8 logged (voicemail). Attempt 4 set for Thursday.'],
  ['#7A5BC7','Riverside Hospital proposal has sat 9 days in Follow up. Alert sent to Darnell and Ross.'],
@@ -512,7 +667,7 @@ $('#months').onclick=e=>{const m=e.target.closest('.mo');if(!m)return;mo=+m.data
 function drawTasks(){
   $('#moTitle').textContent=full[mo]+' renewals · '+per[mo]+' clients';
   const list=(tasksBy[mo]||[{n:'Renewal tasks open 60 days before the month',o:'R',d:-40}]).map(t=>({...t,d:t.d+day}));
-  $('#tasks').innerHTML=list.map(t=>{const over=t.d>0;const esc=t.d>=3;return `<div class="task${over?' over':''}">${av(t.o)}<div class="tx"><b>${t.n}</b><small>${over?`Overdue ${t.d} day${t.d>1?'s':''}, shown again this morning${esc?' · escalated to Ross':''}`:t.d===0?'Due today: call to book the annual check':'Opens in '+(-t.d)+' days'}</small></div>${over?'<span class="pill p-bad">Overdue</span>':t.d===0?'<span class="pill p-due">Today</span>':'<span class="pill p-grey">Upcoming</span>'}<button class="btn sm ghost" data-done="${t.n}">Done</button></div>`}).join('');
+  $('#tasks').innerHTML=list.map(t=>{const over=t.d>0;const esc=t.d>=3;return `<div class="task${over?' over':''}">${av(t.o)}<div class="tx"${/^Renewal tasks/.test(t.n)?'':` data-client="${t.n}"`}><b>${t.n}</b><small>${over?`Overdue ${t.d} day${t.d>1?'s':''}, shown again this morning${esc?' · escalated to Ross':''}`:t.d===0?'Due today: call to book the annual check':'Opens in '+(-t.d)+' days'}</small></div>${over?'<span class="pill p-bad">Overdue</span>':t.d===0?'<span class="pill p-due">Today</span>':'<span class="pill p-grey">Upcoming</span>'}<button class="btn sm ghost" data-done="${t.n}">Done</button></div>`}).join('');
   if(mo===0)$('#kOver').textContent=list.filter(t=>t.d>0).length;
 }
 $('#tasks').onclick=e=>{const b=e.target.closest('[data-done]');if(!b)return;const k=tasksBy[mo];if(k){const i=k.findIndex(t=>t.n===b.dataset.done);if(i>-1)k.splice(i,1)}drawTasks();toast(b.dataset.done+': renewal booked. Handover task sent to Renee for Tradify.')};
@@ -563,19 +718,297 @@ const tgts=[
 let tseg='All';
 function drawTargets(){
   $('#tChips').innerHTML=['All','Strata','Education','Government','Facility manager'].map(s=>`<button class="chip${s===tseg?' on':''}" data-s="${s}">${s}</button>`).join('');
-  $('#tRows').innerHTML=tgts.filter(t=>tseg==='All'||t[1]===tseg).map(t=>`<tr><td><b>${t[0]}</b></td><td class="hide-s">${t[1]}</td><td>${t[2]}</td><td><span class="pill ${t[4]}">${t[3]}</span></td><td><button class="btn sm ghost" data-call="${t[0]}">Log call</button></td></tr>`).join('');
+  $('#tRows').innerHTML=tgts.filter(t=>tseg==='All'||t[1]===tseg).map(t=>`<tr data-client="${t[0]}"><td><b>${t[0]}</b></td><td class="hide-s">${t[1]}</td><td>${t[2]}</td><td><span class="pill ${t[4]}">${t[3]}</span></td><td><button class="btn sm ghost" data-call="${t[0]}">Log call</button></td></tr>`).join('');
   const f=[['On the list',300,100],['Contacted',126,42],['Conversation had',58,19],['Meeting or quote',21,7],['Won',6,2]];
   $('#tFunnel').innerHTML=f.map(r=>`<div class="fr"><span>${r[0]}</span><span class="fb"><i style="width:0" data-w="${r[2]}"></i></span><span class="pc">${r[1]}</span></div>`).join('');
   setTimeout(()=>$$('#tFunnel i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
 }
 $('#tChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tseg=b.dataset.s;drawTargets()};
 $('#tRows').onclick=e=>{const b=e.target.closest('[data-call]');if(!b)return;
+  $('#mbox').className='mbox';
   $('#mbox').innerHTML=`<button class="x" aria-label="Close">&times;</button><div style="font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Log call</div><h2 style="margin:4px 0 12px">${b.dataset.call}</h2><div class="row">${['No answer','Voicemail','Conversation','Not now','Not ICP'].map(o=>`<button class="btn ghost sm" data-o="${o}">${o}</button>`).join('')}</div><p style="font-size:12.5px;color:var(--soft);margin:14px 0 0">One tap logs the attempt, counts it in Darnell's weekly numbers and sets the next task.</p>`;
   $('#modal').classList.add('on');
   $('#mbox .x').onclick=()=>$('#modal').classList.remove('on');
   $$('#mbox [data-o]').forEach(o=>o.onclick=()=>{$('#modal').classList.remove('on');toast(b.dataset.call+': '+o.dataset.o+' logged. Next task set.')});
 };
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+
+/* CLIENT RECORDS: every company opens a full record with documents, history and tasks */
+const CL={};
+const OWN={D:'Darnell',R:'Renee',L:'Lee'};
+const FIRST=['Sarah','James','Olivia','Daniel','Mei','Tom','Aisha','Ben','Chloe','Liam','Grace','Nathan','Hannah','Sam','Ruby','Josh','Ella','Marco','Zoe','Adam'];
+const LAST=['Thompson','Nguyen','Kelly','Patel',"O'Brien",'Walsh','Chen','Fraser','Morgan','Russo','Singh','Baker','Murphy','Hughes','Costa','Ward','Price','Doyle','Hart','Reid'];
+const SUB=['Parramatta','Penrith','Campbelltown','Liverpool','Wollongong','Newcastle','Chatswood','Bankstown','Castle Hill','Hornsby','Gosford','Camden','Blacktown','Ryde','Narellan','Sutherland'];
+const PH=['0491 570 006','0491 570 156','0491 570 157','0491 570 158','0491 570 159','0491 570 110','0491 570 313','0491 570 737','0491 571 266','0491 571 491','0491 571 804','0491 572 549','0491 572 665','0491 572 983','0491 573 770','0491 573 087','0491 574 118','0491 574 632','0491 575 254','0491 575 789','0491 576 398','0491 576 801','0491 577 426','0491 577 644','0491 578 957','0491 578 148','0491 578 888','0491 579 212','0491 579 760','0491 579 455'];
+const ROLES={Strata:['Strata Manager','Portfolio Manager'],Education:['Business Manager','Property Manager'],Government:['Facilities Coordinator','Asset Manager'],'Facility manager':['Centre Manager','Operations Manager','Facilities Manager'],Builder:['Site Manager','Project Manager'],Roofer:['Director','Operations Manager']};
+const OKS=['Received','Paid','Accepted','Signed','Created'],DUES=['Requested','Draft','Sent','Ready'];
+const pillFor=s=>OKS.includes(s)?'p-ok':DUES.includes(s)?'p-due':'p-grey';
+const money=v=>v.toLocaleString('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0});
+const dt=a=>{const d=new Date();d.setDate(d.getDate()-a);return d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})};
+const when=a=>a===0?'Today '+nowT():dt(a);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,18);
+function rng(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function segOf(n){if(/strata|SP \d|apartments/i.test(n))return'Strata';if(/school|college|grammar|primary/i.test(n))return'Education';if(/council|hospital|rail|medical|pool/i.test(n))return'Government';if(/builder/i.test(n))return'Builder';if(/roof/i.test(n))return'Roofer';return'Facility manager'}
+let phI=0;
+function mk(name,base){
+  if(CL[name]){Object.assign(CL[name],base);return CL[name]}
+  const r=rng(name),sg=base.sg||segOf(name),f=pick(r,FIRST),l=pick(r,LAST);
+  const c={name,sg,t:['Builder','Roofer'].includes(sg)?2:1,o:'D',r,
+    contact:{name:f+' '+l,role:base.role||pick(r,ROLES[sg]),phone:PH[phI++%PH.length],email:f.toLowerCase()+'.'+l.toLowerCase().replace(/[^a-z]/g,'')+'@'+slug(name)+'.example.com.au'},
+    suburb:pick(r,SUB),sites:1+Math.floor(r()*(sg==='Strata'?24:sg==='Government'?9:4)),lines:Math.floor(r()*4),ladders:1+Math.floor(r()*4),since:2018+Math.floor(r()*7),act:[],tasks:[]};
+  Object.assign(c,base);
+  return CL[name]=c;
+}
+function price(c){
+  const r=c.r;if(!c.v)c.v=r()<.4?'Proposal':'Quote';
+  if(!c.anchors){const target=c.v==='Proposal'?6000+r()*18000:1600+r()*3000;c.anchors=Math.max(8,Math.round((target/1.1-250-c.lines*180-c.ladders*95)/38))}
+  c.items=[['Anchor point recertification',c.anchors,38],['Static line inspection',c.lines,180],['Roof ladder inspection',c.ladders,95],['Compliance report, tags and asset register',1,250]].filter(x=>x[1]>0);
+  c.sub=c.items.reduce((s,x)=>s+x[1]*x[2],0);c.value=Math.round(c.sub*1.1);
+}
+function buildDocs(c){
+  const r=c.r,D=[];
+  if(c.kind==='target')D.push({k:'firm',t:'Firmable company record',ext:'CSV',st:'Received',a:20});
+  else if(c.kind==='client'){
+    const y=new Date().getFullYear();
+    D.push({k:'report',t:'Annual compliance report '+(y-1),ext:'PDF',st:'Received',a:300},{k:'cert',t:'Height safety certificate',ext:'PDF',st:'Received',a:300},{k:'register',t:'Asset register',ext:'XLSX',st:'Received',a:300},{k:'plan',t:'Roof plans',ext:'PDF',st:'Received',a:700},{k:'invoice',t:'Invoice INV-'+(4000+Math.floor(r()*900)),ext:'Xero',st:'Paid',a:270},{k:'quote',t:'Renewal quote '+y,ext:'PDF',st:'Draft',a:1});
+  } else {
+    D.push({k:'sites',t:'Site list',ext:'XLSX',req:1},{k:'plan',t:'Roof plans',ext:'PDF',req:1},{k:'cert',t:'Current height safety certificates',ext:'PDF',req:1},{k:'quote',t:(c.v==='Proposal'?'Proposal':'Quote')+' Q-'+(2400+Math.floor(r()*500)),ext:'PDF'},{k:'accept',t:'Signed acceptance',ext:'PDF'},{k:'sheet',t:'Tradify job sheet',ext:'PDF'});
+  }
+  c.docs=D;syncDocs(c);
+}
+function syncDocs(c){
+  if(c.kind!=='deal')return;const s=c.deal.s;
+  c.docs.forEach((d,i)=>{if(d.up)return;
+    if(d.req){d.st=s>=2?'Received':s===1?(i===0?'Received':'Requested'):'Not requested';d.a=d.st==='Received'?Math.max(1,8-s)*2-i:null}
+    else if(d.k==='quote'){d.st=s>=6?'Accepted':s>=4?'Sent':'Not yet';d.a=s>=4?(8-s)*2:null}
+    else if(d.k==='accept'){d.st=s>=6?'Signed':'Not yet';d.a=s>=6?2:null}
+    else if(d.k==='sheet'){d.st=s>=7?'Created':s>=6?'Ready':'Not yet';d.a=s>=7?1:null}});
+}
+function buildAct(c){
+  const A=[],f=c.contact.name.split(' ')[0],own=OWN[c.o];
+  if(c.kind==='deal'){
+    const d=c.deal,s=d.s,ev=[['#066AAB',`Enquiry logged from ${d.src.toLowerCase()}. Deal opened at New lead, owner ${own}.`]];
+    if(s>=1)ev.push(['#E9A21B','Call attempt 1: no answer, voicemail left.'],['#E9A21B',`Email sent: short intro from ${own}.`]);
+    if(s===1&&(d.a||1)>2)ev.push(['#E9A21B',`Call attempt ${d.a}: no answer. Next attempt set automatically.`]);
+    if(s>=2)ev.push(['#69BF4A',`Spoke with ${f}: ${c.sites} site${c.sites>1?'s':''}. Document request sent with the upload link.`],['#69BF4A','Site list, roof plans and certificates uploaded. Moved to Qualified.']);
+    if(s>=3)ev.push(['#066AAB','Site visit booked with Lee from the calendar link.']);
+    if(s>=4)ev.push(['#7A5BC7',c.v==='Proposal'?`Sales meeting held. Proposal sent: ${money(c.value)} incl. GST.`:`Quote sent: ${money(c.value)} incl. GST.`]);
+    if(s>=5)ev.push(['#69BF4A','Follow up day 2: email sent.'],['#E9A21B',d.st?'Follow up day 5: no reply. Stuck alert sent to Darnell and Ross.':`Follow up day 5: ${f} is checking with the committee.`]);
+    if(s>=6)ev.push(['#69BF4A','Accepted by email. Deal marked Won.']);
+    if(s>=7)ev.push(['#066AAB','Created in Tradify by Renee. Moved to Handover to ops.']);
+    const n=ev.length;ev.forEach((e,i)=>A.unshift({a:(n-i-1)*3+1,c:e[0],t:e[1]}));
+  } else if(c.kind==='client'){
+    A.push({a:20,c:'#7A5BC7',t:'Nurture email opened: monthly compliance tip.'},{a:268,c:'#69BF4A',t:'Testimonial request sent two days after payment.'},{a:270,c:'#7A5BC7',t:'Invoice paid in Xero.'},{a:300,c:'#066AAB',t:`Annual inspection done in Tradify: ${c.anchors} anchors checked. Report and certificate sent.`},{a:(new Date().getFullYear()-c.since)*365,c:'#066AAB',t:`Became a compliance client in ${c.since}.`});
+  } else A.push({a:3,c:'#E9A21B',t:`Call logged: ${c.tstatus.toLowerCase()}.`},{a:20,c:'#066AAB',t:'Added from the Firmable list. Bulk email is off; phone and personal email only.'});
+  c.act=A;
+}
+function buildTasks(c){
+  const T=[];
+  if(c.kind==='deal'){const d=c.deal,s=d.s;const t=[['Call within 15 minutes of the enquiry','Today'],[`Contact attempt ${(d.a||1)+1} of 8`,'Tomorrow'],['Book the site visit','Today'],['Site visit with Lee','Thursday'],[c.v==='Proposal'?'Book the sales meeting and send the proposal':'Send the quote','Today'],['Follow up call, day 10',d.st?'Overdue 4 days':'Friday'],['Create the job in Tradify','Today'],['Send the review request after payment','In 30 days']][s];T.push({t:t[0],due:t[1],o:s===6?'R':c.o})}
+  else if(c.kind==='client')T.push({t:'Renewal: call to book the annual check',due:'renew',o:c.o});
+  else T.push({t:'Next call from the target list',due:'Tuesday',o:'D'});
+  c.tasks=T;
+}
+function renewDue(c){const l=tasksBy[c.renew],x=l&&l.find(t=>t.n===c.name);if(!x)return'Opens 60 days before '+full[c.renew];const d=x.d+day;return d>0?`Overdue ${d} day${d>1?'s':''}${d>=3?', escalated to Ross':''}`:d===0?'Due today':'Opens in '+(-d)+' days'}
+const statusOf=c=>c.kind==='deal'?stages[c.deal.s]:c.kind==='client'?'Renews in '+full[c.renew]:c.tstatus;
+const log=(c,col,t)=>c.act.unshift({a:0,c:col,t});
+
+/* register everyone shown on the page */
+deals.forEach(d=>mk(d.n,{kind:'deal',sg:d.sg,t:d.t,o:d.o,v:d.v,src:d.src,deal:d}));
+Object.assign(CL['Westbrook Strata Mgmt'],{suburb:'Parramatta',sites:23});
+Object.assign(CL['Westbrook Strata Mgmt'].contact,{name:'Priya Nair',role:'Portfolio Manager',email:'priya.nair@westbrookstrata.example.com.au'});
+Object.assign(CL['Northgate Shopping Centre'],{anchors:64,lines:2,ladders:3,access:'Loading dock B, sign in with security'});
+Object.assign(CL['Northgate Shopping Centre'].contact,{name:'Mark Ellis',role:'Centre Manager',email:'mark.ellis@northgatesc.example.com.au'});
+Object.entries(tasksBy).forEach(([m,l])=>l.forEach(t=>{if(CL[t.n])CL[t.n].renew=+m;else mk(t.n,{kind:'client',o:t.o,renew:+m})}));
+[['Parkview Strata',10,'R'],['Oakridge Retirement Village',4,'R'],['Bellbird Ridge Apartments SP 3920',6,'D'],['Wattle Grove Primary School',8,'D']].forEach(x=>mk(x[0],{kind:'client',renew:x[1],o:x[2]}));
+tgts.forEach(t=>mk(t[0],{kind:'target',sg:t[1],role:t[2],tstatus:t[3]}));
+Object.values(CL).forEach(c=>{if(c.kind!=='target'&&c.renew==null&&c.kind==='client')c.renew=0;price(c);buildDocs(c);buildAct(c);buildTasks(c)});
+CLN=Object.keys(CL).sort((a,b)=>b.length-a.length);
+$$('#feed .ft').forEach(s=>s.innerHTML=linkify(s.innerHTML));
+
+/* drawer */
+let cur=null,dtab='ov';
+function openClient(n){const c=CL[n];if(!c)return;cur=c;dtab='ov';renderDrawer();$('#drawer').classList.add('on');$('#ovl').classList.add('on');$('#dBody').scrollTop=0}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#ovl').classList.remove('on')}
+function renderDrawer(){
+  const c=cur,kl={deal:'Open deal',client:'Compliance client',target:'Firmable target'}[c.kind];
+  const got=c.docs.filter(d=>OKS.includes(d.st)).length;
+  $('#dHead').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><small>${kl}</small><h2>${c.name}</h2><div class="dm">${c.contact.name}, ${c.contact.role} · ${c.suburb} NSW</div></div><button class="x" id="dClose" aria-label="Close">&times;</button></div>
+  <div class="row" style="margin-top:10px;gap:6px"><span class="pill p-blue">${c.sg}</span><span class="pill p-ok">Tier ${c.t}</span><span class="pill p-grey">${statusOf(c)}</span>${c.kind==='deal'?`<span class="pill ${c.v==='Proposal'?'p-vio':'p-blue'}">${c.v==='Proposal'?'Over $5k':'Under $5k'}</span>`:''}<span class="row" style="gap:5px;font-size:12px;color:#C9CED3">${av(c.o)}${OWN[c.o]}</span></div>
+  <div class="row" style="margin-top:12px;gap:6px"><button class="btn sm" data-act="call">Call</button><button class="btn sm ghost" data-act="msg">Message</button><button class="btn sm ghost" data-act="email">Email</button><button class="btn sm ghost" data-act="log">Log call</button>${c.kind==='deal'?`<select id="dStage" aria-label="Move stage">${stages.map((s,i)=>`<option value="${i}"${i===c.deal.s?' selected':''}>${s}</option>`).join('')}</select>`:''}</div>`;
+  $('#dTabs').innerHTML=[['ov','Overview'],['docs',`Documents (${got}/${c.docs.length})`],['act','Activity'],['tasks',`Tasks (${c.tasks.length})`]].map(t=>`<button data-dt="${t[0]}" class="${t[0]===dtab?'on':''}">${t[1]}</button>`).join('');
+  $('#dBody').innerHTML=dtab==='ov'?ovHTML(c):dtab==='docs'?docsHTML(c):dtab==='act'?actHTML(c):tasksHTML(c);
+}
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
+function ovHTML(c){
+  const nx=c.tasks[0];
+  return `<div class="card"><h2>Contact</h2>${kv('Name',c.contact.name)}${kv('Role',c.contact.role)}${kv('Mobile',`<span class="lnk" data-act="call">${c.contact.phone}</span>`)}${kv('Email',`<span class="lnk" data-act="email">${c.contact.email}</span>`)}${kv('Location',c.suburb+' NSW')}</div>
+  <div class="card"><h2>Account</h2>${kv('Segment',c.sg+' · Tier '+c.t)}${kv('Owner',OWN[c.o])}${kv('Source',c.kind==='deal'?c.src:c.kind==='client'?'Existing client since '+c.since:'Firmable list')}${kv('Sites',c.sites)}${kv('Height safety assets',`${c.anchors} anchors · ${c.lines} static line${c.lines===1?'':'s'} · ${c.ladders} ladder${c.ladders===1?'':'s'}`)}${c.kind==='deal'?kv(c.v==='Proposal'?'Proposal value':'Quote value',money(c.value)+' incl. GST'):''}${c.kind==='client'?kv('Annual value',money(c.value)+' incl. GST'):''}${kv('Renewal month',c.renew!=null?full[c.renew]:'Set when won')}${c.access?kv('Access notes',c.access):''}</div>
+  ${nx?`<div class="card"><h2>Next step</h2><div class="task" style="margin:8px 0 0">${av(nx.o)}<div class="tx"><b>${nx.t}</b><small>${nx.due==='renew'?renewDue(c):nx.due}</small></div><button class="btn sm ghost" data-dt="tasks">Open tasks</button></div></div>`:''}
+  <div class="card"><h2>Quick note</h2><div class="sub" style="margin-bottom:8px">Saved to the activity history for the whole team.</div><textarea class="inp" id="note" rows="2" placeholder="For example: prefers calls after 2pm"></textarea><button class="btn sm" id="noteAdd" style="margin-top:8px">Save note</button></div>`;
+}
+function docMeta(c,d){const f=c.contact.name.split(' ')[0];
+  return d.st==='Received'?(d.up?`Uploaded by ${f} through the upload link · today`:(c.kind==='deal'?'Uploaded by client · ':c.kind==='target'?'Imported · ':'From Tradify · ')+dt(d.a)):d.st==='Requested'?'Requested, automatic reminder in 2 days':d.st==='Not requested'?'Not requested yet':d.st==='Not yet'?'Comes at a later stage':d.st==='Draft'?'Draft ready for '+OWN[c.o]+' to send':d.st==='Paid'?'Synced from Xero · paid '+dt(d.a):d.st==='Sent'?'Sent '+dt(d.a)+', opened twice':d.st==='Ready'?'Ready for Renee to copy into Tradify':dt(d.a)}
+function docsHTML(c){
+  const miss=c.docs.filter(d=>d.req&&d.st==='Not requested').length;
+  return (c.kind==='deal'&&miss?`<div class="guard" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${miss} document${miss>1?'s':''} not requested yet.</span><button class="btn sm" data-req="1">Send document request</button></div>`:'')+
+  `<div class="card"><h2>Documents</h2><div class="sub" style="margin-bottom:6px">${c.kind==='client'?'Reports and certificates from Tradify, invoices from Xero, all kept on the contact.':c.kind==='target'?'Nothing from them yet. Their documents land here once they enquire.':'Uploads land on the contact and in their OneDrive folder. Once all three are in, the deal moves to Qualified by itself.'}</div>`+
+  c.docs.map((d,i)=>{const can=!['Not requested','Not yet','Requested'].includes(d.st),ic=d.ext==='XLSX'||d.ext==='CSV'?'x':d.ext==='Xero'?'z':'';
+    return `<div class="doc"><div class="ic ${ic}">${d.ext}</div><div class="tx"><b>${d.t}</b><small>${docMeta(c,d)}</small></div><span class="pill ${pillFor(d.st)}">${d.st}</span>${can?`<button class="btn sm ghost" data-doc="${i}">View</button>`:d.st==='Requested'?`<button class="btn sm" data-up="${i}" title="Simulates the client uploading">Client uploads</button>`:''}</div>`}).join('')+'</div>';
+}
+function actHTML(c){return `<div class="card"><h2>Add to history</h2><textarea class="inp" id="note" rows="2" placeholder="Log a note, call outcome or decision" style="margin-top:8px"></textarea><button class="btn sm" id="noteAdd" style="margin-top:8px">Save note</button></div><div class="card"><h2>History</h2><div class="sub" style="margin-bottom:4px">Every call, email, upload and stage change, newest first.</div><ul class="tl">${c.act.map(x=>`<li><span class="t">${when(x.a)}</span><span class="dot" style="background:${x.c}"></span><span>${x.t}</span></li>`).join('')}</ul></div>`}
+function tasksHTML(c){return `<div class="card"><h2>Open tasks</h2><div class="sub">Tasks stay open until someone marks them done. Overdue ones come back every morning.</div>${c.tasks.length?c.tasks.map((t,i)=>`<div class="task${/Overdue/.test(t.due==='renew'?renewDue(c):t.due)?' over':''}">${av(t.o)}<div class="tx"><b>${t.t}</b><small>${OWN[t.o]} · ${t.due==='renew'?renewDue(c):t.due}</small></div><button class="btn sm ghost" data-tdone="${i}">Done</button></div>`).join(''):'<div style="color:var(--soft);font-size:13px">Nothing open. The next task is created by the next automation.</div>'}</div>`}
+
+/* document previews (sample layouts) */
+function docHTML(c,d){
+  const hd=(t,s,mine=true)=>`<div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:14px">${mine?'<div class="wm" style="color:var(--char)">i<b>Safe</b> Access</div>':'<div style="font-weight:700;color:var(--soft)">Previous provider</div>'}<div style="text-align:right"><h3>${t}</h3><small style="color:var(--soft)">${s}</small></div></div>`;
+  const ft='<div class="ft">Sample document for the demo. All names and figures are made up.</div>';
+  const n=Math.min(c.anchors,8);
+  const row=i=>'A'+String(i+1).padStart(2,'0');
+  const loc=['Roof, north edge','Roof, south edge','Plant room','Skylight bay','Lift overrun','Roof hatch','Gutter line east','Gutter line west'];
+  if(d.k==='quote'||d.k==='invoice'){const inv=d.k==='invoice';
+    return `<div class="docp">${hd(inv?'Tax invoice':d.t.split(' Q-')[0],(inv?d.t.replace('Invoice ',''):'Q-'+d.t.split('Q-')[1]||'')+' · '+c.name)}<div style="margin-bottom:10px">Attention: ${c.contact.name}, ${c.contact.role}<br>${c.sites} site${c.sites>1?'s':''}, ${c.suburb} NSW</div>
+    <table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${c.items.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${money(x[2])}</td><td class="n">${money(x[1]*x[2])}</td></tr>`).join('')}
+    <tr><td colspan="3" class="n">Subtotal</td><td class="n">${money(c.sub)}</td></tr><tr><td colspan="3" class="n">GST</td><td class="n">${money(c.value-c.sub)}</td></tr><tr><td colspan="3" class="n"><b>Total</b></td><td class="n"><b>${money(c.value)}</b></td></tr></tbody></table>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span style="color:var(--soft)">${inv?'30 day terms. Synced from Xero.':'Valid for 30 days. Accept by reply or with the link in the email.'}</span>${inv?'<span class="stamp">PAID</span>':d.st==='Accepted'?'<span class="stamp">ACCEPTED</span>':''}</div>${ft}</div>`}
+  if(d.k==='cert'){const prev=c.kind==='deal';
+    return `<div class="docp">${hd('Height safety certificate',(prev?'Supplied by client · ':'')+'Inspected '+dt(prev?400:300),!prev)}<div style="margin-bottom:10px">${c.name} · ${c.suburb} NSW<br>Standards referenced: AS/NZS 1891.4, AS/NZS 5532</div>
+    <table><thead><tr><th>Asset</th><th>Location</th><th>Type</th><th>Result</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr><td>${row(i)}</td><td>${loc[i]}</td><td>${i<c.lines?'Static line':'Single point anchor'}</td><td><span class="pill ${i===5&&!prev?'p-due':'p-ok'}">${i===5&&!prev?'Tagged out, repair quoted':'Pass'}</span></td></tr>`).join('')}</tbody></table>
+    ${c.anchors>n?`<div style="color:var(--soft);margin-top:6px">Plus ${c.anchors-n} more assets in the full register.</div>`:''}<div style="margin-top:10px">Next inspection due: ${c.renew!=null?full[c.renew]:'12 months from inspection'}</div>${ft}</div>`}
+  if(d.k==='register')return `<div class="docp">${hd('Asset register',c.name)}<table><thead><tr><th>Asset</th><th>Location</th><th class="hide-s">Installed</th><th>Last check</th><th>Next due</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr><td>${row(i)}</td><td>${loc[i]}</td><td class="hide-s">${2015+i%6}</td><td>${dt(300)}</td><td>${full[c.renew]}</td></tr>`).join('')}</tbody></table>${ft}</div>`;
+  if(d.k==='report')return `<div class="docp">${hd(d.t,c.name+' · '+dt(300))}<div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="kpi"><div class="l">Assets inspected</div><div class="v">${c.anchors+c.lines+c.ladders}</div></div><div class="kpi"><div class="l">Passed</div><div class="v" style="color:var(--green-deep)">${c.anchors+c.lines+c.ladders-1}</div></div><div class="kpi"><div class="l">Tagged out</div><div class="v" style="color:var(--red)">1</div></div></div><b>Recommendations</b><ul style="margin:6px 0 0;padding-left:18px"><li>Replace anchor A06 at the roof hatch (quoted separately).</li><li>Update the roof access plan at the main hatch.</li><li>Book the next annual check for ${full[c.renew]}.</li></ul>${ft}</div>`;
+  if(d.k==='sites')return `<div class="docp">${hd('Site list',c.name+' · supplied by client',false)}<table><thead><tr><th>Site</th><th>Suburb</th><th class="n">Anchors</th><th>Roof access</th></tr></thead><tbody>${Array.from({length:Math.min(c.sites,8)},(_,i)=>`<tr><td>${c.sg==='Strata'?'SP '+(3100+i*37):'Building '+String.fromCharCode(65+i)}</td><td>${SUB[(i*3+c.name.length)%SUB.length]}</td><td class="n">${Math.max(2,Math.round(c.anchors/c.sites))}</td><td>${i%2?'External ladder':'Internal hatch'}</td></tr>`).join('')}</tbody></table>${c.sites>8?`<div style="color:var(--soft);margin-top:6px">Plus ${c.sites-8} more sites.</div>`:''}${ft}</div>`;
+  if(d.k==='plan'){const pts=Math.min(c.anchors,18);return `<div class="docp">${hd('Roof plan',c.name+' · main building',c.kind!=='deal')}<svg viewBox="0 0 400 220" style="width:100%;background:#F7F9FA;border-radius:8px"><rect x="30" y="25" width="340" height="170" fill="#fff" stroke="#9AA2A9" stroke-width="2"/><rect x="250" y="60" width="70" height="45" fill="#EEF0F2" stroke="#C9CED3"/><text x="285" y="87" font-size="10" text-anchor="middle" fill="#5E666E">Plant</text><rect x="60" y="140" width="30" height="30" fill="#E3F0F9" stroke="#066AAB"/><text x="75" y="185" font-size="9" text-anchor="middle" fill="#066AAB">Hatch</text>${c.lines?'<line x1="45" y1="40" x2="355" y2="40" stroke="#7A5BC7" stroke-width="3" stroke-dasharray="7 4"/>':''}${Array.from({length:pts},(_,i)=>{const x=50+(i%9)*38,y=i<9?65:120;return `<circle cx="${x}" cy="${y}" r="6" fill="#69BF4A"/><text x="${x}" y="${y+18}" font-size="8" text-anchor="middle" fill="#5E666E">${row(i)}</text>`}).join('')}</svg><div class="row" style="margin-top:8px;font-size:12px;color:var(--soft)"><span><span class="dot" style="display:inline-block;background:#69BF4A;margin:0 4px 0 0"></span>Anchor point</span>${c.lines?'<span style="color:#7A5BC7">- - - Static line</span>':''}</div>${ft}</div>`}
+  if(d.k==='accept')return `<div class="docp">${hd('Acceptance',c.name)}<p>I accept ${d.t==='Signed acceptance'?c.docs.find(x=>x.k==='quote').t:''} for ${money(c.value)} incl. GST and authorise iSafe Access to book the work.</p><p><b>${c.contact.name}</b>, ${c.contact.role}<br>Accepted by email · ${dt(2)}</p><span class="stamp">SIGNED</span>${ft}</div>`;
+  if(d.k==='sheet')return `<div class="docp">${hd('Job sheet for Tradify',c.name)}${kv('Client contact',c.contact.name+', '+c.contact.role)}${kv('Phone',c.contact.phone)}${kv('Segment',c.sg+' · Tier '+c.t)}${kv('Scope',`Annual compliance, ${c.anchors} anchors, ${c.lines} static lines, ${c.ladders} roof ladders`)}${kv('Sites',c.sites+', '+c.suburb+' NSW')}${kv('Access notes',c.access||'Call the contact 24 hours ahead')}${kv('Renewal month',c.renew!=null?full[c.renew]:'Set at booking')}${ft}</div>`;
+  if(d.k==='firm')return `<div class="docp">${hd('Firmable record',c.name,false)}${kv('Company',c.name)}${kv('Segment',c.sg)}${kv('Contact',c.contact.name+', '+c.contact.role)}${kv('Phone',c.contact.phone)}${kv('Email',c.contact.email)}${kv('Location',c.suburb+' NSW')}${kv('Sites (estimate)',c.sites)}${ft}</div>`;
+  return '';
+}
+function modalOpen(html,wide){$('#mbox').className='mbox'+(wide?' wide':'');$('#mbox').innerHTML='<button class="x" aria-label="Close">&times;</button>'+html;$('#modal').classList.add('on');$('#mbox .x').onclick=()=>$('#modal').classList.remove('on')}
+const modalClose=()=>$('#modal').classList.remove('on');
+
+function afterChange(){renderDrawer();if($('#v-cli').classList.contains('on'))drawClients()}
+function moveDeal(c,s,why){const d=c.deal;d.s=s;d.st=0;if(s!==1)d.a=d.a||1;syncDocs(c);buildTasks(c);drawBoard([d]);addFeed('#69BF4A',`${c.name} moved to "${stages[s]}".`);log(c,'#69BF4A',(why?why+' ':'')+`Moved to ${stages[s]}.`)}
+$('#drawer').addEventListener('click',e=>{
+  const c=cur;if(!c)return;const t=e.target;
+  if(t.closest('#dClose'))return closeDrawer();
+  const tb=t.closest('[data-dt]');if(tb){dtab=tb.dataset.dt;renderDrawer();$('#dBody').scrollTop=0;return}
+  const ac=t.closest('[data-act]');
+  if(ac){const a=ac.dataset.act,f=c.contact.name.split(' ')[0];
+    if(a==='msg'){closeDrawer();showTab('msg');openConv(c.name);return}
+    if(a==='call'){log(c,'#066AAB',`Outbound call to ${c.contact.name} from the 1300 number.`);toast(`Calling ${c.contact.phone} (demo, no call is made).`);afterChange()}
+    if(a==='email'){const body=c.kind==='client'?`Hi ${f},\n\nYour annual height safety check for ${c.name} is due in ${full[c.renew]}. Would you like us to book it in? Reply with a couple of dates that suit and we'll lock it in.\n\nThanks,\n${OWN[c.o]}\niSafe Access`:c.kind==='target'?`Hi ${f},\n\nI'm ${OWN[c.o]} from iSafe Access. We look after anchor point recertification and height safety for ${c.sg==='Strata'?'strata buildings':c.sg==='Education'?'schools':'sites'} across NSW. Would a quick call next week be useful to see if we can help?\n\nThanks,\n${OWN[c.o]}`:`Hi ${f},\n\nThanks for your time. ${c.deal.s<2?'To quote your annual compliance checks, could you upload your site list, roof plans and current certificates with this link: isafeaccess.com.au/docs':'Just checking in on the '+(c.v==='Proposal'?'proposal':'quote')+' we sent. Happy to answer any questions.'}\n\nThanks,\n${OWN[c.o]}\niSafe Access`;
+      modalOpen(`<div style="font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Email from the CRM</div><h2 style="margin:4px 0 4px">To ${c.contact.name}</h2><div style="font-size:12.5px;color:var(--soft);margin-bottom:10px">${c.contact.email}</div><textarea class="inp" id="mailBody" rows="9">${body}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="mailSend">Send</button><span style="font-size:12px;color:var(--soft)">Demo: nothing is actually sent.</span></div>`);
+      $('#mailSend').onclick=()=>{modalClose();log(c,'#069','Email sent: '+$('#mailBody').value.split('\n').filter(Boolean)[1].slice(0,70)+'...');toast('Email logged on the contact.');afterChange()}}
+    if(a==='log'){modalOpen(`<div style="font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Log call</div><h2 style="margin:4px 0 12px">${c.name}</h2><div class="row">${['No answer','Voicemail','Conversation','Not now','Not ICP'].map(o=>`<button class="btn ghost sm" data-o="${o}">${o}</button>`).join('')}</div><p style="font-size:12.5px;color:var(--soft);margin:14px 0 0">One tap logs the call and sets the next task.</p>`);
+      $$('#mbox [data-o]').forEach(b=>b.onclick=()=>{modalClose();const o=b.dataset.o;log(c,'#E9A21B','Call logged: '+o.toLowerCase()+'.');
+        if(c.kind==='deal'&&c.deal.s<=1&&(o==='No answer'||o==='Voicemail')){if(c.deal.s===0)moveDeal(c,1);c.deal.a=(c.deal.a||1)+1;buildTasks(c);drawBoard([c.deal]);toast(`Attempt ${c.deal.a} of 8 logged. Next attempt set.`)}
+        else if(c.kind==='deal'&&c.deal.s<=1&&o==='Conversation'){if(c.deal.s===0)moveDeal(c,1);c.docs.forEach(d=>{if(d.req&&d.st==='Not requested')d.st='Requested'});log(c,'#69BF4A','Document request sent with the upload link.');toast('Conversation logged. Document request sent.')}
+        else if(o==='Not now'){log(c,'#7A5BC7','Moved to "not now" nurture until 60 days before their renewal month.');toast('Moved to nurture. They come back before their renewal month.')}
+        else toast(o+' logged. Next task set.');
+        afterChange()})}
+    return}
+  const dv=t.closest('[data-doc]');if(dv){const d=c.docs[+dv.dataset.doc];modalOpen(docHTML(c,d)+`<div class="row" style="margin-top:12px"><button class="btn sm" id="dlDoc">Download</button><button class="btn sm ghost" id="shDoc">Email to ${c.contact.name.split(' ')[0]}</button></div>`,true);$('#dlDoc').onclick=()=>toast('Demo: the real file would download here.');$('#shDoc').onclick=()=>{modalClose();log(c,'#069',d.t+' emailed to '+c.contact.name+'.');toast(d.t+' sent to '+c.contact.name+'.');afterChange()};return}
+  const up=t.closest('[data-up]');if(up){const d=c.docs[+up.dataset.up],f=c.contact.name.split(' ')[0];d.st='Received';d.up=1;log(c,'#69BF4A',`${d.t} uploaded by ${f} through the upload link.`);
+    if(c.kind==='deal'&&c.docs.filter(x=>x.req).every(x=>x.st==='Received')&&c.deal.s<2){moveDeal(c,2,'All documents in.');log(c,'#069','Lee assigned for quoting.');toast('All documents in. Deal moved to Qualified and Lee is on the quote.')}else toast(d.t+' received. Saved to the contact and OneDrive.');
+    afterChange();return}
+  if(t.closest('[data-req]')){c.docs.forEach(d=>{if(d.req&&d.st==='Not requested')d.st='Requested'});if(c.deal.s===0)moveDeal(c,1);log(c,'#069','Document request sent with the upload link.');toast('Document request sent. Reminders go out every 2 days until they upload.');afterChange();return}
+  const td=t.closest('[data-tdone]');if(td){const k=c.tasks.splice(+td.dataset.tdone,1)[0];log(c,'#69BF4A','Task done: '+k.t+'.');
+    if(k.due==='renew'){const l=tasksBy[c.renew];if(l){const i=l.findIndex(x=>x.n===c.name);if(i>-1)l.splice(i,1)}drawTasks();log(c,'#069','Renewal booked. Handover task sent to Renee for Tradify.')}
+    toast(k.t+': done.');afterChange();return}
+  if(t.closest('#noteAdd')){const v=$('#note').value.trim();if(!v)return toast('Type a note first.');log(c,'#5E666E','Note: '+v.replace(/</g,'&lt;'));toast('Note saved to the history.');dtab='act';afterChange()}
+});
+$('#drawer').addEventListener('change',e=>{if(e.target.id==='dStage'&&cur){moveDeal(cur,+e.target.value);toast(cur.name+' moved to '+stages[cur.deal.s]+'. The next task is set.');afterChange()}});
+$('#ovl').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modal').classList.contains('on'))modalClose();else closeDrawer()});
+document.addEventListener('click',e=>{if(e.target.closest('#drawer,.modal,button,select,input,textarea'))return;const el=e.target.closest('[data-client]');if(el)openClient(el.dataset.client)});
+
+/* clients tab */
+let cKind='All',cq='';
+const KMAP={'Open deals':'deal','Compliance clients':'client','Target list':'target'};
+function drawClients(){
+  $('#cChips').innerHTML=['All','Open deals','Compliance clients','Target list'].map(s=>`<button class="chip${s===cKind?' on':''}" data-k="${s}">${s} <span style="opacity:.7">${s==='All'?Object.keys(CL).length:Object.values(CL).filter(c=>c.kind===KMAP[s]).length}</span></button>`).join('');
+  const kl={deal:['Open deal','p-blue'],client:['Compliance client','p-ok'],target:['Target list','p-grey']};
+  const rows=Object.values(CL).filter(c=>(cKind==='All'||c.kind===KMAP[cKind])&&(!cq||(c.name+' '+c.contact.name+' '+c.sg).toLowerCase().includes(cq)));
+  $('#cRows').innerHTML=rows.map(c=>`<tr data-client="${c.name}"><td><b>${c.name}</b><div class="hide-s" style="font-size:12px;color:var(--soft)">${c.suburb} NSW</div></td><td><span class="pill ${kl[c.kind][1]}">${kl[c.kind][0]}</span></td><td class="hide-s">${c.sg}</td><td class="hide-s">${c.contact.name}</td><td>${statusOf(c)}</td><td class="n hide-s">${c.docs.filter(d=>OKS.includes(d.st)).length}/${c.docs.length}</td><td>${av(c.o)}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--soft)">No matches.</td></tr>';
+}
+$('#cChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cKind=b.dataset.k;drawClients()};
+$('#cSearch').oninput=e=>{cq=e.target.value.trim().toLowerCase();drawClients()};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v==='cli')drawClients()});
+drawClients();
+function showTab(v){$(`#tabs button[data-v="${v}"]`).click()}
+
+/* MESSAGES: GoHighLevel conversations inbox */
+const fnm=n=>CL[n].contact.name.split(' ')[0];
+const CONV=[
+ {n:'Westbrook Strata Mgmt',ch:'SMS',u:1,m:[['sys','Website form submitted: annual compliance enquiry, 23 buildings.','Today 8:02am'],['out',`Hi ${fnm('Westbrook Strata Mgmt')}, thanks for your enquiry. Darnell from iSafe Access here. I'll call you in the next 15 minutes, or reply with a time that suits.`,'Today 8:02am · automatic'],['in','Thanks Darnell. I\'m in a meeting until 10, can you call after that?','Today 8:09am']],r:'Perfect, talk then.'},
+ {n:'Riverside Hospital',ch:'Email',u:1,m:[['out',`Hi ${fnm('Riverside Hospital')}, attached is our proposal for the annual compliance program across the campus. Happy to walk you through it.`,dt(12)],['sys','Follow up day 5: opened twice, no reply. Stuck alert sent to Darnell and Ross.',dt(7)],['in','Hi Darnell, sorry for the delay. Could you resend the proposal with Block C added? Our facilities committee meets Thursday.','Today 7:41am']],r:'Thanks, received. I\'ll put it to the committee on Thursday.'},
+ {n:'Kestrel Builders',ch:'Call',u:1,m:[['sys',`Missed call from ${CL['Kestrel Builders'].contact.phone} (34 seconds).`,'Today 7:55am'],['in',`Voicemail: "Hi, it's ${fnm('Kestrel Builders')} from Kestrel. Got your quote and it looks fine. Can you start on the Penrith job next week? Give me a call back."`,'Today 7:55am · transcribed'],['sys','Call back task created for Lee, due within the hour.','Today 7:55am']],r:'Great, next week works. Send through the booking.'},
+ {n:'Eastgate Plaza',ch:'Webchat',u:0,m:[['in','Do you also do the 6 monthly PPE inspections? We have about 15 harnesses.','Yesterday 4:40pm'],['out','Yes, we do. I\'ve added PPE inspections to your quote so you can see both together. Lee will send it today.','Yesterday 4:52pm']],r:'Perfect, thanks.'},
+ {n:'Lakeside Aged Care',ch:'SMS',u:0,m:[['sys','Renewal task opened: annual check due in January.',dt(9)],['out',`Hi ${fnm('Lakeside Aged Care')}, it's Renee from iSafe Access. Your annual anchor point check is due in January. Would the week of the 19th suit?`,dt(2)],['in','Yes please. Tuesday or Wednesday morning is best for us.','Yesterday 3:18pm']],r:'Lovely, see you then.'},
+ {n:'Hillview Public School',ch:'Email',u:0,m:[['sys','Site visit booked from the calendar link: Thursday 9:30am with Lee.',dt(1)],['in','Heads up that visitors need to sign in at the front office. The car park gate code is on the booking.','Yesterday 11:02am'],['out',`Thanks ${fnm('Hillview Public School')}, Lee will sign in at the office when he arrives. See you Thursday.`,'Yesterday 11:20am']],r:'Thanks!'},
+ {n:'Northgate Shopping Centre',ch:'Email',u:0,m:[['in','We accept the proposal. Please go ahead and book the inspection for February.',dt(4)],['out',`Thanks ${fnm('Northgate Shopping Centre')}, great to have you on board. Renee will be in touch to book the dates.`,dt(4)],['sys','Deal marked Won. Handover task created for Renee.',dt(4)]],r:'Sounds good.'},
+ {n:'Pinnacle Strata Group',ch:'Email',u:0,m:[['out',`Hi ${fnm('Pinnacle Strata Group')}, I'm Darnell from iSafe Access. We look after anchor point recertification for strata buildings across Sydney. Would a 10 minute call next week be useful?`,dt(5)],['sys','Call logged: called, follow up Tuesday.',dt(3)]],r:'Tuesday afternoon works, call me then.'}
+];
+let mf2='All',cv=null;
+const SNIPS=[['Upload link','here is the link to upload your site list, roof plans and certificates: isafeaccess.com.au/docs'],['Book a visit','you can pick a time for the site visit here: isafeaccess.com.au/book'],['Renewal','your annual anchor point check is coming up. Would you like us to book it in?'],['Quote sent','your quote is in your inbox. Any questions, just reply here.']];
+function badge(){const u=CONV.filter(c=>c.u).length;$('#msgBadge').textContent=u||'';$('#msgBadge').style.display=u?'':'none'}
+function drawConvs(){
+  $('#mChips').innerHTML=['All','Unread','SMS','Email','Call','Webchat'].map(s=>`<button class="chip${s===mf2?' on':''}" data-f="${s}">${s}</button>`).join('');
+  const list=CONV.filter(c=>mf2==='All'||(mf2==='Unread'?c.u:c.ch===mf2));
+  $('#convs').innerHTML=list.map(c=>{const last=c.m[c.m.length-1];return `<div class="conv${c===cv?' on':''}${c.u?' un':''}" data-cv="${CONV.indexOf(c)}">${av(CL[c.n].o)}<div class="tx"><b>${c.n}<span>${last[2].split(' · ')[0]}</span></b><small>${CL[c.n].contact.name} · <span class="ch ch-${c.ch}">${c.ch}</span></small><small>${last[0]==='out'?'You: ':''}${last[1]}</small></div>${c.u?'<span class="udot"></span>':''}</div>`}).join('')||'<div style="padding:14px;color:var(--soft)">Nothing here.</div>';
+  badge();
+}
+function drawThread(){
+  const c=cv;if(!c){$('#ith').innerHTML='';$('#msgs').innerHTML='<div style="color:var(--soft);text-align:center;margin-top:40px">Pick a conversation.</div>';return}
+  const k=CL[c.n];
+  $('#ith').innerHTML=`<div class="row" style="gap:10px"><button class="btn sm ghost back" id="mBack">Back</button><div><b style="font-family:var(--display);font-size:15px">${c.n}</b><div style="font-size:12px;color:var(--soft)">${k.contact.name} · ${k.contact.phone} · ${k.sg} · owner ${OWN[k.o]}</div></div></div><div class="row" style="gap:6px"><button class="btn sm ghost" data-client="${c.n}" id="mRec">Open record</button><button class="btn sm ghost" id="mCall">Call</button></div>`;
+  $('#msgs').innerHTML=c.m.map(x=>`<div class="bub ${x[0]}">${x[1]}${x[0]==='sys'?` · ${x[2]}`:`<small>${x[2]}</small>`}</div>`).join('');
+  $('#msgs').scrollTop=1e5;
+  $('#mCh').value=c.ch==='Email'?'Email':'SMS';
+  $('#snips').innerHTML=SNIPS.map((s,i)=>`<button class="chip" data-sn="${i}">${s[0]}</button>`).join('');
+}
+function openConv(n){let c=CONV.find(x=>x.n===n);if(!c){c={n,ch:'SMS',u:0,m:[],r:'Thanks, will do.'};CONV.unshift(c)}cv=c;c.u=0;mf2='All';drawConvs();drawThread();$('#inbox').classList.add('th');$('#mText').focus()}
+$('#mChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;mf2=b.dataset.f;drawConvs()};
+$('#convs').onclick=e=>{const el=e.target.closest('[data-cv]');if(el)openConv(CONV[+el.dataset.cv].n)};
+$('#ith').addEventListener('click',e=>{if(e.target.closest('#mBack')){$('#inbox').classList.remove('th');return}if(e.target.closest('#mRec'))openClient(cv.n);if(e.target.closest('#mCall')){log(CL[cv.n],'#066AAB','Outbound call from the inbox.');cv.m.push(['sys','Outbound call started from the 1300 number.','Today '+nowT()]);drawThread();toast('Calling '+CL[cv.n].contact.phone+' (demo, no call is made).')}});
+$('#snips').onclick=e=>{const b=e.target.closest('[data-sn]');if(!b||!cv)return;$('#mText').value=`Hi ${fnm(cv.n)}, ${SNIPS[+b.dataset.sn][1]}`;$('#mText').focus()};
+$('#mSend').onclick=()=>{
+  const c=cv,v=$('#mText').value.trim();if(!c)return toast('Pick a conversation first.');if(!v)return toast('Type a message first.');
+  const ch=$('#mCh').value;c.m.push(['out',v.replace(/</g,'&lt;'),'Today '+nowT()+' · '+ch]);$('#mText').value='';
+  log(CL[c.n],'#069',`${ch} sent: ${v.slice(0,70)}${v.length>70?'...':''}`);drawThread();drawConvs();toast(ch+' sent and logged on '+c.n+'.');
+  if(c.r){const r=c.r;c.r=null;setTimeout(()=>{c.m.push(['in',r,'Today '+nowT()]);if(cv===c)drawThread();else c.u=1;log(CL[c.n],'#069',`${CL[c.n].contact.name} replied by ${ch}.`);drawConvs();toast(CL[c.n].contact.name+' replied.')},2600)}
+};
+$('#mText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#mSend').click()});
+cv=CONV[0];drawConvs();drawThread();
+
+/* CALENDAR */
+const ETYPE={'Site visit':['#69BF4A','L'],'Sales meeting':['#7A5BC7','D'],'Follow up call':['#066AAB','D'],'Renewal booking':['#E9A21B','R'],'Team':['#24272A','']};
+const EV=[[0,'9:00am','Sales meeting','Westbrook Strata Mgmt'],[0,'11:00am','Site visit','Harbourside Strata'],[1,'10:00am','Sales meeting','Metro Rail Facilities'],[1,'2:00pm','Follow up call','Riverside Hospital'],[2,'9:30am','Site visit',"St Brigid's College"],[2,'1:00pm','Renewal booking','Lakeside Aged Care'],[3,'9:30am','Site visit','Hillview Public School'],[3,'11:30am','Sales meeting','Coastal Council Depots'],[4,'10:00am','Team','Weekly pipeline review'],[4,'1:30pm','Site visit','Summit Roofing Co']];
+const tmin=t=>{const m=t.match(/(\d+):(\d+)(am|pm)/);return(+m[1]%12+(m[3]==='pm'?12:0))*60+ +m[2]};
+const monday=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Sydney'}));const w=(d.getDay()+6)%7;if(w>4)d.setDate(d.getDate()+7);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
+const dayName=i=>{const d=new Date(monday);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})};
+const todayI=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Sydney'}));return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()))/864e5)})();
+function drawWeek(flash){
+  $('#week').innerHTML=[0,1,2,3,4].map(i=>`<div class="dayc${i===todayI?' today':''}"><h3>${dayName(i)}${i===todayI?' · today':''}</h3>${EV.filter(e=>e[0]===i).sort((a,b)=>tmin(a[1])-tmin(b[1])).map(e=>{const ty=ETYPE[e[2]],o=e[2]==='Team'?'':(CL[e[3]]&&e[2]!=='Site visit'?CL[e[3]].o:ty[1]);return `<div class="ev"${CL[e[3]]?` data-client="${e[3]}"`:''} style="border-left-color:${ty[0]}${flash===e?';box-shadow:0 0 0 2px var(--green)':''}"><div class="m">${e[1]} · ${e[2]}</div><b>${e[3]}</b><div class="m">${e[2]==='Team'?'Ross, Darnell, Renee, Lee':(o?OWN[o]:'')+(e[2]==='Site visit'?' · on site':e[2]==='Sales meeting'?' · Teams':' · phone')}</div></div>`}).join('')}</div>`).join('');
+  $('#calKey').innerHTML=Object.entries(ETYPE).filter(x=>x[0]!=='Team').map(x=>`<span class="row" style="gap:5px"><span class="dot" style="background:${x[1][0]};margin:0"></span>${x[0]}</span>`).join('');
+}
+let btype='Site visit';
+const BT={'Site visit':['60 min with Lee',[[1,'7:30am'],[1,'12:30pm'],[2,'11:00am'],[3,'1:00pm'],[4,'8:00am'],[4,'3:00pm']]],'Sales meeting':['30 min with Darnell, on Teams',[[0,'2:00pm'],[1,'3:30pm'],[2,'10:00am'],[2,'3:00pm'],[3,'2:30pm'],[4,'11:30am']]]};
+function drawBooking(){
+  $('#bType').innerHTML=Object.keys(BT).map(t=>`<button class="chip${t===btype?' on':''}" data-b="${t}">${t}</button>`).join('');
+  $('#bDay').textContent=BT[btype][0]+'. Free times this week:';
+  $('#slots').innerHTML=BT[btype][1].map((s,i)=>`<button class="btn sm ghost" data-sl="${i}">${dayName(s[0]).split(' ')[0]} ${s[1]}</button>`).join('')||'<span style="color:var(--soft);font-size:12px">Fully booked this week.</span>';
+}
+$('#bCo').innerHTML=Object.values(CL).filter(c=>c.kind!=='client').map(c=>`<option>${c.name}</option>`).join('');
+$('#bType').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;btype=b.dataset.b;drawBooking()};
+$('#slots').onclick=e=>{const b=e.target.closest('[data-sl]');if(!b)return;const s=BT[btype][1].splice(+b.dataset.sl,1)[0],n=$('#bCo').value,c=CL[n];const ev=[s[0],s[1],btype,n];EV.push(ev);drawWeek(ev);drawBooking();
+  log(c,'#069',`${btype} booked from the booking link: ${dayName(s[0])}, ${s[1]}. Confirmation sent, reminder text set for the day before.`);
+  if(c.kind==='deal'&&btype==='Site visit'&&c.deal.s<3){moveDeal(c,3,'Site visit booked.')}
+  addFeed('#069',`${n} booked a ${btype.toLowerCase()} for ${dayName(s[0])}, ${s[1]}.`);
+  toast(`${n}: ${btype.toLowerCase()} booked for ${dayName(s[0])} ${s[1]}. Confirmation and reminder sent.`)};
+drawWeek();drawBooking();
 })();
 </script>
 </body>
