@@ -103,6 +103,39 @@ input.i:focus,textarea.i:focus,select.i:focus{outline:0;border-color:var(--teal2
 .modal.on{display:flex}.modal .in{background:#fff;max-width:520px;width:100%;padding:28px;max-height:85vh;overflow:auto}
 @media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.steps,.sel{display:none}.logo img{height:30px}main{padding:22px 18px 120px}h1{font-size:30px}.bar{left:0;padding:12px 18px}.choice,.two{grid-template-columns:1fr}.mstep{display:block!important}.what{display:none}.go{white-space:nowrap;padding-left:20px;padding-right:20px;letter-spacing:.12em}.cardf .two{grid-template-columns:1fr 1fr}}
 .mstep{display:none;font:700 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;max-width:1000px}
+.tla{background:var(--bg);padding:0;position:sticky;top:20px}
+.sumc{background:#fff;border:1px solid var(--line);padding:22px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.sr{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}.sr:last-child{margin-bottom:0}
+.sr svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.6;margin-top:2px}
+.sr b{font:700 17px/1.35 var(--sans);display:block}.sr span{display:block;color:var(--mute);font-size:15px;line-height:1.55;margin-top:2px}
+.cal{margin:20px 0 14px}.dw,.dg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dw span{font:700 15px/1 var(--sans);color:var(--ink);padding:8px 0 14px}
+.cd{background:none;border:0;padding:6px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;color:var(--ink)}
+.cd b{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font:400 17px/1 var(--sans);transition:background .15s}
+.cd:hover:not(:disabled) b{background:#eef7f6}
+.cd:disabled{cursor:default;color:#b8bfc0}
+.cd.td b{color:#c0392b}
+.cd.on b{background:var(--teal2);color:#fff}
+.cd i{display:flex;gap:3px;height:6px;margin-top:-6px}.cd u{width:6px;height:6px;border-radius:50%;background:#dfe4e4}.cd u.g{background:#5cb85c}
+.cd.on i{visibility:hidden}
+.selc{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);background:#fff;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.selc svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.6;margin-top:2px}
+.selc b{display:block;font:700 17px/1.3 var(--sans)}.selc span{color:var(--mute)}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.rt h4{font:400 15px/1 var(--sans);color:var(--mute);letter-spacing:0;text-transform:none;margin:0 0 12px}
+.rd{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0 0 12px;font:400 16px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.rd input{width:20px;height:20px;margin:0;accent-color:var(--teal2)}
+.rd em{display:none;font-size:13.5px;color:var(--mute);margin-top:3px}.rd.on em{display:block}
+.rt .none{color:var(--mute);margin:0}
+.fd{margin-bottom:6px}.fl{font:400 15px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--mute);margin:18px 0 8px}.fl em{font-style:normal;color:#9aa2a3}
+.req{display:none;color:#c0392b;font-size:14px;margin-top:6px}.fd.bad .req{display:block}.fd.bad .i{border-color:#c0392b}
+.ph{display:flex}.ph span{background:#eef1f1;border:1px solid var(--line);border-right:0;padding:13px 12px;color:var(--mute)}.ph .i{flex:1;min-width:0}
+.cnt{display:block;text-align:right;color:var(--mute);font-size:12.5px;margin-top:4px}
+.rem{display:flex;align-items:center;gap:10px;font:400 16px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin:18px 0 0;cursor:pointer}
+.rem input{width:20px;height:20px;accent-color:var(--teal2)}.rem em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--teal2);color:#fff;font:700 11px/1 var(--sans)}
+#f5{margin-top:18px}
+@media (max-width:900px){.tl{grid-template-columns:1fr}.tla{position:static;order:-1}.cd b{width:40px;height:40px}.rt{gap:12px}}
 </style></head><body>
 <div class="app">
 <aside>
@@ -200,40 +233,68 @@ function treat(){var all=list(),pick;
   bar("Choose a time",!b.svc,function(){go(2)},b.svc?clean(b.svc.name)+" · "+b.svc.priceText:"")}
 
 /* 3 therapist and time */
-function when(){if(!plan){$("M").innerHTML='<div class="eyebrow">Therapist and time</div><h1>Pick a time</h1><div class="sk"></div>';bar("Continue",true);
+function hm(m){return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function endT(t){var m=+t.slice(0,2)*60+ +t.slice(3,5)+((b.svc&&b.svc.mins)||30);return hm(m)}
+function shortD(s){return dO(s).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"})}
+function sumCard(){var c=CL[b.clinic],r='<div class="sumc"><div class="sr"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>'+esc(clean(b.svc.name))+'</b></div>';
+  if(b.date&&step>=3)r+='<div class="sr"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>'+longD(b.date)+'</b></div>';
+  if(b.time&&step>=3)r+='<div class="sr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>'+ampm(b.time)+' - '+ampm(endT(b.time))+'</b></div>';
+  if(staffName()&&step>=3)r+='<div class="sr"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>'+esc(staffName())+'</b></div>';
+  return r+'<div class="sr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>'+c.name+'</b><span>'+c.line.replace(", ","<br>")+'</span></div></div></div>'}
+function when(){if(!plan){$("M").innerHTML='<div class="eyebrow">Therapist and time</div><h1>Day and time</h1><div class="sk"></div>';bar("Continue",true);
     return api("GET",API+"?view=plan&clinic="+b.clinic+"&service="+b.svc.id+"&staff="+b.staff).then(function(d){plan=d.ok?d:{days:[],team:[]};when()})}
-  var team=(plan.team||[]).filter(function(p){return p.next}),days=plan.days||[];
+  var team=(plan.team||[]).filter(function(p){return p.next}),days=plan.days||[],by={};days.forEach(function(x){by[x.date]=x});
   if(!b.date){var f=days.filter(function(x){return x.n})[0];b.date=f?f.date:""}
-  var max=Math.max.apply(null,days.map(function(x){return x.n}).concat([1]));
-  var h='<div class="eyebrow">Therapist and time</div><h1>Pick a time</h1><div class="staff"><button class="opt'+(!b.staff?" on":"")+'" data-p=""><b>No preference</b><span>First available</span></button>'+
-    team.map(function(p){return'<button class="opt'+(b.staff===p.id?" on":"")+'" data-p="'+p.id+'"><b>'+esc(p.name)+'</b><span>Next free '+dO(p.next.date).toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"})+'</span></button>'}).join("")+'</div>';
-  h+='<div class="days">'+days.map(function(x){var d=dO(x.date);return'<button class="day'+(x.date===b.date?" on":"")+'" data-d="'+x.date+'"'+(x.n?"":" disabled")+'><small>'+d.toLocaleDateString("en-AU",{timeZone:"UTC",weekday:"short"})+'</small><b>'+d.getUTCDate()+'</b><small>'+d.toLocaleDateString("en-AU",{timeZone:"UTC",month:"short"})+'</small><i style="--o:'+(x.n/max).toFixed(2)+'"></i></button>'}).join("")+'</div><div id="tl" class="times"></div>';
-  if(!days.some(function(x){return x.n}))h+='<p>No free times in the next 4 weeks. Please call '+CL[b.clinic].ph+'.</p>';
+  var today=days.length?days[0].date:"",st=dO(today),g0=new Date(st);g0.setUTCDate(g0.getUTCDate()-g0.getUTCDay());
+  var last=days.length?dO(days[days.length-1].date):st,g1=new Date(last);g1.setUTCDate(g1.getUTCDate()+(6-g1.getUTCDay()));
+  var cal='<div class="cal"><div class="dw">'+["S","M","T","W","T","F","S"].map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><div class="dg">';
+  for(var d=new Date(g0);d<=g1;d.setUTCDate(d.getUTCDate()+1)){var k=d.toISOString().slice(0,10),x=by[k],free=x&&x.n>0;
+    cal+='<button class="cd'+(k===b.date?" on":"")+(k===today?" td":"")+'" '+(free?'data-d="'+k+'"':"disabled")+'><b>'+d.getUTCDate()+'</b><i><u class="'+(x&&x.am?"g":"")+'"></u><u class="'+(x&&x.pm?"g":"")+'"></u></i></button>'}
+  cal+='</div></div>';
+  var h='<div class="eyebrow">Therapist and time</div><h1>Day and time</h1><div class="tl"><div class="tlm">'+
+    '<label style="margin-top:0">Therapist</label><select class="i" id="who"><option value="">No preference, first available</option>'+team.map(function(p){return'<option value="'+p.id+'"'+(b.staff===p.id?" selected":"")+'>'+esc(p.name)+', next free '+shortD(p.next.date)+'</option>'}).join("")+'</select>'+cal;
+  if(b.date){var n=Math.round((dO(b.date)-st)/864e5);h+='<div class="selc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><b>Select a time for '+shortD(b.date).replace(/^(\w+)/,"$1,")+'</b><span>'+(n===0?"Today":n===1?"Tomorrow":"In "+n+" days")+'</span></div></div><div id="tl" class="rt"></div>'}
+  else h+='<p>No free times in the next 4 weeks. Please call '+CL[b.clinic].ph+'.</p>';
+  h+='</div><aside class="tla">'+sumCard()+'</aside></div>';
   $("M").innerHTML=h;
-  [].forEach.call(document.querySelectorAll("[data-p]"),function(x){x.onclick=function(){b.staff=x.dataset.p;b.date="";b.time="";b.pick="";plan=null;rail();when()}});
-  [].forEach.call(document.querySelectorAll("[data-d]"),function(x){x.onclick=function(){b.date=x.dataset.d;b.time="";rail();when()}});
-  bar("Continue",!b.time,function(){go(3)});
+  $("who").onchange=function(){b.staff=this.value;b.date="";b.time="";b.pick="";plan=null;rail();when()};
+  [].forEach.call(document.querySelectorAll("[data-d]"),function(x){x.onclick=function(){b.date=x.dataset.d;b.time="";b.pick="";rail();when()}});
+  bar("Continue",!b.time,function(){go(3)},b.time?longD(b.date)+", "+ampm(b.time)+(staffName()?" with "+staffName():""):"");
   if(!b.date)return;
   $("tl").innerHTML='<div class="sk" style="height:60px"></div>';
   api("GET",API+"?view=slots&clinic="+b.clinic+"&service="+b.svc.id+"&date="+b.date+"&staff="+b.staff).then(function(d){
-    var t=d.ok?d.times:[],g=function(l,a){return a.length?'<h4>'+l+'</h4><div class="tg">'+a.map(function(x){return'<button class="time'+(b.time===x.start?" on":"")+'" data-t="'+x.start+'" data-w="'+x.staff+'">'+ampm(x.start)+'</button>'}).join("")+'</div>':""};
-    $("tl").innerHTML=g("Morning",t.filter(function(x){return x.start<"12:00"}))+g("Afternoon",t.filter(function(x){return x.start>="12:00"&&x.start<"17:00"}))+g("Evening",t.filter(function(x){return x.start>="17:00"}))||"<p>No times that day.</p>";
-    [].forEach.call(document.querySelectorAll("[data-t]"),function(x){x.onclick=function(){b.time=x.dataset.t;b.pick=x.dataset.w;rail();[].forEach.call(document.querySelectorAll("[data-t]"),function(y){y.classList.toggle("on",y===x)});bar("Continue",false,function(){go(3)},longD(b.date)+", "+ampm(b.time)+(staffName()?" with "+staffName():""))}})})}
+    var t=d.ok?d.times:[],col=function(l,a){return'<div><h4>'+l+'</h4>'+(a.length?a.map(function(x){var on=b.time===x.start;return'<label class="rd'+(on?" on":"")+'"><input type="radio" name="tm" data-t="'+x.start+'" data-w="'+x.staff+'"'+(on?" checked":"")+'><span>'+ampm(x.start)+'<em>ends '+ampm(endT(x.start))+'</em></span></label>'}).join(""):'<p class="none">No times</p>')+'</div>'};
+    $("tl").innerHTML=t.length?col("Morning",t.filter(function(x){return x.start<"12:00"}))+col("Afternoon",t.filter(function(x){return x.start>="12:00"})):"<p>No times that day.</p>";
+    [].forEach.call(document.querySelectorAll("[data-t]"),function(x){x.onchange=function(){b.time=x.dataset.t;b.pick=x.dataset.w;rail();
+      [].forEach.call(document.querySelectorAll(".rd"),function(y){y.classList.toggle("on",y.contains(x))});
+      bar("Continue",false,function(){go(3)},longD(b.date)+", "+ampm(b.time)+(staffName()?" with "+staffName():""))}})})}
 
 /* 4 details */
-function details(){var h='<div class="eyebrow">Your details</div><h1>'+(found?"Check your details":"Tell us about you")+'</h1><div class="form"><div class="two"><div><label>First name</label><input class="i" id="f1" autocomplete="given-name" value="'+esc(me.first)+'"></div><div><label>Last name</label><input class="i" id="f2" autocomplete="family-name" value="'+esc(me.last)+'"></div></div>'+
-  '<label>Mobile</label><input class="i" id="f3" inputmode="tel" autocomplete="tel" value="'+esc(me.phone)+'">'+
-  '<label>Email'+(found&&found.emailHint?" (we have "+esc(found.emailHint)+", leave blank to keep it)":"")+'</label><input class="i" id="f4" type="email" autocomplete="email" value="'+esc(me.email)+'">'+
-  (found?"":'<label>Date of birth</label><input class="i" id="f6" type="date" value="'+esc(me.dob)+'">')+
-  '<label>Anything we should know? (optional)</label><textarea class="i" id="f5" rows="3">'+esc(me.notes)+'</textarea><input id="hp" style="display:none" tabindex="-1" autocomplete="off"><p class="err" id="er"></p></div>';
+function details(){var tried=false,mob=me.phone.replace(/\D/g,"").replace(/^61/,"").replace(/^0/,""),saved={};
+  if(!found){try{saved=JSON.parse(localStorage.getItem("slx_me")||"{}")}catch(e){}["first","last","email","dob"].forEach(function(k){if(!me[k]&&saved[k])me[k]=saved[k]});if(!mob&&saved.phone)mob=saved.phone}
+  var fld=function(id,lab,inp,opt){return'<div class="fd" id="w'+id+'"><label class="fl">'+lab+(opt?' <em>(optional)</em>':'')+'</label>'+inp+'<small class="req">This field is required</small></div>'};
+  var h='<div class="eyebrow">Your details</div><h1>Enter your details</h1><div class="tl"><div class="tlm"><div class="form">'+
+    '<div class="two">'+fld("f1","First name",'<input class="i" id="f1" autocomplete="given-name" value="'+esc(me.first)+'">')+fld("f2","Last name",'<input class="i" id="f2" autocomplete="family-name" value="'+esc(me.last)+'">')+'</div>'+
+    fld("f4","Email"+(found&&found.emailHint?' <em>(we have '+esc(found.emailHint)+', leave blank to keep it)</em>':""),'<input class="i" id="f4" type="email" autocomplete="email" value="'+esc(me.email)+'">')+
+    '<div class="two">'+fld("f3","Mobile phone",'<div class="ph"><span>+61</span><input class="i" id="f3" inputmode="tel" autocomplete="tel-national" placeholder="4xx xxx xxx" value="'+esc(mob)+'"></div>')+fld("f7","Other phone",'<input class="i" id="f7" inputmode="tel" value="'+esc(me.other||"")+'">',1)+'</div>'+
+    (found?"":fld("f6","Date of birth",'<input class="i" id="f6" type="date" value="'+esc(me.dob)+'">',1))+
+    '<div class="fd"><textarea class="i" id="f5" rows="3" maxlength="250" placeholder="Comments (optional)">'+esc(me.notes)+'</textarea><small class="cnt" id="cnt"></small></div>'+
+    (found?"":'<label class="rem"><input type="checkbox" id="rm"'+(saved.first?" checked":"")+'> Remember me <em title="Saves your name, email and mobile on this device only">i</em></label>')+
+    '<input id="hp" style="display:none" tabindex="-1" autocomplete="off"><p class="err" id="er"></p></div></div><aside class="tla">'+sumCard()+'</aside></div>';
   $("M").innerHTML=h;
-  var ok=function(){var p=$("f3").value.replace(/\D/g,"").replace(/^614/,"04"),e=$("f4").value.trim();return $("f1").value.trim().length>1&&/^04\d{8}$/.test(p)&&(found&&!e?true:/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))};
-  ["f1","f2","f3","f4"].forEach(function(i){$(i).oninput=function(){$("go").disabled=!ok()}});
-  bar("Continue to deposit",!ok(),function(){me.first=$("f1").value.trim();me.last=$("f2").value.trim();me.phone=$("f3").value.trim();me.email=$("f4").value.trim();me.notes=$("f5").value.trim();if($("f6"))me.dob=$("f6").value;
+  var ph=function(){var p=$("f3").value.replace(/\D/g,"").replace(/^61/,"").replace(/^0/,"");return /^4\d{8}$/.test(p)?"0"+p:""};
+  var em=function(){var e=$("f4").value.trim();return found&&!e?true:/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)};
+  var chk=function(){var bad={f1:$("f1").value.trim().length<2,f2:!$("f2").value.trim(),f4:!em(),f3:!ph()};
+    Object.keys(bad).forEach(function(k){$("w"+k).classList.toggle("bad",tried&&bad[k])});return!Object.keys(bad).some(function(k){return bad[k]})};
+  var cnt=function(){$("cnt").textContent="You have "+(250-$("f5").value.length)+" chars left."};cnt();$("f5").oninput=cnt;
+  ["f1","f2","f3","f4"].forEach(function(i){$(i).oninput=chk});
+  bar("Book",false,function(){tried=true;if(!chk()){$("er").textContent="Please fill in the fields marked in red.";return}$("er").textContent="";
+    me.first=$("f1").value.trim();me.last=$("f2").value.trim();me.phone=ph();me.email=$("f4").value.trim();me.other=$("f7").value.trim();me.notes=$("f5").value.trim();if($("f6"))me.dob=$("f6").value;
+    if($("rm")){if($("rm").checked)localStorage.setItem("slx_me",JSON.stringify({first:me.first,last:me.last,email:me.email,phone:me.phone.slice(1),dob:me.dob}));else localStorage.removeItem("slx_me")}
     $("go").disabled=true;$("go").textContent="Holding your time...";
-    api("POST",API,{action:"book",clinic:b.clinic,service:b.svc.id,date:b.date,time:b.time,staff:b.pick||b.staff,first:me.first,last:me.last,phone:me.phone,email:me.email,notes:(me.notes+(me.dob?" (DOB "+me.dob+")":"")+(found?" Existing client.":" New client.")).trim(),website:$("hp").value}).then(function(d){
-      if(!d.ok){$("go").disabled=false;$("go").textContent="Continue to deposit";$("er").textContent=/taken|free/.test(d.error||"")?"Sorry, that time was just taken. Please go back and pick another.":(d.error||"That didn't go through.");return}
-      done=d.appt;go(done.deposit&&!done.paid?4:5)})})}
+    api("POST",API,{action:"book",clinic:b.clinic,service:b.svc.id,date:b.date,time:b.time,staff:b.pick||b.staff,first:me.first,last:me.last,phone:me.phone,email:me.email,notes:(me.notes+(me.other?" Other phone "+me.other+".":"")+(me.dob?" (DOB "+me.dob+")":"")+(found?" Existing client.":" New client.")).trim(),website:$("hp").value}).then(function(d){
+      if(!d.ok){$("go").disabled=false;$("go").textContent="Book";$("er").textContent=/taken|free/.test(d.error||"")?"Sorry, that time was just taken. Please go back and pick another.":(d.error||"That didn't go through.");return}
+      done=d.appt;go(done.deposit&&!done.paid?4:5)})},(longD(b.date)+", "+ampm(b.time)))}
 
 /* 5 deposit ($100, non refundable, used on the day). Card and Afterpay go live once Stripe is connected. */
 var method="card";
