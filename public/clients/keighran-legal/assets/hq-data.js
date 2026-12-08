@@ -9,7 +9,7 @@ const STAGES=["New enquiry","Replied","Capability statement sent","Costs agreeme
 
 const USERS=[
  {id:"duane",name:"Duane Keighran",short:"Duane",role:"Managing Director",access:"Owner",email:"duane@keighranlegal.com",color:"#C24C27"},
- {id:"cindy",name:"Cindy Fuller",short:"Cindy",role:"Operations Manager",access:"Admin",email:"cindy@keighranlegal.com",color:"#22466F"},
+ {id:"cindy",name:"Cindy Fuller",short:"Cindy",role:"Operations Manager",access:"Admin",email:"cindy@keighranlegal.com",color:"#36616A"},
  {id:"caitlin",name:"Caitlin",short:"Caitlin",role:"Client relationships",access:"Team",email:"caitlin@keighranlegal.com",color:"#1F7A4D"}
 ];
 
