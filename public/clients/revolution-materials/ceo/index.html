@@ -286,6 +286,7 @@ function render(){
   $("#app").innerHTML=`<div class="app">
    <aside class="side" id="side"><div class="brand"><span class="mk">RM</span><div><b>Revolution HQ</b><small>Metals and Fasteners</small></div></div>
     <nav class="nav">${nav}<div class="grp">GoHighLevel</div>
+     <button data-act="outlook" data-v="0" data-nav="1">${I("ext")}<span>Connect Outlook</span></button>
      <button onclick="window.open('${ghl("/dashboard")}','_blank')">${I("ext")}<span>Open GoHighLevel</span></button></nav>
     <div class="sync"><div><i style="${LIVE.errors&&LIVE.errors.length?"background:#f59e0b":""}"></i>${LIVE.errors&&LIVE.errors.length?"Partly synced":"GoHighLevel connected"}</div><div class="faint xs" style="margin:6px 0 8px">${esc(LIVE.location?LIVE.location.name:"")}<br>Synced ${LIVE.syncedAt?clock(LIVE.syncedAt):""}</div><a href="#" data-act="refresh">Refresh now</a></div></aside>
    <div class="main">
@@ -345,10 +346,19 @@ const kpi=(l,v,d,cls,go,id)=>`<div class="card kpi" id="${id}" data-go="${go}"><
 
 /* ---------- inbox ---------- */
 const CH_TAG={"Website RFQ":"or","Email":"blue","SMS":"ok","Call":""};
+const OUTLOOK_KEY="rmhq-outlook-ok";
+const outlookOk=()=>{try{return localStorage.getItem(OUTLOOK_KEY)==="1"}catch(e){return false}};
+const OUTLOOK_STEPS=["Click <b>Connect Outlook</b>. Your GoHighLevel profile opens in a new tab (sign in to GoHighLevel if it asks).","Scroll down to <b>Email (2-way sync)</b>, pick <b>Outlook</b> and click <b>Connect</b>.","Sign in with your work Microsoft 365 email (jpicot@revolutionmaterials.com.au) and click <b>Accept</b> on the permissions screen.","Check the address shows as connected, then come back here and click <b>I've connected it</b>."];
+function outlookCard(full){
+  if(outlookOk()&&!full)return "";
+  return `<div class="card" style="margin-bottom:14px"><div class="cb"><div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="grow" style="min-width:240px"><b>${outlookOk()?"Outlook is connected":"Connect your Outlook email"}</b><div class="sm mut" style="margin-top:4px">Emails between you and your customers then show here and on each customer in GoHighLevel, and replies you send from here go out from your own Outlook address. It takes about a minute.</div>
+  <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">How to connect, step by step</summary><ol class="sm" style="margin:8px 0 0 18px;line-height:1.6">${OUTLOOK_STEPS.map(x=>`<li>${x}</li>`).join("")}</ol><div class="xs mut" style="margin-top:6px">Good to know: only emails with people already in GoHighLevel sync (to bring in someone new, add them as a contact first). Old emails from before you connect don't come across, and attachments over 3 MB don't sync. If it ever stops syncing, connect it again the same way.</div></details></div>
+  <div class="row" style="gap:8px"><a class="btn pri" href="${ghl("/settings/profile")}" target="_blank" rel="noopener">${I("ext")} Connect Outlook</a>${outlookOk()?`<button class="btn" data-act="outlook" data-v="0">Show again</button>`:`<button class="btn" data-act="outlook" data-v="1">I've connected it</button>`}</div></div></div></div>`;
+}
 VIEW.inbox=()=>{
   const list=S.convos.slice().sort((a,b)=>last(b).at-last(a).at).filter(v=>match(C(v.c).co+" "+C(v.c).name+" "+v.msgs.map(m=>m.text).join(" ")));
   const v=S.convos.find(x=>x.id===ui.sel);
-  return `<div class="inbox ${v?"sel":""}"><div class="ilist">${list.map(x=>{const c=C(x.c),m=last(x);return `<div class="ci ${x.unread?"unread":""} ${v&&v.id===x.id?"on":""}" data-go="inbox/${x.id}">${avatar(c.name,c.i)}<div class="grow"><div class="row"><b class="grow ell">${esc(c.name)}</b><span class="xs faint nw">${rel(m.at)}</span></div><div class="xs mut ell" style="margin-bottom:3px">${esc(c.co)} <span class="tag ${CH_TAG[x.ch]}" style="margin-left:4px;padding:1px 6px">${x.ch}</span></div><div class="p">${m.me?"You: ":""}${esc(m.text)}</div></div></div>`}).join("")||'<div class="empty">No conversations match.</div>'}</div>
+  return outlookCard()+`<div class="inbox ${v?"sel":""}"><div class="ilist">${list.map(x=>{const c=C(x.c),m=last(x);return `<div class="ci ${x.unread?"unread":""} ${v&&v.id===x.id?"on":""}" data-go="inbox/${x.id}">${avatar(c.name,c.i)}<div class="grow"><div class="row"><b class="grow ell">${esc(c.name)}</b><span class="xs faint nw">${rel(m.at)}</span></div><div class="xs mut ell" style="margin-bottom:3px">${esc(c.co)} <span class="tag ${CH_TAG[x.ch]}" style="margin-left:4px;padding:1px 6px">${x.ch}</span></div><div class="p">${m.me?"You: ":""}${esc(m.text)}</div></div></div>`}).join("")||'<div class="empty">No conversations match.</div>'}</div>
    <div class="thread">${v?thread(v):`<div class="empty" style="margin:auto">${S.convos.length?"Pick a conversation. Emails, texts, calls and website enquiries all land here from GoHighLevel.":"No conversations in GoHighLevel yet."}</div>`}</div></div>`;
 };
 const last=v=>v.msgs[v.msgs.length-1];
@@ -847,6 +857,7 @@ const ACT={
   close:closeModal,
   bg(e){if(e.target.classList.contains("mod"))closeModal()},
   quote(e,el){quoteModal(el.dataset.id)},
+  outlook(e,el){try{localStorage.setItem(OUTLOOK_KEY,el.dataset.v)}catch(x){}toast(el.dataset.v==="1"?`${I("ok")} Thanks. The Outlook card is hidden. Connect Outlook in the side menu brings it back.`:"Outlook card is back on the Inbox.");if(el.dataset.nav&&!location.hash.startsWith("#/inbox")){location.hash="#/inbox";return}render()},
   cust(e,el){if(e.target.closest("a[target]")||(el.tagName==="TR"&&e.target.closest("button")))return;e.preventDefault();if(el.dataset.id)custOpen(el.dataset.id)},
   cumode(e,el){CU.mode=el.dataset.m;custModal();const f=document.querySelector(CU.mode==="task"?'[data-cx="title"]':'[data-cx="text"]');if(f)f.focus()},
   cureload(e){e.preventDefault();CU.loading=true;CU.err="";custModal();custLoad()},
