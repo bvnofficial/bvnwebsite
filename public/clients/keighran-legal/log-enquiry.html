@@ -11,7 +11,7 @@
 body{background:var(--navy)}
 .wrap{max-width:440px;margin:0 auto;padding:18px 16px 40px}
 .top2{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
-.top2 img{width:38px;height:38px;border-radius:9px;background:#fff;padding:4px}
+.top2{flex-direction:column;align-items:flex-start}.top2 img{height:28px;width:auto;display:block}
 .card{padding:18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer}
@@ -23,7 +23,7 @@ body{background:var(--navy)}
 <body>
 <div class="demo-bar">Demo with sample data. Names, matters and figures are made up.</div>
 <div class="wrap">
-  <div class="top2"><img src="assets/keighran-k.png" alt=""><div><b>Log a phone enquiry</b><br><small style="opacity:.7">About 30 seconds, straight after the call</small></div></div>
+  <div class="top2"><img src="assets/kla-logo-white.png" alt="Keighran Legal + Advisory + Care" class="kla-logo"><div><b>Log a phone enquiry</b><br><small style="opacity:.7">About 30 seconds, straight after the call</small></div></div>
   <div class="card" id="formCard">
     <label class="f"><span>Who took the call?</span><div class="seg" data-seg="by"><button class="on">Duane</button><button>Cindy</button><button>Caitlin</button></div></label>
     <label class="f"><span>Client or company</span><input class="i" id="name" autocomplete="off"></label>
