@@ -153,6 +153,23 @@ body.ctmode .page{padding-right:calc((100vw - 236px)*.54 + 34px)}
 .ctf.flash{animation:ctflash 1.6s}@keyframes ctflash{0%,40%{background:rgba(232,96,16,.14);box-shadow:0 0 0 6px rgba(232,96,16,.14);border-radius:10px}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 @media(max-width:1100px){body.ctmode .page{padding-right:26px}#pvwrap.show{display:none}#pvwrap.show.open{display:flex;inset:10px;width:auto;top:10px;z-index:80}.pvx,.pvbtn{display:inline-flex}}
 .srcl{padding:6px 16px}.srci{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line2)}.srci:last-child{border-bottom:0}.srcn{width:22px;flex:none;padding-top:9px;color:var(--mut);font-size:12px;font-weight:600}.srcf{display:grid;gap:8px;min-width:0}.srcf .srch{font-weight:700}.srcf textarea{resize:vertical;min-height:70px;line-height:1.5;font:inherit;font-size:13.5px}.srcb{display:flex;gap:4px;flex:none;padding-top:4px}.btn[disabled]{opacity:.45;cursor:default}.nwsw{display:flex;align-items:center;gap:14px;padding:16px 18px;flex-wrap:wrap}.tgl{position:relative;width:48px;height:28px;border-radius:99px;border:0;background:#cbd3de;cursor:pointer;flex:none;transition:background .2s}.tgl::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.tgl[aria-checked=true]{background:#16a34a}.tgl[aria-checked=true]::after{transform:translateX(20px)}.tgl[disabled]{opacity:.5;cursor:default}.nwp{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line2)}.nwp:last-child{border-bottom:0}.nwf{display:grid;gap:8px;min-width:0}.nwf .nwt{font-weight:700}.nwf textarea{resize:vertical;min-height:80px;line-height:1.5;font:inherit;font-size:13.5px}.nwd{max-width:170px}.nwph{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nwph figure{position:relative;margin:0;width:92px;height:70px;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#f3f5f8}.nwph img{width:100%;height:100%;object-fit:cover;display:block}.nwph figure button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px;line-height:22px;padding:0}.nwph figure b{position:absolute;left:4px;bottom:3px;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:4px;font-weight:600}@media(max-width:640px){.nwp{flex-wrap:wrap}.nwp .srcb{width:100%;justify-content:flex-end}}@media(max-width:640px){.srci{flex-wrap:wrap}.srcb{width:100%;justify-content:flex-end}}
+/* customer notes, calls and tasks */
+.cuh{font-size:13px;font-weight:700;margin:20px 0 2px;display:flex;align-items:center;gap:8px}
+.cuadd{border:1px solid var(--line);border-radius:14px;padding:14px;background:#FAFAFB}
+.cuadd textarea.inp{resize:vertical;min-height:70px;font:inherit}
+.tk{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line2)}
+.tk:first-child{border-top:0}
+.tkc{width:22px;height:22px;border-radius:7px;border:1.5px solid #C9CED6;background:#fff;display:grid;place-items:center;flex:none;margin-top:1px;cursor:pointer;color:#fff;padding:0}
+.tkc:hover{border-color:var(--ok)}
+.tkc .ico{width:14px;height:14px}
+.tk.done .tkc{background:var(--ok);border-color:var(--ok)}
+.tk.done .tkt{text-decoration:line-through;color:var(--mut)}
+.nt{padding:12px 0;border-top:1px solid var(--line2)}
+.nt:first-child{border-top:0}
+.ntb{white-space:pre-wrap;margin-top:6px;word-break:break-word}
+.cued{display:grid;gap:8px;margin-top:4px}
+.cued textarea.inp{resize:vertical;min-height:60px;font:inherit}
+.tkg{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px}
 </style>
 </head>
 <body>
@@ -248,6 +265,7 @@ function brief(st){
   else parts.push("Every conversation has been read");
   parts.push(st.open.length?`${st.open.length} open ${st.open.length===1?"deal is":"deals are"} worth ${kfmt(st.openV)}`:"There are no open deals in GoHighLevel yet");
   if(st.stale.length)parts.push(`${st.stale.length} ${st.stale.length===1?"needs":"need"} a follow up`);
+  const td=tasksDue();if(td.length)parts.push(`${td.length} follow up ${td.length===1?"task is":"tasks are"} due today or overdue`);
   const od=S.invoices.filter(v=>ivStatus(v)==="Overdue");
   if(od.length)parts.push(`${od.length} ${od.length===1?"invoice is":"invoices are"} overdue`);
   return {hi:`Good ${h<12?"morning":h<17?"afternoon":"evening"}, Jim`,txt:parts.join(". ")+`. ${st.wk.length} new ${st.wk.length===1?"contact":"contacts"} came in over the last 7 days.`};
@@ -255,14 +273,14 @@ function brief(st){
 function weekly(){const out=[],t=now();for(let i=11;i>=0;i--){const a=t-(i+1)*7*DAY,b=t-i*7*DAY;out.push(S.contacts.filter(c=>c.at>a&&c.at<=b).length)}return out}
 
 /* ============ layout ============ */
-const NAV=[["grp","Sales (GoHighLevel)"],["overview","Overview","home"],["inbox","Inbox","inbox"],["pipeline","Pipeline","pipe"],["quotes","Deals","quote"],["invoices","Invoices","inv"],["grp","Insight"],["reports","Reports","rep"],["customers","Customers","users"],["grp","Marketing"],["emails","Email follow ups","msg"],["grp","Website"],["content","Text and photos","pic"],["news","News","spark"],["sourced","Materials supplied","cube"]];
-const TITLES={overview:"Overview",inbox:"Inbox",pipeline:"Pipeline",quotes:"Deals",invoices:"Invoices",reports:"Reports",customers:"Customers",sourced:"Materials supplied",content:"Text and photos",news:"News",emails:"Email follow ups"};
+const NAV=[["grp","Sales (GoHighLevel)"],["overview","Overview","home"],["inbox","Inbox","inbox"],["tasks","Tasks","clock"],["pipeline","Pipeline","pipe"],["quotes","Deals","quote"],["invoices","Invoices","inv"],["grp","Insight"],["reports","Reports","rep"],["customers","Customers","users"],["grp","Marketing"],["emails","Email follow ups","msg"],["grp","Website"],["content","Text and photos","pic"],["news","News","spark"],["sourced","Materials supplied","cube"]];
+const TITLES={overview:"Overview",inbox:"Inbox",tasks:"Tasks",pipeline:"Pipeline",quotes:"Deals",invoices:"Invoices",reports:"Reports",customers:"Customers",sourced:"Materials supplied",content:"Text and photos",news:"News",emails:"Email follow ups"};
 function render(){
   const p=(location.hash.replace(/^#\/?/,"")||"overview").split("/");
   ui.view=TITLES[p[0]]?p[0]:"overview";ui.sel=p[1]||null;
   const body=VIEW[ui.view](stats());
   const st=stats();
-  const badge={inbox:st.unrep.length,pipeline:st.stale.length,invoices:S.invoices.filter(v=>ivStatus(v)==="Overdue").length};
+  const badge={inbox:st.unrep.length,tasks:tasksDue().length,pipeline:st.stale.length,invoices:S.invoices.filter(v=>ivStatus(v)==="Overdue").length};
   const nav=NAV.map(n=>n[0]==="grp"?`<div class="grp">${n[1]}</div>`:`<button class="${ui.view===n[0]?"on":""}" data-go="${n[0]}">${I(n[2])}<span>${n[1]}</span>${badge[n[0]]?`<span class="bdg">${badge[n[0]]}</span>`:""}</button>`).join("");
   const unread=S.notices.filter(n=>n.unread).length;
   $("#app").innerHTML=`<div class="app">
@@ -373,7 +391,7 @@ function quoteModal(id){
    ${canSend?`<p class="xs mut" style="margin:10px 2px 0">${I("spark")} Prices pre filled from your price list for these grades and sizes. Change any line and the total updates.</p>`:""}
    ${o.lost?`<p class="sm" style="margin-top:12px"><span class="tag bad">Lost</span> ${esc(o.lost)}</p>`:""}
   </div>
-  <div class="mf"><button class="btn" data-go="inbox/${(S.convos.find(v=>v.c===o.c)||{}).id||""}" ${S.convos.find(v=>v.c===o.c)?"":"disabled"}>${I("msg")} Conversation</button>
+  <div class="mf"><button class="btn" data-act="cust" data-id="${o.c}">${I("users")} Notes and tasks</button><button class="btn" data-go="inbox/${(S.convos.find(v=>v.c===o.c)||{}).id||""}" ${S.convos.find(v=>v.c===o.c)?"":"disabled"}>${I("msg")} Conversation</button>
    <a class="btn pri gtag" href="${ghl("/opportunities/list")}" target="_blank" rel="noopener">${I("ext")} Open in GoHighLevel</a></div>`);
 }
 
@@ -381,8 +399,107 @@ function quoteModal(id){
 VIEW.customers=()=>{
   const rows=S.contacts.filter(c=>match(c.co+" "+c.name+" "+c.city)).map(c=>{const os=S.opps.filter(o=>o.c===c.id);return{c,os,won:os.filter(o=>o.stage==="Won").reduce((a,o)=>a+val(o),0),open:os.filter(o=>!["Won","Lost"].includes(o.stage)).reduce((a,o)=>a+val(o),0),lastAt:Math.max(...os.map(o=>o.at),c.at||0),owe:S.invoices.filter(v=>v.c===c.id&&!v.paidAt&&!v.draft).reduce((a,v)=>a+ivTot(v),0)}}).sort((a,b)=>b.lastAt-a.lastAt);
   return `<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>Company</th><th>Contact</th><th>Location</th><th class="r">Won</th><th class="r">Open</th><th class="r">Owing</th><th>Last activity</th><th></th></tr></thead><tbody>
-  ${rows.length?"":'<tr><td colspan="8" class="empty">No contacts match.</td></tr>'}${rows.map(r=>`<tr class="${r.c.fresh?"new":""}"><td><b>${esc(r.c.co)}</b></td><td>${esc(r.c.name)}<div class="xs mut">${[r.c.phone,r.c.email].filter(Boolean).map(esc).join(" · ")}</div></td><td>${esc(r.c.city)}</td><td class="r">${r.won?money(r.won):'<span class="faint">None yet</span>'}</td><td class="r">${r.open?money(r.open):'<span class="faint">None</span>'}</td><td class="r">${r.owe?`<a href="#/invoices" style="color:var(--or);font-weight:600">${money(r.owe)}</a>`:'<span class="faint">None</span>'}</td><td class="mut nw">${r.lastAt?rel(r.lastAt):""}</td><td class="r nw"><a class="btn s gtag" href="${ghl("/contacts/detail/"+r.c.id)}" target="_blank" rel="noopener" title="Open in GoHighLevel">${I("ext")}</a> ${r.os[0]?`<button class="btn s" data-act="quote" data-id="${r.os[0].id}">Open deal</button>`:""}</td></tr>`).join("")}
+  ${rows.length?"":'<tr><td colspan="8" class="empty">No contacts match.</td></tr>'}${rows.map(r=>`<tr class="ck ${r.c.fresh?"new":""}" data-act="cust" data-id="${r.c.id}"><td><b>${esc(r.c.co)}</b>${openTasksFor(r.c.id)?`<div class="xs" style="color:var(--or)">${openTasksFor(r.c.id)} open ${openTasksFor(r.c.id)===1?"task":"tasks"}</div>`:""}</td><td>${esc(r.c.name)}<div class="xs mut">${[r.c.phone,r.c.email].filter(Boolean).map(esc).join(" · ")}</div></td><td>${esc(r.c.city)}</td><td class="r">${r.won?money(r.won):'<span class="faint">None yet</span>'}</td><td class="r">${r.open?money(r.open):'<span class="faint">None</span>'}</td><td class="r">${r.owe?`<a href="#/invoices" style="color:var(--or);font-weight:600">${money(r.owe)}</a>`:'<span class="faint">None</span>'}</td><td class="mut nw">${r.lastAt?rel(r.lastAt):""}</td><td class="r nw"><button class="btn s" data-act="cust" data-id="${r.c.id}">Notes and tasks</button> <a class="btn s gtag" href="${ghl("/contacts/detail/"+r.c.id)}" target="_blank" rel="noopener" title="Open in GoHighLevel">${I("ext")}</a> ${r.os[0]?`<button class="btn s" data-act="quote" data-id="${r.os[0].id}">Open deal</button>`:""}</td></tr>`).join("")}
   </tbody></table></div></div>`;
+};
+
+/* ---------- customer notes, calls and follow up tasks (saved on the contact in GoHighLevel) ---------- */
+let TASKS=null;
+const OUTC=["Spoke with them","Left a message","No answer","Wrong number"];
+const CU={id:null,notes:[],tasks:[],busy:false,loading:false,err:"",mode:"note",d:{},edit:null};
+const p2=n=>String(n).padStart(2,"0");
+const dtl=t=>{const d=new Date(t);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const fromDtl=v=>{const t=v?new Date(v).getTime():NaN;return isNaN(t)?0:t};
+const tomorrow9=()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d.getTime()};
+const endToday=()=>{const d=new Date();d.setHours(23,59,59,999);return d.getTime()};
+const whenTxt=t=>new Date(t).toLocaleString("en-AU",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const dueCls=t=>t<now()?"bad":t<=endToday()?"warn":"";
+const tasksDue=()=>(TASKS||[]).filter(t=>!t.done&&t.due<=endToday());
+const openTasksFor=id=>(TASKS||[]).filter(t=>!t.done&&t.c===id).length;
+const opts=(xs,v)=>xs.map(([k,l])=>`<option value="${esc(k)}" ${k===v?"selected":""}>${esc(l)}</option>`).join("");
+const sortTasks=a=>a.sort((x,y)=>Number(x.done)-Number(y.done)||x.due-y.due);
+async function hq(method,url,body){
+  const r=await fetch(url,{method,credentials:"same-origin",cache:"no-store",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){location.reload();throw new Error("Please sign in again.")}
+  const d=await r.json().catch(()=>({ok:false}));
+  if(!d.ok)throw new Error(d.error||"Could not reach GoHighLevel.");
+  return d;
+}
+async function tasksLoad(){
+  try{const d=await hq("GET","/api/rm-hq/tasks?done=1");const was=JSON.stringify(TASKS);TASKS=d.tasks;
+    if(was!==JSON.stringify(TASKS)){const ae=document.activeElement;if(!(ae&&ae.dataset&&(ae.dataset.src!=null||ae.dataset.ct||ae.dataset.ctr||ae.dataset.em||ae.dataset.nw!=null||ae.id==="q")))render()}}
+  catch(e){if(TASKS===null){TASKS=[];if(ui.view==="tasks")render()}}
+}
+function custOpen(id,mode){
+  Object.assign(CU,{id,notes:[],tasks:[],busy:false,loading:true,err:"",mode:mode||"note",d:{dir:"out",outcome:OUTC[0],due:dtl(tomorrow9()),text:"",title:""},edit:null});
+  custModal();custLoad();
+}
+async function custLoad(){
+  const id=CU.id;
+  try{const d=await hq("GET","/api/rm-hq/contact?id="+encodeURIComponent(id));if(CU.id!==id)return;CU.notes=d.notes;CU.tasks=sortTasks(d.tasks);CU.err=""}
+  catch(e){if(CU.id!==id)return;CU.err=e.message}
+  CU.loading=false;custModal();
+}
+function taskRow(t,who){
+  const ed=!who&&CU.edit&&CU.edit.task===t.id;
+  if(ed)return `<div class="tk"><div class="grow cued"><input class="inp" data-ce="title" value="${esc(CU.edit.title)}" maxlength="200" aria-label="Task">
+    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="xs mut">Due</span><input class="inp" type="datetime-local" data-ce="due" value="${esc(CU.edit.due)}" style="width:auto"></div>
+    <textarea class="inp" rows="2" data-ce="text" maxlength="2000" placeholder="Details (optional)">${esc(CU.edit.text)}</textarea>
+    <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn s ghost" data-act="edcancel">Cancel</button><button class="btn s pri" data-act="tksave" data-id="${t.id}" ${CU.busy?"disabled":""}>Save task</button></div></div></div>`;
+  return `<div class="tk ${t.done?"done":""}"><button class="tkc" data-act="tkdone" data-id="${t.id}" data-c="${esc(t.c||CU.id)}" aria-label="${t.done?"Mark as not done":"Mark as done"}" title="${t.done?"Mark as not done":"Mark as done"}">${t.done?I("ok"):""}</button>
+   <div class="grow"><div class="b sm tkt">${esc(t.title)}</div>${t.body?`<div class="xs mut" style="white-space:pre-wrap">${esc(t.body)}</div>`:""}
+   <div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap"><span class="tag ${t.done?"ok":dueCls(t.due)}">${t.done?"Done":(t.due<now()?"Overdue, was due ":"Due ")+whenTxt(t.due)}</span>${who?`<a href="#" class="xs b" data-act="cust" data-id="${esc(t.c)}">${esc(C(t.c).co)}${C(t.c).co!==C(t.c).name?" · "+esc(C(t.c).name):""}</a>`:""}</div></div>
+   ${who?"":`<button class="btn s ghost" data-act="tkedit" data-id="${t.id}">Edit</button><button class="btn s ghost" data-act="tkdel" data-id="${t.id}">Delete</button>`}</div>`;
+}
+function noteRow(n){
+  if(CU.edit&&CU.edit.note===n.id)return `<div class="nt"><div class="cued"><textarea class="inp" rows="4" data-ce="text" maxlength="5000" aria-label="Note">${esc(CU.edit.text)}</textarea>
+    <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn s ghost" data-act="edcancel">Cancel</button><button class="btn s pri" data-act="ntsave" data-id="${n.id}" ${CU.busy?"disabled":""}>Save note</button></div></div></div>`;
+  return `<div class="nt"><div class="row" style="gap:8px"><span class="tag ${n.call?"blue":""}">${n.call?I("phone")+" Call":I("msg")+" Note"}</span><span class="xs faint grow">${whenTxt(n.at)}${n.edited?", edited":""}</span>
+   <button class="btn s ghost" data-act="ntedit" data-id="${n.id}">Edit</button><button class="btn s ghost" data-act="ntdel" data-id="${n.id}">Delete</button></div><div class="sm ntb">${esc(n.body)}</div></div>`;
+}
+function custModal(){
+  if(!CU.id)return;
+  const c=C(CU.id),m=CU.mode,d=CU.d;
+  const seg=`<div class="seg">${[["note","Note"],["call","Call"],["task","Task"]].map(([k,l])=>`<button class="${m===k?"on":""}" data-act="cumode" data-m="${k}">${l}</button>`).join("")}</div>`;
+  const form=m==="note"?`<textarea class="inp" rows="3" data-cx="text" maxlength="5000" placeholder="What you talked about, what they need, anything to remember">${esc(d.text)}</textarea>`
+   :m==="call"?`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><select class="inp" data-cx="dir" style="width:auto" aria-label="Call direction">${opts([["out","I called them"],["in","They called me"]],d.dir)}</select><select class="inp" data-cx="outcome" style="width:auto" aria-label="Outcome">${opts(OUTC.map(x=>[x,x]),d.outcome)}</select></div><textarea class="inp" rows="3" data-cx="text" maxlength="5000" placeholder="What was said (optional)">${esc(d.text)}</textarea>`
+   :`<input class="inp" data-cx="title" maxlength="200" placeholder="What needs doing, for example: Send quote for 316 round bar" value="${esc(d.title)}">
+     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><span class="xs mut">Due</span><input class="inp" type="datetime-local" data-cx="due" value="${esc(d.due)}" style="width:auto"></div>
+     <textarea class="inp" rows="2" data-cx="text" maxlength="2000" placeholder="Details (optional)" style="margin-top:8px">${esc(d.text)}</textarea>`;
+  const open=CU.tasks.filter(t=>!t.done),done=CU.tasks.filter(t=>t.done);
+  const body=CU.loading?`<p class="sm mut">Loading notes and tasks from GoHighLevel</p>`
+   :`<div class="cuh">${I("clock")} Follow up tasks <span class="xs faint">${open.length} open</span></div>
+     ${open.length?open.map(t=>taskRow(t)).join(""):`<p class="sm faint" style="margin:6px 0">No open tasks for this customer.</p>`}
+     ${done.length?`<details style="margin-top:6px"><summary class="xs mut" style="cursor:pointer">${done.length} done</summary>${done.map(t=>taskRow(t)).join("")}</details>`:""}
+     <div class="cuh">${I("msg")} Notes and calls <span class="xs faint">${CU.notes.length}</span></div>
+     ${CU.notes.length?CU.notes.map(noteRow).join(""):`<p class="sm faint" style="margin:6px 0">No notes yet.</p>`}`;
+  const h=`<div class="mh">${avatar(c.name,c.i)}<h2>${esc(c.co)}<div class="sm mut" style="font-weight:500;letter-spacing:0">${c.co!==c.name?esc(c.name)+" · ":""}${[c.phone,c.email].filter(Boolean).map(esc).join(" · ")}</div></h2><button class="btn ghost" data-act="close" aria-label="Close">${I("x")}</button></div>
+  <div class="mb" data-cu="${esc(CU.id)}">
+   ${CU.err?`<p class="sm" style="color:var(--bad);margin:0 0 12px">${esc(CU.err)} <a href="#" data-act="cureload">Try again</a></p>`:""}
+   <div class="cuadd"><div class="row" style="margin-bottom:10px;gap:8px"><b class="grow">Add to ${esc(c.name.split(" ")[0]||c.co)}</b>${seg}</div>${form}
+    <div class="row" style="margin-top:10px;gap:8px"><span class="xs faint grow">Saves to this customer in GoHighLevel</span><button class="btn pri" data-act="cusave" ${CU.busy||CU.loading?"disabled":""}>${CU.busy?"Saving":m==="task"?"Add task":m==="call"?"Log call":"Add note"}</button></div></div>
+   ${body}
+  </div>
+  <div class="mf">${c.phone?`<a class="btn" href="tel:${esc(c.phone.replace(/[^0-9+]/g,""))}">${I("phone")} Call</a>`:""}<a class="btn pri gtag" href="${ghl("/contacts/detail/"+c.id)}" target="_blank" rel="noopener">${I("ext")} Open in GoHighLevel</a></div>`;
+  const box=$("#mod .box");
+  if(box&&box.querySelector("[data-cu]")){const sc=box.scrollTop;box.innerHTML=h;box.scrollTop=sc}else modal(h);
+}
+function taskSync(t){
+  if(!t)return;
+  const i=CU.tasks.findIndex(x=>x.id===t.id);if(CU.id&&t.c===CU.id||i>=0){if(i>=0)CU.tasks[i]=Object.assign({},CU.tasks[i],t);else CU.tasks.push(t);sortTasks(CU.tasks)}
+  if(TASKS){const j=TASKS.findIndex(x=>x.id===t.id);if(j>=0)TASKS[j]=Object.assign({},TASKS[j],t);else TASKS.push(t);sortTasks(TASKS)}
+}
+VIEW.tasks=()=>{
+  if(TASKS===null){tasksLoad();return `<div class="card"><p class="sm mut" style="padding:18px;margin:0">Loading tasks from GoHighLevel</p></div>`}
+  const t0=now(),eod=endToday(),wk=eod+6*DAY;
+  const open=TASKS.filter(t=>!t.done&&match(C(t.c).co+" "+C(t.c).name+" "+t.title+" "+t.body));
+  const grp=[["Overdue",open.filter(t=>t.due<t0)],["Today",open.filter(t=>t.due>=t0&&t.due<=eod)],["Next 7 days",open.filter(t=>t.due>eod&&t.due<=wk)],["Later",open.filter(t=>t.due>wk)],["Done in the last 14 days",TASKS.filter(t=>t.done).slice(0,40)]];
+  const people=S.contacts.slice().sort((a,b)=>a.co.localeCompare(b.co));
+  return `<div class="g">
+   <div class="card"><div class="ch"><h3>Add a follow up task</h3></div><div style="padding:0 16px 16px" class="row"><select class="inp" id="tkpick" style="max-width:420px" aria-label="Choose a customer"><option value="">Choose a customer</option>${people.map(c=>`<option value="${esc(c.id)}">${esc(c.co)}${c.co!==c.name?" · "+esc(c.name):""}</option>`).join("")}</select></div></div>
+   <div class="card"><div class="ch"><h3>Tasks</h3><span class="mut sm">${open.length} open, saved in GoHighLevel</span></div><div style="padding:0 16px 14px">
+   ${grp.map(([l,xs])=>xs.length?`<div class="tkg">${l} (${xs.length})</div>${xs.map(t=>taskRow(t,true)).join("")}`:"").join("")||`<p class="sm faint" style="margin:10px 0">No tasks yet. Open a customer and choose Task to add one.</p>`}
+   </div></div></div>`;
 };
 
 /* ---------- invoices ---------- */
@@ -715,7 +832,7 @@ const match=s=>!ui.q||s.toLowerCase().includes(ui.q.toLowerCase());
 
 /* ============ actions ============ */
 function modal(h){$("#mod").innerHTML=`<div class="mod" data-act="bg"><div class="box">${h}</div></div>`}
-function closeModal(){$("#mod").innerHTML=""}
+function closeModal(){$("#mod").innerHTML="";CU.id=null;CU.edit=null}
 function toast(msg,cls){const t=document.createElement("div");t.className="toast "+(cls||"");t.innerHTML=msg;$("#toasts").appendChild(t);setTimeout(()=>{t.style.transition=".3s";t.style.opacity=0;setTimeout(()=>t.remove(),300)},4200)}
 function phone(title,msg){const p=document.createElement("div");p.className="phone";p.innerHTML=`<span class="ic">${I("msg")}</span><div class="grow"><div class="row"><b class="grow sm">${esc(title)}</b><span class="xs faint">now</span></div><div class="sm">${esc(msg)}</div></div>`;document.body.appendChild(p);setTimeout(()=>{p.style.transition=".4s";p.style.opacity=0;p.style.transform="translateY(-20px)";setTimeout(()=>p.remove(),400)},5200)}
 function notice(text,go){S.notices.unshift({text,at:now(),go,unread:true})}
@@ -730,6 +847,62 @@ const ACT={
   close:closeModal,
   bg(e){if(e.target.classList.contains("mod"))closeModal()},
   quote(e,el){quoteModal(el.dataset.id)},
+  cust(e,el){if(e.target.closest("a[target]")||(el.tagName==="TR"&&e.target.closest("button")))return;e.preventDefault();if(el.dataset.id)custOpen(el.dataset.id)},
+  cumode(e,el){CU.mode=el.dataset.m;custModal();const f=document.querySelector(CU.mode==="task"?'[data-cx="title"]':'[data-cx="text"]');if(f)f.focus()},
+  cureload(e){e.preventDefault();CU.loading=true;CU.err="";custModal();custLoad()},
+  edcancel(){CU.edit=null;custModal()},
+  async cusave(){
+    const id=CU.id,m=CU.mode,d=CU.d;let body;
+    if(m==="note"){if(!d.text.trim()){toast("Write the note first.");return}body={id,kind:"note",text:d.text}}
+    else if(m==="call")body={id,kind:"call",dir:d.dir,outcome:d.outcome,text:d.text};
+    else{const due=fromDtl(d.due);if(!d.title.trim()){toast("Give the task a title.");return}if(!due){toast("Pick a due date and time.");return}body={id,kind:"task",title:d.title,text:d.text,due:new Date(due).toISOString()}}
+    CU.busy=true;custModal();
+    try{const r=await hq("POST","/api/rm-hq/contact",body);
+      if(r.note)CU.notes.unshift(r.note);
+      if(r.task){r.task.c=r.task.c||id;taskSync(r.task)}
+      CU.d.text="";CU.d.title="";CU.d.due=dtl(tomorrow9());
+      toast(`${I("ok")} ${m==="task"?"Task added":m==="call"?"Call logged":"Note added"}. It's on the customer in GoHighLevel too.`);
+      if(r.task&&ui.view!=="content")render()}
+    catch(e){toast("Not saved. "+e.message)}
+    CU.busy=false;custModal();
+  },
+  async tkdone(e,el){
+    const tid=el.dataset.id,c=el.dataset.c,t=CU.tasks.find(x=>x.id===tid)||(TASKS||[]).find(x=>x.id===tid);if(!t||el.disabled)return;
+    const want=!t.done;el.disabled=true;
+    try{await hq("PATCH","/api/rm-hq/contact",{id:c,taskId:tid,completed:want});taskSync(Object.assign({},t,{done:want,c}));toast(`${I("ok")} ${want?"Marked as done":"Marked as not done"}.`)}
+    catch(err){toast("Not changed. "+err.message)}
+    if(CU.id)custModal();render();
+  },
+  tkedit(e,el){const t=CU.tasks.find(x=>x.id===el.dataset.id);if(!t)return;CU.edit={task:t.id,title:t.title,text:t.body,due:dtl(t.due)};custModal()},
+  async tksave(e,el){
+    const ed=CU.edit,due=fromDtl(ed.due);if(!ed.title.trim()){toast("Give the task a title.");return}if(!due){toast("Pick a due date and time.");return}
+    CU.busy=true;custModal();
+    try{const r=await hq("PATCH","/api/rm-hq/contact",{id:CU.id,taskId:el.dataset.id,title:ed.title,text:ed.text,due:new Date(due).toISOString()});r.task.c=r.task.c||CU.id;taskSync(r.task);CU.edit=null;toast(`${I("ok")} Task saved.`);render()}
+    catch(err){toast("Not saved. "+err.message)}
+    CU.busy=false;custModal();
+  },
+  async tkdel(e,el){
+    const t=CU.tasks.find(x=>x.id===el.dataset.id);if(!t||!confirm(`Delete the task "${t.title}"? It's removed from GoHighLevel too.`))return;
+    CU.busy=true;custModal();
+    try{await hq("DELETE","/api/rm-hq/contact",{id:CU.id,taskId:t.id});CU.tasks=CU.tasks.filter(x=>x.id!==t.id);if(TASKS)TASKS=TASKS.filter(x=>x.id!==t.id);toast(`${I("ok")} Task deleted.`);render()}
+    catch(err){toast("Not deleted. "+err.message)}
+    CU.busy=false;custModal();
+  },
+  ntedit(e,el){const n=CU.notes.find(x=>x.id===el.dataset.id);if(!n)return;CU.edit={note:n.id,text:n.body};custModal();const f=document.querySelector('[data-ce="text"]');if(f)f.focus()},
+  async ntsave(e,el){
+    if(!CU.edit.text.trim()){toast("A note can't be empty. Delete it instead.");return}
+    CU.busy=true;custModal();
+    try{const r=await hq("PATCH","/api/rm-hq/contact",{id:CU.id,noteId:el.dataset.id,text:CU.edit.text});const i=CU.notes.findIndex(x=>x.id===r.note.id);if(i>=0)CU.notes[i]=r.note;CU.edit=null;toast(`${I("ok")} Note saved.`)}
+    catch(err){toast("Not saved. "+err.message)}
+    CU.busy=false;custModal();
+  },
+  async ntdel(e,el){
+    const n=CU.notes.find(x=>x.id===el.dataset.id);if(!n||!confirm(`Delete this ${n.call?"call log":"note"}? It's removed from GoHighLevel too.`))return;
+    CU.busy=true;custModal();
+    try{await hq("DELETE","/api/rm-hq/contact",{id:CU.id,noteId:n.id});CU.notes=CU.notes.filter(x=>x.id!==n.id);toast(`${I("ok")} Deleted.`)}
+    catch(err){toast("Not deleted. "+err.message)}
+    CU.busy=false;custModal();
+  },
   call(e,el){window.open(ghl("/contacts/detail/"+el.dataset.id),"_blank")},
   useai(){},send:inGhl,sendq:inGhl,follow:inGhl,win:inGhl,source:inGhl,
   inv(e,el){invModal(el.dataset.id)},
@@ -820,9 +993,11 @@ document.addEventListener("click",e=>{
   if(g){const to=g.dataset.go;if(!to||to.endsWith("/"))return;closeModal();ui.bell=false;$("#side")&&$("#side").classList.remove("open");if(location.hash==="#/"+to)render();else location.hash="#/"+to}
   else if(ui.bell&&!e.target.closest(".bell")){ui.bell=false;render()}
 });
-document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.ctimg){ctUpload(e.target.dataset.ctimg,e.target.files[0]);return}if(e.target.dataset&&e.target.dataset.nwimg!=null){const fs=[...e.target.files];e.target.value="";nwUpload(+e.target.dataset.nwimg,fs);return}if(e.target.id==="pipesel"){PIPE=e.target.value;try{localStorage.setItem("rmhq-pipe",PIPE)}catch(x){}setStages();render()}});
+document.addEventListener("change",e=>{if(e.target.id==="tkpick"){const v=e.target.value;e.target.value="";if(v)custOpen(v,"task");return}if(e.target.dataset&&(e.target.dataset.cx||e.target.dataset.ce)){if(e.target.dataset.cx)CU.d[e.target.dataset.cx]=e.target.value;else if(CU.edit)CU.edit[e.target.dataset.ce]=e.target.value;return}if(e.target.dataset&&e.target.dataset.ctimg){ctUpload(e.target.dataset.ctimg,e.target.files[0]);return}if(e.target.dataset&&e.target.dataset.nwimg!=null){const fs=[...e.target.files];e.target.value="";nwUpload(+e.target.dataset.nwimg,fs);return}if(e.target.id==="pipesel"){PIPE=e.target.value;try{localStorage.setItem("rmhq-pipe",PIPE)}catch(x){}setStages();render()}});
 document.addEventListener("input",e=>{
   if(e.target.id==="q"){ui.q=e.target.value;ui.focusQ=true;render();return}
+  if(e.target.dataset&&e.target.dataset.cx){CU.d[e.target.dataset.cx]=e.target.value;return}
+  if(e.target.dataset&&e.target.dataset.ce){if(CU.edit)CU.edit[e.target.dataset.ce]=e.target.value;return}
   if(e.target.dataset.em){const it=ui.em&&ui.em.find(x=>x.key===e.target.dataset.em);if(it){ui.emVals[it.key]=e.target.value;const card=e.target.closest(".card"),pv=card&&card.querySelector(".empv");if(pv){const ks=[...card.querySelectorAll("[data-em]")].map(x=>x.dataset.em);if(ks.length===2)pv.outerHTML=emPreview(ks[0],ks[1])}
     if(!ui.emDirty){ui.emDirty=true;const st=$("#emstate");if(st){st.textContent="Not saved yet";st.className="";st.style.color="var(--or)";st.style.fontWeight="600"}const b=document.querySelector('[data-act="emsave"]');if(b)b.disabled=false}}return}
   if(e.target.dataset&&e.target.dataset.ctr){rtSync(e.target);return}
@@ -835,7 +1010,7 @@ document.addEventListener("input",e=>{
 addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 addEventListener("hashchange",render);
 document.addEventListener("focusin",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.ct;if(k&&ui.view==="content")pvShow(k)});
-addEventListener("beforeunload",e=>{if(ui.srcDirty||ui.ctDirty||ui.emDirty||ui.nwDirty||ui.nwUp){e.preventDefault();e.returnValue=""}});
+addEventListener("beforeunload",e=>{if(CU.busy||(CU.id&&((CU.d.text||"").trim()||(CU.d.title||"").trim()||CU.edit))||ui.srcDirty||ui.ctDirty||ui.emDirty||ui.nwDirty||ui.nwUp){e.preventDefault();e.returnValue=""}});
 /* drag and drop on the pipeline */
 let dragId=null;
 document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".op");if(!c)return;dragId=c.dataset.id;c.classList.add("drag");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragId)});
@@ -860,6 +1035,7 @@ async function load(fresh){
     if(d.configured===false){fail("GoHighLevel is not connected yet. The token still needs adding on the server.");return}
     if(d.failed||!d.contacts){fail("Could not reach GoHighLevel. Trying again in a minute.");return}
     adopt(d);const ae=document.activeElement;if(!((ui.view==="sourced"||ui.view==="content"||ui.view==="emails"||ui.view==="news")&&(ui.srcDirty||ui.ctDirty||ui.emDirty||ui.nwDirty||ui.ctUp||ui.nwUp||(ae&&ae.dataset&&(ae.dataset.src!=null||ae.dataset.ct||ae.dataset.ctr||ae.dataset.em||ae.dataset.nw!=null)))))render();
+    tasksLoad();
     if(fresh)toast(`${I("ok")} Updated from GoHighLevel`);
   }catch(e){fail("Could not reach GoHighLevel. Trying again in a minute.")}
   finally{loading=false}
