@@ -261,7 +261,7 @@ export function graphError(r: { status: number; data: J | null }): string {
   const msg = String(r.data?.error?.message || "");
   if (msg.startsWith("not-configured")) return "Microsoft 365 is not connected yet.";
   if (msg.startsWith("signin:")) return "Microsoft refused the sign in. Check the tenant ID, client ID and secret (the secret may have expired).";
-  if (r.status === 401 || r.status === 403) return "Microsoft refused access to the mailbox. Check the Exchange role assignment in the admin guide.";
+  if (r.status === 401 || r.status === 403) return "Microsoft refused access to the mailbox. If the admin guide was only just finished, wait up to 2 hours (Microsoft takes that long to apply the access), then try again. Otherwise check the Exchange role assignment in the admin guide.";
   if (r.status === 404) return "Microsoft could not find that mailbox or message.";
   return msg ? `Microsoft said: ${msg.slice(0, 200)}` : `Microsoft 365 error ${r.status}.`;
 }
