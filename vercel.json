@@ -1,6 +1,16 @@
 {
   "crons": [
-    { "path": "/api/tintgard-servicem8-sync", "schedule": "0 15 * * *" },
-    { "path": "/api/blog/generate", "schedule": "0 9 * * *" }
+    {
+      "path": "/api/tintgard-servicem8-sync",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/blog/generate",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/rm-hq/m365/renew",
+      "schedule": "30 20 * * *"
+    }
   ]
 }

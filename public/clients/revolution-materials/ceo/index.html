@@ -286,7 +286,7 @@ function render(){
   $("#app").innerHTML=`<div class="app">
    <aside class="side" id="side"><div class="brand"><span class="mk">RM</span><div><b>Revolution HQ</b><small>Metals and Fasteners</small></div></div>
     <nav class="nav">${nav}<div class="grp">GoHighLevel</div>
-     <button data-act="outlook" data-v="0" data-nav="1">${I("ext")}<span>Connect Outlook</span></button>
+     <button data-act="outlook" data-v="0" data-nav="1">${I("msg")}<span>Outlook</span></button>
      <button onclick="window.open('${ghl("/dashboard")}','_blank')">${I("ext")}<span>Open GoHighLevel</span></button></nav>
     <div class="sync"><div><i style="${LIVE.errors&&LIVE.errors.length?"background:#f59e0b":""}"></i>${LIVE.errors&&LIVE.errors.length?"Partly synced":"GoHighLevel connected"}</div><div class="faint xs" style="margin:6px 0 8px">${esc(LIVE.location?LIVE.location.name:"")}<br>Synced ${LIVE.syncedAt?clock(LIVE.syncedAt):""}</div><a href="#" data-act="refresh">Refresh now</a></div></aside>
    <div class="main">
@@ -346,14 +346,28 @@ const kpi=(l,v,d,cls,go,id)=>`<div class="card kpi" id="${id}" data-go="${go}"><
 
 /* ---------- inbox ---------- */
 const CH_TAG={"Website RFQ":"or","Email":"blue","SMS":"ok","Call":""};
-const OUTLOOK_KEY="rmhq-outlook-ok";
-const outlookOk=()=>{try{return localStorage.getItem(OUTLOOK_KEY)==="1"}catch(e){return false}};
-const OUTLOOK_STEPS=["Click <b>Connect Outlook</b>. Your GoHighLevel profile opens in a new tab (sign in to GoHighLevel if it asks).","Scroll down to <b>Email (2-way sync)</b>, pick <b>Outlook</b> and click <b>Connect</b>.","Sign in with your work Microsoft 365 email (jpicot@revolutionmaterials.com.au) and click <b>Accept</b> on the permissions screen.","Check the address shows as connected, then come back here and click <b>I've connected it</b>."];
-function outlookCard(full){
-  if(outlookOk()&&!full)return "";
-  return `<div class="card" style="margin-bottom:14px"><div class="cb"><div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="grow" style="min-width:240px"><b>${outlookOk()?"Outlook is connected":"Connect your Outlook email"}</b><div class="sm mut" style="margin-top:4px">Emails between you and your customers then show here and on each customer in GoHighLevel, and replies you send from Conversations in GoHighLevel go out from your own Outlook address. It takes about a minute.</div>
-  <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">How to connect, step by step</summary><ol class="sm" style="margin:8px 0 0 18px;line-height:1.6">${OUTLOOK_STEPS.map(x=>`<li>${x}</li>`).join("")}</ol><div class="xs mut" style="margin-top:6px">Good to know: only emails with people already in GoHighLevel sync (to bring in someone new, add them as a contact first). Old emails from before you connect don't come across, and attachments over 3 MB don't sync. If it ever stops syncing, connect it again the same way.</div></details></div>
-  <div class="row" style="gap:8px"><a class="btn pri" href="${ghl("/settings/profile")}" target="_blank" rel="noopener">${I("ext")} Connect Outlook</a>${outlookOk()?`<button class="btn" data-act="outlook" data-v="0">Show again</button>`:`<button class="btn" data-act="outlook" data-v="1">I've connected it</button>`}</div></div></div></div>`;
+/* Outlook: Microsoft 365 connection (server reads Jim's mailbox, read only, and copies
+   every email with a customer onto that customer in GoHighLevel). */
+const MS={t:0,busy:false,data:null,err:"",hist:{}};
+async function msLoad(){MS.busy=true;try{MS.data=await hq("GET","/api/rm-hq/m365");MS.err=""}catch(e){MS.err=e.message}finally{MS.busy=false;MS.t=Date.now()}if(ui.view==="inbox")render();if(CU.id)custModal()}
+const msOn=()=>!!(MS.data&&MS.data.connected);
+function outlookCard(){
+  if(!MS.busy&&Date.now()-MS.t>300000)setTimeout(msLoad,0);
+  if(!MS.data&&!MS.err)return "";
+  const d=MS.data||{},mb=esc((d.mailboxes||[])[0]||"your mailbox");
+  const wrap=(title,txt,extra)=>`<div class="card" style="margin-bottom:14px"><div class="cb"><b>${title}</b><div class="sm mut" style="margin-top:4px">${txt}</div>${extra||""}</div></div>`;
+  if(MS.err)return wrap("Outlook","Could not check the Outlook connection just now: "+esc(MS.err));
+  if(!d.connected)return wrap(d.error?"Outlook connection needs attention":"Outlook connection: being set up",d.error?esc(d.error):"Your Microsoft 365 admin is following the setup guide. Once it's done, every email between you and a customer is copied onto that customer here and in GoHighLevel, the ones you send and the ones you get. You keep using Outlook as normal.");
+  const ss=d.senders||[];
+  const rows=ss.map(x=>`<div class="tk"><div class="grow"><div class="b sm">${esc(x.name||x.email)} <span class="xs mut">${x.name?esc(x.email):""}</span></div><div class="xs mut ell">${esc(x.subject)} · ${rel(x.at)}${x.count>1?` · ${x.count} emails`:""}</div></div>${x.link?`<a class="btn s ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${I("ext")} Outlook</a>`:""}<button class="btn s pri" data-act="msadd" data-e="${esc(x.email)}" data-n="${esc(x.name||"")}">Add as customer</button></div>`).join("");
+  return wrap(`${I("ok")} Outlook is connected`,`Emails between ${mb} and your customers are copied in automatically, usually within a minute. Open a customer to bring in their older emails.`,
+   `<details style="margin-top:10px" ${ss.length?"open":""}><summary class="sm b" style="cursor:pointer">New senders (${ss.length})</summary><div class="xs mut" style="margin:6px 0">People who emailed you in the last 14 days and aren't customers in GoHighLevel yet. Add one and their emails come across.</div>${rows||'<p class="sm faint">No new senders in the last 14 days.</p>'}</details>`);
+}
+function msHist(){
+  if(!msOn())return "";
+  const c=C(CU.id);if(!c||!c.email)return "";
+  const h=MS.hist[CU.id]||{};
+  return `<div class="row" style="gap:8px;margin:2px 0 6px;flex-wrap:wrap"><button class="btn s" data-act="mshist" ${h.busy?"disabled":""}>${I("msg")} ${h.busy?"Bringing in emails from Outlook":h.next?"Bring in older emails":"Bring in past emails from Outlook"}</button>${h.msg?`<span class="xs mut">${esc(h.msg)}</span>`:""}</div>`;
 }
 VIEW.inbox=()=>{
   const list=S.convos.slice().sort((a,b)=>last(b).at-last(a).at).filter(v=>match(C(v.c).co+" "+C(v.c).name+" "+v.msgs.map(m=>m.text).join(" ")));
@@ -478,7 +492,7 @@ function custModal(){
      <textarea class="inp" rows="2" data-cx="text" maxlength="2000" placeholder="Details (optional)" style="margin-top:8px">${esc(d.text)}</textarea>`;
   const open=CU.tasks.filter(t=>!t.done),done=CU.tasks.filter(t=>t.done);
   const body=CU.loading?`<p class="sm mut">Loading notes and tasks from GoHighLevel</p>`
-   :`<div class="cuh">${I("clock")} Follow up tasks <span class="xs faint">${open.length} open</span></div>
+   :msHist()+`<div class="cuh">${I("clock")} Follow up tasks <span class="xs faint">${open.length} open</span></div>
      ${open.length?open.map(t=>taskRow(t)).join(""):`<p class="sm faint" style="margin:6px 0">No open tasks for this customer.</p>`}
      ${done.length?`<details style="margin-top:6px"><summary class="xs mut" style="cursor:pointer">${done.length} done</summary>${done.map(t=>taskRow(t)).join("")}</details>`:""}
      <div class="cuh">${I("msg")} Notes and calls <span class="xs faint">${CU.notes.length}</span></div>
@@ -857,7 +871,15 @@ const ACT={
   close:closeModal,
   bg(e){if(e.target.classList.contains("mod"))closeModal()},
   quote(e,el){quoteModal(el.dataset.id)},
-  outlook(e,el){try{localStorage.setItem(OUTLOOK_KEY,el.dataset.v)}catch(x){}toast(el.dataset.v==="1"?`${I("ok")} Thanks. The Outlook card is hidden. Connect Outlook in the side menu brings it back.`:"Outlook card is back on the Inbox.");if(el.dataset.nav&&!location.hash.startsWith("#/inbox")){location.hash="#/inbox";return}render()},
+  async msadd(e,el){if(el.disabled)return;el.disabled=true;el.textContent="Adding";
+    try{const d=await hq("POST","/api/rm-hq/m365",{action:"add",email:el.dataset.e,name:el.dataset.n});MS.data.senders=(MS.data.senders||[]).filter(x=>x.email!==el.dataset.e);
+      toast(`${I("ok")} Added as a customer.${d.recorded?` ${d.recorded} past email${d.recorded>1?"s":""} copied in.`:""}`);load(true)}
+    catch(x){el.disabled=false;el.textContent="Add as customer";toast(esc(x.message))}},
+  async mshist(){const id=CU.id,h=MS.hist[id]=MS.hist[id]||{};if(h.busy)return;h.busy=true;h.msg="";custModal();
+    try{const d=await hq("POST","/api/rm-hq/m365",{action:"history",id,offset:h.next||0});h.next=d.next;
+      h.msg=d.found?`${d.recorded} email${d.recorded===1?"":"s"} copied in${d.next?`, ${d.found-d.next} older ones left`:", all done"}. Ones already there are skipped.`:"No emails with this customer in Outlook."}
+    catch(x){h.msg=x.message}h.busy=false;if(CU.id===id)custModal()},
+  outlook(){MS.t=0;if(!location.hash.startsWith("#/inbox")){location.hash="#/inbox";return}render()},
   cust(e,el){if(e.target.closest("a[target]")||(el.tagName==="TR"&&e.target.closest("button")))return;e.preventDefault();if(el.dataset.id)custOpen(el.dataset.id)},
   cumode(e,el){CU.mode=el.dataset.m;custModal();const f=document.querySelector(CU.mode==="task"?'[data-cx="title"]':'[data-cx="text"]');if(f)f.focus()},
   cureload(e){e.preventDefault();CU.loading=true;CU.err="";custModal();custLoad()},
