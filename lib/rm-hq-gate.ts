@@ -53,7 +53,7 @@ export function rmHqGateHtml(showError: boolean): string {
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Revolution HQ</title>
+<title>Private dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
@@ -75,8 +75,8 @@ export function rmHqGateHtml(showError: boolean): string {
 <body>
   <div class="card">
     <div class="mark">RM</div>
-    <h1>Revolution HQ</h1>
-    <p class="sub">Your live dashboard for Revolution Materials, connected to GoHighLevel.</p>
+    <h1>Private dashboard</h1>
+    <p class="sub">Your live dashboard. Enter your password to open it.</p>
     ${err}
     <form method="POST" action="/api/rm-hq/unlock" id="f">
       <label for="pw">Password</label>

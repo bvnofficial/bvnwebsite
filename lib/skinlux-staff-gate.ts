@@ -73,7 +73,7 @@ export function skinluxStaffGateHtml(showError: boolean): string {
   return `<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Skinlux Staff</title>
+<title>Team login</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#2b2420;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
@@ -143,7 +143,7 @@ export function skinluxStaffGateHtml(showError: boolean): string {
     var list=team.filter(function(m){return !m.clinics.length||m.clinics.indexOf(clinic)>-1});
     $("ppl").innerHTML=list.map(function(m){return'<button class="p'+(m.pin?"":" off")+'" data-n="'+esc(m.name)+'"><i style="background:'+col(m.name)+'">'+esc(ini(m.name))+'</i><span>'+esc(m.name)+'</span></button>'}).join("")||'<p class="sub">No team set up yet.</p>';
     [].forEach.call($("ppl").children,function(b){b.onclick=function(){var m=team.filter(function(x){return x.name===b.dataset.n})[0];
-      if(!m.pin){alert("No PIN set for "+m.name+" yet. Ask Jellie to set it in Skinlux HQ, Settings, Team.");return}
+      if(!m.pin){alert("No PIN set for "+m.name+" yet. Ask the owner to set it in HQ, Settings, Team.");return}
       who=m;code="";$("pick").hidden=true;$("pin").hidden=false;$("alt").hidden=true;$("msg").textContent="";
       $("me").innerHTML='<i style="background:'+col(m.name)+'">'+esc(ini(m.name))+'</i><b>'+esc(m.name)+'</b><span class="sub" style="margin:0">Enter your PIN</span>';dots()}});
   }

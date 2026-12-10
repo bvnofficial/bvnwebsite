@@ -21,7 +21,7 @@ export function apexQuoteGateHtml(next: string, showError: boolean): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#121214">
-<title>Apex Quote</title>
+<title>Private tool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Inter:wght@400;600;700&display=swap">
@@ -44,8 +44,8 @@ export function apexQuoteGateHtml(next: string, showError: boolean): string {
 <body>
   <div class="card">
     <div class="mark">A</div>
-    <h1>APEX QUOTE</h1>
-    <p class="sub">Technicians: use the team password to quote.<br>Simon: use the CEO password to open your dashboard.</p>
+    <h1>PRIVATE TOOL</h1>
+    <p class="sub">Technicians: use the team password to quote.<br>Owner: use the CEO password to open your dashboard.</p>
     ${err}
     <form method="POST" action="/api/apex-quote-unlock">
       <input type="hidden" name="next" value="${next.replace(/"/g, "&quot;")}">

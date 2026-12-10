@@ -23,7 +23,7 @@ export function raetzerGateHtml(next: string, showError: boolean): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Raetzer — Private Preview</title>
+<title>Private Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
@@ -53,7 +53,7 @@ export function raetzerGateHtml(next: string, showError: boolean): string {
 <body>
   <div class="card">
     <div class="mark">BVN</div>
-    <div class="eyebrow">Raetzer PLLC</div>
+    <div class="eyebrow">Private</div>
     <h1>Private Preview</h1>
     <p class="sub">This workspace is confidential and available by password only.</p>
     ${err}
