@@ -292,10 +292,10 @@ export default function KingdomClimateAiGhlServiceM8() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work" sub="Screenshots from a live GoHighLevel account I built and run for a service business, the same kind of CRM and automation your system would use.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines moving a lead from first contact to booked job." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published follow-up automations firing on their own." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board in day to day use." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines moving a lead from first contact to booked job." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published follow-up automations firing on their own." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board in day to day use." />
           </div>
         </Section>
 

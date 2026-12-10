@@ -61,7 +61,7 @@ type Project = {
 };
 const PROJECTS: Project[] = [
   {
-    Icon: Building2, title: "TeamTitans", tag: "UK real estate company", color: C.blue,
+    Icon: Building2, title: "UK real estate company", tag: "Live webinar system", color: C.blue,
     what: "A UK real estate company I built everything for from scratch: the systems, the site, the automations, and a live webinar I set up and ran. Not a piece of a project handed to me, the whole thing.",
     role: "Sole builder. I took it from nothing to a working, running operation, and delivered a live client-facing webinar on top.",
   },
@@ -71,12 +71,12 @@ const PROJECTS: Project[] = [
     role: "Designed and built it end to end: the scrapers, the LLM classification prompts, the Slack delivery, and the cloud schedule. This is the system that surfaces the roles I apply to.",
   },
   {
-    Icon: Database, title: "Regal Senior Living", tag: "GoHighLevel CRM", color: C.rose,
+    Icon: Database, title: "US senior care homes", tag: "GoHighLevel CRM", color: C.rose,
     what: "A full GoHighLevel CRM system: pipelines, published follow up workflows, an intake and routing workflow library, and an opportunities board that moves contacts from first touch to won.",
     role: "Sole builder. I set up the CRM structure, built and published the automations, and documented it so the team can run it.",
   },
   {
-    Icon: ShoppingCart, title: "X-1R storefront", tag: "E-commerce", color: C.amber,
+    Icon: ShoppingCart, title: "E-commerce storefront", tag: "E-commerce", color: C.amber,
     what: "A delivered e-commerce storefront build, product catalog, and the customer-facing shopping experience, live and in use.",
     role: "Built and delivered the storefront for the client end to end.",
   },
@@ -260,12 +260,12 @@ export default function HowIBuildExperience() {
           </div>
         </Section>
 
-        <Section eyebrow="Proof" title="A live system, up close" sub="Screenshots from the live GoHighLevel account behind the Regal Senior Living build, so the work is real, not described.">
+        <Section eyebrow="Proof" title="A live system, up close" sub="Screenshots from the live GoHighLevel account behind a senior care homes build, so the work is real, not described.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines built to move contacts from first touch to won." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published automations firing on their own." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board in day to day use." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines built to move contacts from first touch to won." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published automations firing on their own." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board in day to day use." />
           </div>
         </Section>
 

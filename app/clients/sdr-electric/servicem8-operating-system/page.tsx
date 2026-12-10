@@ -267,10 +267,10 @@ export default function SdrElectricServiceM8OperatingSystem() {
 
         <Section eyebrow="Proof" title="Systems I built and run" sub="Screenshots from a live CRM account I built end to end. The ServiceM8 dashboard work is described in my application rather than linked, because it holds a client's real customer data.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live account I built." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines moving work from first contact to completed." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published automations running on their own." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The board in day to day use." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live account I built." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines moving work from first contact to completed." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published automations running on their own." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The board in day to day use." />
           </div>
         </Section>
 

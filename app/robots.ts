@@ -18,6 +18,9 @@ const DISALLOW = [
   "/raetzer-website",
   // Raetzer client strategy PDFs (linked from the gated hub)
   "/raetzer/",
+  "/client/",
+  "/regal/",
+  "/vcta/",
   // Password-gated lead inbox
   "/leads",
   // Admin-only door to BVN HQ on the owner's PC

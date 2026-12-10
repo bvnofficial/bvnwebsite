@@ -275,10 +275,10 @@ export default function TceEntertainmentBookingPlatform() {
 
         <Section eyebrow="Proof" title="Real systems I have built and run" sub="This is not theory. Screenshots from a live GoHighLevel account I built and operate, the CRM, pipelines, and workflow automation behind a real business.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines inside a live CRM, the kind of structure your booking platform runs on." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published automations firing on their own as a client moves through the process." />
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library, SOPs turned into automated systems." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="An opportunities board, work moving from first enquiry through to won." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines inside a live CRM, the kind of structure your booking platform runs on." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published automations firing on their own as a client moves through the process." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library, SOPs turned into automated systems." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="An opportunities board, work moving from first enquiry through to won." />
           </div>
         </Section>
 

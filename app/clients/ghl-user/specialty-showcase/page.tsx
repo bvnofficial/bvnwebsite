@@ -297,10 +297,10 @@ const REFERENCES = [
 // ─────────────────────────────────────────────────────────────
 // 5. Proof gallery (real GHL screenshots, graceful fallback until dropped)
 const PROOF = [
-  { src: "/proof/regal-03-workflow-builder-branching.png", cap: "Live workflow builder with a conditional branch and timed steps" },
-  { src: "/proof/regal-04-pipelines-list.png", cap: "Three pipelines built to spec: 6, 9 and 5 stages" },
-  { src: "/proof/regal-05-opportunities-kanban.png", cap: "Opportunity board tracking leads from inquiry to approved" },
-  { src: "/proof/regal-02-family-workflows.png", cap: "Published workflows across a full client journey" },
+  { src: "/proof/ghl-02-family-workflows.png", cap: "Live workflow builder with a conditional branch and timed steps" },
+  { src: "/proof/ghl-04-pipelines-list.png", cap: "Three pipelines built to spec: 6, 9 and 5 stages" },
+  { src: "/proof/ghl-05-opportunities-kanban.png", cap: "Opportunity board tracking leads from inquiry to approved" },
+  { src: "/proof/ghl-02-family-workflows.png", cap: "Published workflows across a full client journey" },
 ];
 
 function ProofTile({ src, cap }: { src: string; cap: string }) {

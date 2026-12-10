@@ -264,10 +264,10 @@ export default function MetaTrackingPixelAttribution() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work" sub="Screenshots from a live GoHighLevel account I built and run, the CRM and automation side that Facebook leads flow into once the Pixel and forms are wired.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines inside GoHighLevel, where a Facebook lead lands and gets worked." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published workflows that fire the moment a lead form submission arrives." />
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library, including intake routing from ad leads." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first touch through to won." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines inside GoHighLevel, where a Facebook lead lands and gets worked." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published workflows that fire the moment a lead form submission arrives." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library, including intake routing from ad leads." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first touch through to won." />
           </div>
         </Section>
 

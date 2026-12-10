@@ -262,8 +262,8 @@ export default function ConstructionN8nBlueprint() {
 
         <Section eyebrow="Proof" title="Automation I have already built" sub="I build this kind of multi stage, automated pipeline for real. Screenshots from a live account I built and run.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published workflows firing stage by stage as a job or contact moves through the pipeline." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="A multi stage pipeline, the same structure your enquiry to invoice flow needs." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published workflows firing stage by stage as a job or contact moves through the pipeline." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="A multi stage pipeline, the same structure your enquiry to invoice flow needs." />
           </div>
         </Section>
 

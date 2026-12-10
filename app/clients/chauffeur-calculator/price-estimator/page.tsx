@@ -327,10 +327,10 @@ export default function ChauffeurCalculatorPriceEstimator() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work" sub="Beyond this calculator, screenshots from a live GoHighLevel account I built and run, so you can see I work inside GHL, not just around it.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines built and running in GoHighLevel." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published automations firing on their own." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="An opportunities board managing real contacts end to end." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines built and running in GoHighLevel." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published automations firing on their own." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="An opportunities board managing real contacts end to end." />
           </div>
         </Section>
 

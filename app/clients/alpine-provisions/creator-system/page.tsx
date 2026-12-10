@@ -333,10 +333,10 @@ export default function AlpineProvisionsCreatorSystem() {
 
         <Section eyebrow="Proof" title="A live system I built and run" sub="Screenshots from the live GoHighLevel account behind a CRM I built, so the work is real rather than described.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live account." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines moving contacts from first touch to won." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published automations firing on their own." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The board in day to day use." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live account." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines moving contacts from first touch to won." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published automations firing on their own." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The board in day to day use." />
           </div>
         </Section>
 

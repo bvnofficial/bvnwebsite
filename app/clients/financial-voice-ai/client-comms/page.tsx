@@ -284,10 +284,10 @@ export default function FinancialVoiceAiClientComms() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work" sub="Screenshots from a live GoHighLevel account I built and run, the CRM, pipelines, and workflow automation this system sits on.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Multi stage pipelines, the CRM backbone the voice AI books into." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published follow up workflows firing automatically as a lead progresses." />
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library with an intake router and booking automation." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first contact through to won." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Multi stage pipelines, the CRM backbone the voice AI books into." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published follow up workflows firing automatically as a lead progresses." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library with an intake router and booking automation." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first contact through to won." />
           </div>
         </Section>
 

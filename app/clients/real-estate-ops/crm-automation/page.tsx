@@ -285,8 +285,8 @@ export default function RealEstateCrmAutomation() {
 
         <Section eyebrow="Proof" title="CRM automation I have already built" sub="Screenshots from a live account I built and run, the same lead routing and workflow automation this project needs.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="A lead pipeline with contacts routed stage by stage, the same shape as your real estate lead flow." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published action plans firing automatically as a lead moves through the pipeline." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="A lead pipeline with contacts routed stage by stage, the same shape as your real estate lead flow." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published action plans firing automatically as a lead moves through the pipeline." />
           </div>
         </Section>
 

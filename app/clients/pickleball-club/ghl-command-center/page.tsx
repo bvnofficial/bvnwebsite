@@ -255,10 +255,10 @@ export default function PickleballClubGhlCommandCenter() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work, not screenshots off the internet" sub="From a live GoHighLevel account I built and run for a real membership-style business, the exact CRM, pipelines, and workflow automation your club would use.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published follow up automations firing as a contact progresses." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Pipelines built to move people from lead to active member." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board, contacts moving stage by stage." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented workflow library inside a live GoHighLevel account." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published follow up automations firing as a contact progresses." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Pipelines built to move people from lead to active member." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board, contacts moving stage by stage." />
           </div>
         </Section>
 

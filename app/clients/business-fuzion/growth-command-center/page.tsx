@@ -284,10 +284,10 @@ export default function BusinessFuzionGrowthCenter() {
 
         <Section eyebrow="Proof" title="Advanced GHL, already built" sub="Screenshots from a live GoHighLevel account I built and run, the same advanced GHL work this role is centered on.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Three live pipelines including a nine stage inquiry pipeline, the backbone of opportunities management." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Seven published workflows firing stage by stage, the lead nurturing engine in action." />
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="The workflow library organized into folders, with an intake router and a booking to pipeline automation." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board, contacts moving from first contact to approved across the pipeline." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Three live pipelines including a nine stage inquiry pipeline, the backbone of opportunities management." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Seven published workflows firing stage by stage, the lead nurturing engine in action." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="The workflow library organized into folders, with an intake router and a booking to pipeline automation." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board, contacts moving from first contact to approved across the pipeline." />
           </div>
         </Section>
 

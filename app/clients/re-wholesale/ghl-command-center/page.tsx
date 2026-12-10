@@ -308,10 +308,10 @@ export default function ReWholesaleCommandCenter() {
 
         <Section eyebrow="Proof" title="Real GoHighLevel work" sub="Screenshots from a live GoHighLevel account I built and run, the same funnels, pipelines, and workflow automation this role is about.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Multi stage pipelines, the same backbone as your seller and buyer flows." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Published workflows firing stage by stage as a lead moves through the process." />
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A workflow library with an intake router and booking automation feeding the system." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first contact through to won." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Multi stage pipelines, the same backbone as your seller and buyer flows." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Published workflows firing stage by stage as a lead moves through the process." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A workflow library with an intake router and booking automation feeding the system." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="The opportunities board, leads moving from first contact through to won." />
           </div>
         </Section>
 

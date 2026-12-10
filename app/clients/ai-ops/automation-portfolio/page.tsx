@@ -306,8 +306,8 @@ export default function AiOpsAutomationPortfolio() {
 
         <Section eyebrow="Proof" title="A live automation build" sub="Screenshots from a GoHighLevel account I built and run, the same kind of process automation this role is about.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="The workflow library, organized into folders, with an intake router and a booking to pipeline automation." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Seven published workflows firing stage by stage as a contact moves through the process." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="The workflow library, organized into folders, with an intake router and a booking to pipeline automation." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Seven published workflows firing stage by stage as a contact moves through the process." />
           </div>
         </Section>
 

@@ -324,10 +324,10 @@ export default function AutomationEngineerSystems() {
 
         <Section eyebrow="Proof" title="Automation running in production" sub="Screenshots from a live account where I built and run the operational automation, the pipelines and workflows that move work through without a person pushing it.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
-            <ProofShot src="/proof/regal-01-workflow-library.png" caption="A documented library of automation workflows, each replacing a manual step." />
-            <ProofShot src="/proof/regal-02-family-workflows.png" caption="Workflows firing automatically as a record moves through its stages." />
-            <ProofShot src="/proof/regal-04-pipelines-list.png" caption="Multi stage pipelines, the structured backbone the automation runs on." />
-            <ProofShot src="/proof/regal-05-opportunities-kanban.png" caption="Work moving through stages on its own, from first touch to done." />
+            <ProofShot src="/proof/ghl-01-workflow-library.png" caption="A documented library of automation workflows, each replacing a manual step." />
+            <ProofShot src="/proof/ghl-02-family-workflows.png" caption="Workflows firing automatically as a record moves through its stages." />
+            <ProofShot src="/proof/ghl-04-pipelines-list.png" caption="Multi stage pipelines, the structured backbone the automation runs on." />
+            <ProofShot src="/proof/ghl-05-opportunities-kanban.png" caption="Work moving through stages on its own, from first touch to done." />
           </div>
         </Section>
 

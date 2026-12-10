@@ -216,10 +216,10 @@ const DIAGNOSE = [
 // ─────────────────────────────────────────────────────────────
 // 4. Proof gallery (real GHL screenshots, graceful fallback)
 const PROOF = [
-  { src: "/proof/regal-01-workflow-library.png", cap: "A real workflow library built and named to a convention inside a live GoHighLevel account" },
-  { src: "/proof/regal-04-pipelines-list.png", cap: "Pipelines built to spec inside a real sub account" },
-  { src: "/proof/regal-05-opportunities-kanban.png", cap: "Opportunity board tracking a journey from enquiry to approved" },
-  { src: "/proof/regal-02-family-workflows.png", cap: "Published workflows across a full client journey" },
+  { src: "/proof/ghl-01-workflow-library.png", cap: "A real workflow library built and named to a convention inside a live GoHighLevel account" },
+  { src: "/proof/ghl-04-pipelines-list.png", cap: "Pipelines built to spec inside a real sub account" },
+  { src: "/proof/ghl-05-opportunities-kanban.png", cap: "Opportunity board tracking a journey from enquiry to approved" },
+  { src: "/proof/ghl-02-family-workflows.png", cap: "Published workflows across a full client journey" },
 ];
 
 function ProofTile({ src, cap }: { src: string; cap: string }) {

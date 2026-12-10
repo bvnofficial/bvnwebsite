@@ -15,6 +15,7 @@ import {
 } from "@/lib/apex-quote-gate";
 import { RM_HQ_HOME, isRmHqGated, rmHqReqOk, rmHqGateHtml } from "@/lib/rm-hq-gate";
 import { SKINLUX_HQ_HOME, isSkinluxHqGated, skinluxHqReqOk, skinluxHqGateHtml } from "@/lib/skinlux-hq-gate";
+import { clientGateGroup, cgReqOk, skinluxMeKeyOk, clientGateHtml } from "@/lib/client-gate";
 import { SKINLUX_STAFF_HOME, isSkinluxStaffGated, skinluxStaffReqOk, skinluxStaffGateHtml } from "@/lib/skinlux-staff-gate";
 
 export async function middleware(request: NextRequest) {
@@ -114,6 +115,45 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL(SKINLUX_STAFF_HOME, request.url));
     }
     return NextResponse.next();
+  }
+
+  // Every other client page is private (owner 2026-12-10): one password per
+  // client, a shared one for demos, the owner's master password for all. The
+  // client's own sign-in (Skinlux HQ or staff, Revolution HQ, Apex Quote) also
+  // opens that client's files, and customer links that carry their own secret
+  // key (Apex quote links, My Skinlux ?k= links) still open on their own.
+  const cgGroup = clientGateGroup(path);
+  if (cgGroup) {
+    let ok = await cgReqOk(request, cgGroup);
+    if (!ok && cgGroup === "skinlux") {
+      ok =
+        (path.startsWith("/clients/skinlux/me") && (await skinluxMeKeyOk(request.nextUrl.searchParams.get("k")))) ||
+        (await skinluxHqReqOk(request)) ||
+        (await skinluxStaffReqOk(request));
+    }
+    if (!ok && cgGroup === "revolution-materials") ok = await rmHqReqOk(request);
+    if (!ok && cgGroup === "apex-gates") {
+      ok =
+        request.cookies.get(APEX_QUOTE_COOKIE)?.value === APEX_QUOTE_TOKEN ||
+        /^\/clients\/apex-gates\/q\/[^/]+/.test(path) ||
+        (path.startsWith("/clients/apex-gates/gate-visualiser/") &&
+          request.nextUrl.searchParams.get("embed") === "1" &&
+          /\/clients\/apex-gates\/q\//.test(request.headers.get("referer") || ""));
+    }
+    if (!ok) {
+      const q = new URLSearchParams(request.nextUrl.searchParams);
+      const showError = q.get("cg") === "bad";
+      q.delete("cg");
+      const qs = q.toString();
+      return new NextResponse(clientGateHtml(cgGroup, path + (qs ? "?" + qs : ""), showError), {
+        status: 401,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "no-store",
+          "x-robots-tag": "noindex, nofollow",
+        },
+      });
+    }
   }
 
   if (isRaetzerGated(path)) {
