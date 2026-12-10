@@ -11,6 +11,8 @@
     });
   };
   var css =
+    /* Jim asked for a bigger logo (23 Nov 2026): 46 to 58px, 38 to 46px on phones */
+    ".rm header .brand img{height:58px}@media (max-width:560px){.rm header .brand img{height:46px}}" +
     "#sourced .arrows{display:none}" +
     "#sourced .track:not(.vlist){visibility:hidden}#sourced .track.vlist{position:relative;display:block;overflow-x:hidden;overflow-y:auto;max-height:540px;padding:4px 10px 4px 0;scroll-snap-type:none;scroll-behavior:smooth;scrollbar-width:thin;" +
     "-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%)}" +
