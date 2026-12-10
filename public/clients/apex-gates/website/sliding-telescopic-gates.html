@@ -651,6 +651,26 @@ a.ip-card:hover .more::after{transform:translateX(6px)}
   .lp-freq{grid-template-columns:1fr}
 }
 @media (max-width:560px){.lp-photos{grid-template-columns:1fr}.lp-reasons li{grid-template-columns:44px minmax(0,1fr)}}
+
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.ip-txt>*,.ip-head,.ip-split>*,.ip-card,.ip-tile,.ip-step,.ip-faq details,.ip-stat,.ip-gi,.ip-loc,.ip-table,.ip-cta-in>*,.ip-prose>*{opacity:1!important;transform:none!important}
+  .ip-pic img,.ip-pic.rv img{clip-path:none!important}
+  .fade,.hero h1 .w span{opacity:1!important;transform:none!important}
+  .vpic svg line{stroke-dashoffset:0!important}
+  .intro,.mbar,.cursor,.track,#track,.ip-gate,.ip-lb,.menu-btn,.skip{display:none!important}
+  header{position:static!important;box-shadow:none!important}
+  .ip-hero.dark,.lp-hero{min-height:0!important}
+  .ip-hero.dark .ip-txt{padding-top:40px!important;padding-bottom:40px!important}
+  .lp-hero .wrap{padding-top:40px!important;padding-bottom:40px!important}
+  .marquee .t{animation:none!important}
+  .ip-faq details>p,.faq details>p{display:block!important}
+  body{zoom:.72}
+  .ip-card,.ip-tile,.ip-step,.lp-offer,.lp-vs>div,.lp-role,.ip-faq details,.lp-photos figure,.ip-form,.ptype,.gcard,.step,.slist>div{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+}
 </style>
 </head>
 <body class="ip">
@@ -753,7 +773,7 @@ a.ip-card:hover .more::after{transform:translateX(6px)}
     f.querySelector('.lp-next').addEventListener('click',()=>go(2));
     f.querySelector('.lp-back').addEventListener('click',()=>go(1));
     f.addEventListener('invalid',()=>go(2),true)});
-
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
   const bar=document.querySelector('.mbar');
   if(bar){const fo=new IntersectionObserver(es=>es.forEach(x=>bar.classList.toggle('away',x.isIntersecting)),{threshold:.15});document.querySelectorAll('form').forEach(f=>fo.observe(f))}
 })();
