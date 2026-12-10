@@ -67,7 +67,7 @@ export const RECOMMENDED_TOOLS: RecommendedTool[] = [
     affiliateUrl: "https://www.gohighlevel.com/pricing?fp_ref=bvnofficial", // All 3 Plans & Annual Pricing LP
     proof: [
       { label: "See the builds", href: "/case-studies" },
-      { label: "About me and my stack", href: "/benjaminyson" },
+      { label: "About me and my stack", href: "/founder" },
     ],
   },
   {
@@ -100,7 +100,7 @@ export const RECOMMENDED_TOOLS: RecommendedTool[] = [
     affiliateUrl: "https://www.gohighlevel.com/ai?fp_ref=bvnofficial", // 2026 Summer of AI link
     proof: [
       { label: "See the builds", href: "/case-studies" },
-      { label: "About me and my stack", href: "/benjaminyson" },
+      { label: "About me and my stack", href: "/founder" },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const RECOMMENDED_TOOLS: RecommendedTool[] = [
     affiliateUrl: "https://www.gohighlevel.com/pricing?fp_ref=bvnofficial", // no dedicated Ad Manager link; All Plans LP
     proof: [
       { label: "See the marketing work", href: "/marketing" },
-      { label: "About me and my stack", href: "/benjaminyson" },
+      { label: "About me and my stack", href: "/founder" },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const RECOMMENDED_TOOLS: RecommendedTool[] = [
     affiliateUrl: "https://www.gohighlevel.com/pricing?fp_ref=bvnofficial", // no dedicated WordPress link; All Plans LP
     proof: [
       { label: "See the builds", href: "/case-studies" },
-      { label: "About me and my stack", href: "/benjaminyson" },
+      { label: "About me and my stack", href: "/founder" },
     ],
   },
   {
@@ -199,7 +199,7 @@ export const RECOMMENDED_TOOLS: RecommendedTool[] = [
     affiliateUrl: "https://www.gohighlevel.com/pro-trial?fp_ref=benjamin-vincent22", // Supercharged SaaS program, different ref code
     proof: [
       { label: "See the builds", href: "/case-studies" },
-      { label: "About me and my stack", href: "/benjaminyson" },
+      { label: "About me and my stack", href: "/founder" },
     ],
   },
 ];

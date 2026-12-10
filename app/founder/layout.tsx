@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     title: "BVN — GoHighLevel, Automation & AI Builder",
     description:
       "The work and stack of BVN: a solo builder who designs, builds and ships GoHighLevel CRM and automation, AI chatbots and voice agents, ServiceM8 field service, and modern web apps for businesses worldwide.",
-    path: "/benjaminyson",
+    path: "/founder",
     ogTitle: "BVN",
     eyebrow: "Builder & Developer",
     theme: "orange",
     keywords:
       "BVN, GoHighLevel expert, GoHighLevel developer, CRM automation specialist, AI chatbot builder, AI voice agent, ServiceM8 automation, full stack developer, BVN",
   }),
-  alternates: { canonical: `${SITE_URL}/benjaminyson` },
+  alternates: { canonical: `${SITE_URL}/founder` },
 };
 
 export default function BvnProfileLayout({ children }: { children: React.ReactNode }) {
@@ -27,7 +27,7 @@ export default function BvnProfileLayout({ children }: { children: React.ReactNo
       "@type": "Person",
       name: "BVN",
       alternateName: "BVN",
-      url: `${SITE_URL}/benjaminyson`,
+      url: `${SITE_URL}/founder`,
       jobTitle: "CRM, Automation & AI Builder",
       worksFor: { "@type": "Organization", name: "BVN Digital", url: SITE_URL },
       knowsAbout: [

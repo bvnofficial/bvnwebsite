@@ -105,7 +105,7 @@ export default function BookPage() {
     if (!slot) return;
     const blob = new Blob([icsFor(slot.iso, form.name)], { type: "text/calendar" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "call-with-benjamin.ics"; a.click();
+    a.href = URL.createObjectURL(blob); a.download = "call-with-bvn.ics"; a.click();
     URL.revokeObjectURL(a.href);
   };
 

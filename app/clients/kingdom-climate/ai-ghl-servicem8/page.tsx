@@ -320,7 +320,7 @@ export default function KingdomClimateAiGhlServiceM8() {
             <Link href="/case-studies" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.bg, textDecoration: "none", background: C.cyan, borderRadius: 999, padding: "10px 16px" }}>
               More of my work <ArrowRight size={14} />
             </Link>
-            <Link href="/benjaminyson" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.ink, textDecoration: "none", background: "transparent", border: `1px solid ${C.border}`, borderRadius: 999, padding: "10px 16px" }}>
+            <Link href="/founder" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.ink, textDecoration: "none", background: "transparent", border: `1px solid ${C.border}`, borderRadius: 999, padding: "10px 16px" }}>
               Portfolio and CV <ArrowRight size={14} />
             </Link>
           </div>

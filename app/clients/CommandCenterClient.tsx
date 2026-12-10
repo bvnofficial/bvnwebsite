@@ -944,7 +944,7 @@ export default function CommandCenterClient() {
             Every demo here was built and deployed by one person, BVN, end to end.
           </span>
           <Link
-            href="/benjaminyson"
+            href="/founder"
             style={{
               marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6,
               fontSize: 13, fontWeight: 700, color: C.ink, textDecoration: "none",

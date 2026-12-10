@@ -1,7 +1,7 @@
 {
   "name": "BVN Command Center",
   "short_name": "BVN Command",
-  "description": "Benjamin's private command center: clients, leads, today's tasks, and the BVN assistant.",
+  "description": "BVN private command center: clients, leads, today's tasks, and the BVN assistant.",
   "start_url": "/command",
   "scope": "/",
   "display": "standalone",

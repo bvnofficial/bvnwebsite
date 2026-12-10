@@ -663,8 +663,8 @@ export default function WarmUpGuysSmsWorkflow() {
             <div style={{ fontSize: 12, color: C.muted }}>GHL Implementation · BVN</div>
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <a href="mailto:bvnyson@gmail.com" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
-              <Mail size={14} /> bvnyson@gmail.com
+            <a href="mailto:bvn@bvnofficial.com" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
+              <Mail size={14} /> bvn@bvnofficial.com
             </a>
             <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
               <Megaphone size={14} /> bvnofficial.com

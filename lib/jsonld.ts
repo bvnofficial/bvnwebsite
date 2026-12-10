@@ -39,7 +39,6 @@ export const organizationSchema = {
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Las Piñas",
     addressRegion: "Metro Manila",
     addressCountry: "PH",
   },
@@ -68,7 +67,7 @@ export const organizationSchema = {
   founder: {
     "@type": "Person",
     name: "BVN",
-    url: `${SITE_URL}/benjaminyson`,
+    url: `${SITE_URL}/founder`,
   },
   sameAs: [
     "https://www.facebook.com/bvndigital",

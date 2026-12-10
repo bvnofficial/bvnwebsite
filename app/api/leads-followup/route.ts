@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const FOOTER =
   "—\nBVN — Global Marketing & Operations Automation Agency\n" +
-  "Serving clients worldwide from Las Piñas, Philippines · www.bvnofficial.com · bvn@bvnofficial.com\n" +
+  "Serving clients worldwide from the Philippines · www.bvnofficial.com · bvn@bvnofficial.com\n" +
   'You received this because we reached out previously. Not interested? Reply "unsubscribe" and we won\'t email you again.';
 
 function serviceLabel(service: string) {

@@ -88,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/benjaminyson`,
+      url: `${BASE_URL}/founder`,
       lastModified: new Date("2026-06-01"),
       changeFrequency: "monthly",
       priority: 0.6,

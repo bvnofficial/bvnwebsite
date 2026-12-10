@@ -328,7 +328,7 @@ export default function AiOpsAutomationPortfolio() {
             the AI operations partner this role is describing.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
-            <Link href="/benjaminyson" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.bg, textDecoration: "none", background: C.cyan, borderRadius: 999, padding: "10px 16px" }}>
+            <Link href="/founder" style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13, fontWeight: 700, color: C.bg, textDecoration: "none", background: C.cyan, borderRadius: 999, padding: "10px 16px" }}>
               Portfolio and CV <ArrowRight size={14} />
             </Link>
           </div>

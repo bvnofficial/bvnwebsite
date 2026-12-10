@@ -308,8 +308,8 @@ export default function RegalMilestoneExample() {
             <div style={{ fontSize: 13, color: C.muted }}>Operations & Systems · BVN</div>
           </div>
           <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
-            <a href="mailto:bvnyson@gmail.com" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: C.sub, fontSize: 13, textDecoration: "none" }}>
-              <Mail size={15} /> bvnyson@gmail.com
+            <a href="mailto:bvn@bvnofficial.com" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: C.sub, fontSize: 13, textDecoration: "none" }}>
+              <Mail size={15} /> bvn@bvnofficial.com
             </a>
             <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: C.sub, fontSize: 13, textDecoration: "none" }}>
               <Megaphone size={15} /> bvnofficial.com

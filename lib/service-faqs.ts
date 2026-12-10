@@ -55,7 +55,7 @@ export function buildServiceFaqs(
     },
     {
       question: `Does BVN offer ${t} for international clients or only in the Philippines?`,
-      answer: `Both. BVN is based in Las Piñas, Metro Manila, Philippines, and delivers ${t} to clients worldwide — including the United States, United Kingdom, Australia, Canada, and across Europe — as well as to local Philippine businesses. Work is delivered remotely with communication in English and Filipino.`,
+      answer: `Both. BVN is based in the Philippines, and delivers ${t} to clients worldwide — including the United States, United Kingdom, Australia, Canada, and across Europe — as well as to local Philippine businesses. Work is delivered remotely with communication in English and Filipino.`,
     },
     ...(cs
       ? [

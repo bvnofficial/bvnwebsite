@@ -202,7 +202,7 @@ const certificates = [
   },
   {
     title: "Bachelor of Science in Business Administration",
-    issuer: "Saint Francis of Assisi College, Pasay City",
+    issuer: "Saint Francis of Assisi College",
     logo: "🏛️",
     date: "2012",
     color: "orange",
@@ -213,7 +213,7 @@ const education = [
   {
     icon: GraduationCap,
     degree: "BS in Business Management (Marketing)",
-    school: "St. Francis of Assisi College, Las Piñas",
+    school: "St. Francis of Assisi College",
     year: "2008 – 2012",
   },
   {
@@ -302,13 +302,6 @@ export default function BvnProfilePage() {
                 Let&apos;s Work Together
               </GlowButton>
               <a
-                href="/benjamin-yson-cv.pdf"
-                download="BVN-CV.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold text-sm border border-white/30 text-white hover:bg-white/10 hover:border-white/50 active:scale-95 transition-all duration-200"
-              >
-                <Download size={15} /> Download CV
-              </a>
-              <a
                 href="/intro"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold text-sm border border-orange/40 text-orange hover:bg-orange/10 hover:border-orange/70 active:scale-95 transition-all duration-200"
               >
@@ -340,7 +333,7 @@ export default function BvnProfilePage() {
             {[
               { label: "Currently Excels In", value: "GoHighLevel + AI Automation", sub: "CRM · Chatbots · Web Apps · Automations", delay: 0 },
               { label: "Latest Role", value: "Operations & Marketing Manager", sub: "Digital Agency · Jan 2020 – Mar 2026", delay: 0.8 },
-              { label: "Location", value: "Las Piñas, Philippines 🇵🇭", sub: "Available for remote work worldwide", delay: 1.6 },
+              { label: "Location", value: "Philippines 🇵🇭", sub: "Available for remote work worldwide", delay: 1.6 },
             ].map(({ label, value, sub, delay }, i) => (
               <motion.div
                 key={label}
@@ -616,10 +609,10 @@ export default function BvnProfilePage() {
             {/* Contact info */}
             <div className="space-y-5">
               {[
-                { icon: Mail, label: "Email", value: "bvnyson@gmail.com" },
+                { icon: Mail, label: "Email", value: "bvn@bvnofficial.com" },
                 { icon: Phone, label: "Phone", value: "(+63) 981-655-6555" },
-                { icon: MapPin, label: "Location", value: "Las Piñas, Philippines 🇵🇭" },
-                { icon: Globe, label: "Portfolio", value: "bvnofficial.com/benjaminyson", href: "https://www.bvnofficial.com/benjaminyson" },
+                { icon: MapPin, label: "Location", value: "Philippines 🇵🇭" },
+                { icon: Globe, label: "Portfolio", value: "bvnofficial.com/founder", href: "https://www.bvnofficial.com/founder" },
               ].map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-orange/10 border border-orange/20 flex items-center justify-center flex-shrink-0">
@@ -637,22 +630,6 @@ export default function BvnProfilePage() {
                   </div>
                 </div>
               ))}
-
-              <div className="mt-6 bg-white/5 border border-white/10 rounded-2xl p-5">
-                <p className="font-accent text-xs text-white/40 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <Briefcase size={12} /> References
-                </p>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-white text-sm font-semibold">Tricia May Hilario</p>
-                    <p className="text-white/45 text-xs">CEO, BVN Digital Marketing · tinyhilario@gmail.com</p>
-                  </div>
-                  <div>
-                    <p className="text-white text-sm font-semibold">Marifel Star Querido</p>
-                    <p className="text-white/45 text-xs">Operations Manager, Fernandez Group · mstarquerido@gmail.com</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Form */}
@@ -730,13 +707,6 @@ export default function BvnProfilePage() {
             <GlowButton href="#contact" variant="filled" showArrow className="text-base px-8 py-4">
               Get in Touch
             </GlowButton>
-            <a
-              href="/benjamin-yson-cv.pdf"
-              download="BVN-CV.pdf"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-heading font-semibold text-base border border-white/30 text-white hover:bg-white/10 hover:border-white/50 active:scale-95 transition-all duration-200"
-            >
-              <Download size={16} /> Download CV
-            </a>
           </div>
         </div>
       </motion.section>

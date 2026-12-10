@@ -4249,7 +4249,7 @@ export const blogPosts: BlogPost[] = [
     date: "June 15, 2026",
     dateISO: "2026-06-15",
     excerpt:
-      "When someone in your area searches 'dentist near me' or 'catering Las Piñas', the business that shows up first usually wins the customer. This is the playbook for getting your Philippine business into Google's local Map Pack and keeping it there.",
+      "When someone in your area searches 'dentist near me' or 'catering Makati', the business that shows up first usually wins the customer. This is the playbook for getting your Philippine business into Google's local Map Pack and keeping it there.",
     keywords: [
       "local SEO Philippines",
       "Google Maps ranking Philippines",
@@ -4260,7 +4260,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         type: "paragraph",
-        text: "Most local businesses in the Philippines compete for the same handful of customers searching online every day: 'dentist near me', 'catering Las Piñas', 'plumber Quezon City', 'salon open now'. The business that appears in the top three Google Maps results — the 'Map Pack' — captures the overwhelming majority of those clicks and calls. Everyone below it fights over the scraps. This guide shows you exactly how to climb into that Map Pack, even if you have no SEO background.",
+        text: "Most local businesses in the Philippines compete for the same handful of customers searching online every day: 'dentist near me', 'catering Makati', 'plumber Quezon City', 'salon open now'. The business that appears in the top three Google Maps results — the 'Map Pack' — captures the overwhelming majority of those clicks and calls. Everyone below it fights over the scraps. This guide shows you exactly how to climb into that Map Pack, even if you have no SEO background.",
       },
       { type: "h2", text: "What Local SEO Actually Is" },
       {
@@ -4315,7 +4315,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Put your city/area and service in your page titles and headings naturally (e.g. 'Dental Clinic in Las Piñas')",
+          "Put your city/area and service in your page titles and headings naturally (e.g. 'Dental Clinic in Makati')",
           "Create a dedicated page for each location or major service you offer",
           "Embed a Google Map and show your full address and phone in the footer of every page",
           "Make the site load fast on mobile — most local searches happen on phones, and slow sites lose customers",

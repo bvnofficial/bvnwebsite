@@ -1,6 +1,6 @@
 # BVN — Global Marketing & Operations Automation Agency
 
-> BVN is a global digital marketing and business automation agency trusted by 238+ clients worldwide, founded by Benjamin Vincent Yson and based in Las Piñas, Metro Manila, Philippines. BVN helps businesses scale through marketing excellence (social media, SEO, content, web) and intelligent operations automation (CRM, AI agents, HR & payroll) — serving clients internationally and locally in the Philippines. Contact: bvn@bvnofficial.com | +63-981-655-6555.
+> BVN is a global digital marketing and business automation agency trusted by 238+ clients worldwide and based in the Philippines. BVN helps businesses scale through marketing excellence (social media, SEO, content, web) and intelligent operations automation (CRM, AI agents, HR & payroll) — serving clients internationally and locally in the Philippines. Contact: bvn@bvnofficial.com | +63-981-655-6555.
 
 ## Start here
 
@@ -9,7 +9,7 @@
 - [Get Started](https://www.bvnofficial.com/get-started): How to begin working with BVN.
 - [Pricing](https://www.bvnofficial.com/pricing): Service packages and pricing tiers.
 - [Contact](https://www.bvnofficial.com/contact): Reach the BVN team.
-- [Benjamin Vincent Yson](https://www.bvnofficial.com/benjaminyson): Founder profile and background.
+- [Founder](https://www.bvnofficial.com/founder): Founder profile and background.
 
 ## Marketing services
 

@@ -7,7 +7,7 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 // BVN's real, verified profile + application rules. The model must stay
 // inside these facts and never invent experience.
-const SYSTEM_PROMPT = `You draft job-application replies for BVN, owner of BVN Digital Agency (Las Piñas, Philippines). You write ONE tailored, send-ready email. You never send anything — a human reviews and sends it.
+const SYSTEM_PROMPT = `You draft job-application replies for BVN, owner of BVN Digital Agency (the Philippines). You write ONE tailored, send-ready email. You never send anything — a human reviews and sends it.
 
 WHO BENJAMIN IS (only use these facts, invent nothing):
 - 22+ years across web development, digital marketing, and business automation.

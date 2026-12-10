@@ -592,7 +592,7 @@ export default function ParesiloganPage() {
           {tab === "startup" && (
             <motion.div key="startup" {...fade}>
               <SectionTitle icon={<Coins size={30} />}>Startup Costs &amp; Setup</SectionTitle>
-              <p className="mb-6" style={{ color: C.muted, fontSize: 17 }}>A realistic, fully-equipped opening budget for a small Metro Manila / Las Piñas eatery. Conservative — go leaner with a smaller stall.</p>
+              <p className="mb-6" style={{ color: C.muted, fontSize: 17 }}>A realistic, fully-equipped opening budget for a small Metro Manila eatery. Conservative — go leaner with a smaller stall.</p>
               <Card className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead><tr style={{ background: C.brown, color: "#fff" }}>
@@ -657,7 +657,7 @@ export default function ParesiloganPage() {
                 <Check><b>Cash control:</b> pay-first model, sequential ORs, daily Z-report, owner reviews sales vs. inventory.</Check>
               </ul>
               <h3 className="font-extrabold mt-7 mb-2" style={{ color: C.brown, fontSize: 20 }}>Supply chain &amp; ingredient costs (per month)</h3>
-              <p className="mb-3 text-sm" style={{ color: C.muted }}>Estimated Metro Manila / Las Piñas wholesale pricing at the base case (~100 customers/day). These add up to your ₱105K monthly food cost (35% of sales) — validate with your own suppliers.</p>
+              <p className="mb-3 text-sm" style={{ color: C.muted }}>Estimated Metro Manila wholesale pricing at the base case (~100 customers/day). These add up to your ₱105K monthly food cost (35% of sales) — validate with your own suppliers.</p>
               <Card className="overflow-x-auto">
                 <table className="w-full text-sm" style={{ minWidth: 640 }}>
                   <thead><tr style={{ background: C.brown, color: "#fff" }}>
@@ -968,7 +968,7 @@ export default function ParesiloganPage() {
         <p className="font-black tracking-widest mb-1" style={{ color: "#fff", fontSize: 22 }}>PARESILOGAN</p>
         <p className="mb-1">Pares &amp; Tapsilogan ng Bayan — <b style={{ color: "#fff" }}>Mura, Masarap, Masustansya</b></p>
         <p className="text-xs opacity-80 mt-2">Interactive Business Plan · BVN Official · bvnofficial.com/business</p>
-        <p className="text-xs opacity-60 mt-2 max-w-2xl mx-auto">All figures are planning estimates for Metro Manila / Las Piñas market conditions. Validate with your actual location, suppliers, and local permit fees before investing.</p>
+        <p className="text-xs opacity-60 mt-2 max-w-2xl mx-auto">All figures are planning estimates for Metro Manila market conditions. Validate with your actual location, suppliers, and local permit fees before investing.</p>
       </footer>
     </div>
   );

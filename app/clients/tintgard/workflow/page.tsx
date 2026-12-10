@@ -442,7 +442,7 @@ export default function TintGardWorkflow() {
             <a href="mailto:bvn@bvnofficial.com" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
               <Mail size={14} /> bvn@bvnofficial.com
             </a>
-            <a href="https://www.bvnofficial.com/benjaminyson" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
+            <a href="https://www.bvnofficial.com/founder" style={{ display: "inline-flex", alignItems: "center", gap: 6, color: C.sub, fontSize: 13, textDecoration: "none" }}>
               <Megaphone size={14} /> View CV
             </a>
           </div>
