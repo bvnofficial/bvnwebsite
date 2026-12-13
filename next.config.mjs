@@ -30,6 +30,8 @@ const nextConfig = {
       // Strategic Brokers "HQ" demo (sample data).
       { source: "/clients/strategic-brokers", destination: "/clients/strategic-brokers/index.html", permanent: false },
       { source: "/clients/strategic-brokers-website", destination: "/clients/strategic-brokers-website/index.html", permanent: false },
+      // Creazione de Mano "Quote Studio" furniture quoting demo (sample data).
+      { source: "/clients/creazione-de-mano", destination: "/clients/creazione-de-mano/index.html", permanent: false },
       // Moved the Regal Homes client deliverable under /client/.
       { source: "/benjaminyson", destination: "/founder", permanent: true },
       { source: "/benjamin-yson-cv.pdf", destination: "/founder", permanent: true },
