@@ -159,6 +159,7 @@ textarea{min-height:84px;resize:vertical}
 body.solo .app{grid-template-columns:1fr}
 body.solo aside.nav,body.solo .bottomnav,body.solo .topbar{display:none!important}
 body.solo main{max-width:900px;padding-top:28px}
+body.solo.pdfm main{max-width:1120px}
 .doc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(74,38,22,.08)}
 .doch{background:linear-gradient(120deg,var(--wood),var(--wood2));color:#fff;padding:24px 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
 .doch .l1{font-family:var(--serif);font-size:26px}
@@ -209,6 +210,28 @@ body.solo main{max-width:900px;padding-top:28px}
   .toast{bottom:90px}
   .kpi .v{font-size:23px}
 }
+.icode{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.lmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lmeta input,.lmeta select{width:auto;max-width:100%;padding:5px 8px;font-size:12.5px}.lmeta input{width:150px}.lmeta select{max-width:240px}
+.qline.off .th,.qline.off .ttl,.qline.off .u,.qline.off .a{opacity:.55}
+.areah{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--wood);margin:18px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.ogrp{border:1px dashed #cdb995;border-radius:12px;padding:2px 10px;margin:8px 0}.ogh{font-size:12.5px;font-weight:600;padding:8px 0 0}
+.dl.opt{cursor:pointer}.dl.opt.off{opacity:.5}.dl.opt.pick .th{box-shadow:0 0 0 3px var(--ok)}.dl.opt:focus-visible{outline:2px solid var(--wood);outline-offset:2px}
+.pdfbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pp{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:36px 42px;margin:0 auto 18px;display:flex;flex-direction:column;min-height:600px;color:#1d1d1d}
+.pp .pf{margin-top:auto;border-top:1px solid #bbb;padding-top:10px;text-align:center;font-size:11.5px;color:#555}
+.ppcover{justify-content:center;background:#f7f4ef}
+.pph{display:flex;gap:28px;align-items:flex-start;margin-bottom:16px}.pph .blogo{max-height:36px;max-width:150px}
+.pph .k{font-size:10px;letter-spacing:1px;font-weight:700;color:#777;text-transform:uppercase;width:80px;display:inline-block}
+.ppt{font-size:20px;letter-spacing:6px;font-weight:300}
+.ptw{overflow-x:auto}.ptab{width:100%;border-collapse:collapse;font-size:12.5px}.ptab th{font-weight:500;text-align:left;padding:8px 6px;border-bottom:1.5px solid #222}.ptab td{vertical-align:top;padding:10px 6px;border-bottom:1px solid #eee}.ptab .r{text-align:right;white-space:nowrap}
+.pim{width:84px;height:70px;display:grid;place-items:center}.pim img{max-width:100%;max-height:100%;object-fit:contain}.pim svg{width:80%;height:80%}
+.ptab .cd{font-weight:700;white-space:nowrap}.ptab .ar{font-size:11px;color:#555;text-transform:uppercase;margin-top:4px}.ptab .sp{white-space:pre-line;color:#333;font-size:11.5px;margin-top:4px}
+.ptab tr.off td{color:#9a9a9a}.ptab tr.off .pim{opacity:.45}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.road div{border-top:3px solid var(--wood);padding-top:10px}.road b{display:block;font-size:16px;margin:4px 0}.road span{font-size:12.5px;color:#444;line-height:1.5}.road i{font-style:normal;font-size:11px;color:#777;letter-spacing:1px}
+.ppterms{font-size:12px;line-height:1.6;color:#333}
+.accept{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:14px}.accept div{border-bottom:1px solid #222;min-height:64px;font-size:12.5px}.accept img{max-height:56px;max-width:100%}
+@media(max-width:700px){.pp{padding:20px 16px;min-height:0}.road{grid-template-columns:1fr 1fr}.ptab .im{display:none}.pph{flex-direction:column;gap:8px}.accept{grid-template-columns:1fr}.ppt{font-size:16px;letter-spacing:4px}}
+@media print{@page{size:A4 landscape;margin:8mm}.pp{border:none;box-shadow:none;margin:0;break-after:page;min-height:185mm;border-radius:0}.pdfbar{display:none!important}body.solo main{max-width:none;padding:0}}
 @media print{aside.nav,.bottomnav,.topbar,.noprint,.demo-back{display:none!important}body{background:#fff}.doc{box-shadow:none;border:none}}
 /* builder */
 .bkinds{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
@@ -474,7 +497,7 @@ const DEF_LANDED={fx:1.53,freightUsd:3400,containerCbm:60,insPct:1,dutyPct:5,bro
 
 function newQuoteObj(s,v,t){
   const n=++s.seq.q;
-  return{id:uid(),no:'Q-'+String(n).padStart(4,'0'),venue:v?v[0]:'',city:v?v[1]:'',contact:v?v[2]:'',email:v?v[2].split(' ')[0].toLowerCase()+'@'+v[0].toLowerCase().replace(/[^a-z]/g,'')+'.com.au':'',
+  return{id:uid(),no:QP.pre+String(n).padStart(QP.pad,'0'),venue:v?v[0]:'',city:v?v[1]:'',contact:v?v[2]:'',email:v?v[2].split(' ')[0].toLowerCase()+'@'+v[0].toLowerCase().replace(/[^a-z]/g,'')+'.com.au':'',
     rep:REPS[0],created:t||Date.now(),status:'Draft',lines:[],disc:0,delivery:0,lead:12,notes:'',followups:[],log:[{t:t||Date.now(),m:'Quote created'}]};
 }
 function mkFollowups(sent){return FU.map(f=>({d:f[0],label:f[1],due:sent+f[0]*DAY,state:'due'}))}
@@ -519,6 +542,7 @@ function seed(){
   mkReq(Sx,{title:'Hotel headboard, full wall',type:'Hotel Bed Frame',dims:'3000 x 1300 mm, wall mounted',material:'Plywood panel, upholstered',finish:'',fabric:'Grade A velvet, Forest',qty:24,needBy:'April',notes:'Integrated reading lights both sides.',factory:FACTORIES[0]},10,{unitUsd:265,moq:20,lead:40,cbm:.35,notes:'Light fittings priced in. Can do 20 per carton batch.'},'Added to quote');
   showcase(s,mkReq);
   seedPlans(s);
+  if(QP.seedX)QP.seedX(s);
   s.quotes.forEach(q=>q.log.sort((a,b)=>a.t-b.t));
   return s;
 }
@@ -536,7 +560,7 @@ function lineCalc(l){
   if(l.kind==='std'){const p=PBY[l.sku];const c=calc(p,l.opts,l.qty);return{unit:c.unit,net:c.net,total:c.total,tier:c.tier,pending:false}}
   const r=getR(l.reqId);const u=r&&r.sellUnit;return{unit:u||0,net:u||0,total:(u||0)*l.qty,pending:!u,tier:TIERS[0]};
 }
-function totals(q){let sub=0,pending=0;q.lines.forEach(l=>{const c=lineCalc(l);sub+=c.total;if(c.pending)pending++});const disc=sub*(+q.disc||0)/100;const del=+q.delivery||0;const ex=sub-disc+del;const gst=ex*.1;return{sub,disc,del,ex,gst,total:ex+gst,pending}}
+function totals(q){let sub=0,pending=0;q.lines.forEach(l=>{if(!counted(q,l))return;const c=lineCalc(l);sub+=c.total;if(c.pending)pending++});const disc=sub*(+q.disc||0)/100;const del=+q.delivery||0;const ex=sub-disc+del;const gst=ex*.1;return{sub,disc,del,ex,gst,total:ex+gst,pending}}
 function landedCalc(i){
   const qty=Math.max(1,+i.qty||1),unitUsd=+i.unitUsd||0,cbm=+i.cbm||0,fx=+i.fx||1;
   const goods=unitUsd*fx;
@@ -553,6 +577,72 @@ function landedCalc(i){
   return{goods,freight,ins,duty,broker,local,landed,sell,profit:sell-landed,gstImport,fill,qty,cbm};
 }
 
+/* ---------- quote package: options, areas, payments, PDF ---------- */
+const QP={pre:'Q-',pad:4,del:'Delivery and install',delNote:'Delivered, assembled and placed, with all packaging taken away.',foot:'',contact:'',full:0,
+ pay:[['50% deposit on order',.5],['50% balance before dispatch',.5]],
+ terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null};
+
+function grpLines(q,g){return q.lines.filter(l=>l.grp===g)}
+function isOpt(q,l){return !!l.grp&&grpLines(q,l.grp).length>1}
+function pickOf(q,g){const ls=grpLines(q,g);const p=q.pick&&q.pick[g];return ls.some(l=>l.id===p)?p:(ls[0]&&ls[0].id)}
+function counted(q,l){return !isOpt(q,l)||pickOf(q,l.grp)===l.id}
+function optLetter(q,l){return isOpt(q,l)?String.fromCharCode(65+grpLines(q,l.grp).indexOf(l)):''}
+function codeOf(l){return l.kind==='std'?((PBY[l.sku]||{}).c||'IT'):'CU'}
+function itemCode(q,l){const code=codeOf(l),key=x=>isOpt(q,x)?x.grp:x.id,seen=[];q.lines.forEach(x=>{if(codeOf(x)===code&&!seen.includes(key(x)))seen.push(key(x))});
+  return code+String(seen.indexOf(key(l))+1).padStart(2,'0')+(isOpt(q,l)?'-'+optLetter(q,l):'')}
+function chosenText(q){const done=new Set(),out=[];q.lines.forEach(l=>{if(isOpt(q,l)&&!done.has(l.grp)){done.add(l.grp);const c=q.lines.find(x=>x.id===pickOf(q,l.grp));out.push(itemCode(q,c)+' '+lineTitle(c).t)}});return out.join('; ')}
+function lineMeta(q,l,ed){const g=isOpt(q,l);
+  if(!ed)return(l.area||g)?`<div class="tiny muted mt1">${esc(l.area||'')}${l.area&&g?', ':''}${g?'Option '+optLetter(q,l)+(counted(q,l)?', chosen':''):''}</div>`:'';
+  const tgt=g?grpLines(q,l.grp).find(x=>x.id!==l.id):null;
+  return`<div class="lmeta"><input list="areaList" value="${esc(l.area||'')}" placeholder="Area, e.g. Bistro" aria-label="Area" onchange="setArea('${q.id}','${l.id}',this.value)"><select aria-label="Firm line or option" onchange="setAlt('${q.id}','${l.id}',this.value)"><option value="">Firm line</option>${q.lines.filter(x=>x.id!==l.id).map(x=>`<option value="${x.id}" ${tgt&&tgt.id===x.id?'selected':''}>Option with ${esc(itemCode(q,x)+' '+lineTitle(x).t.slice(0,34))}</option>`).join('')}</select>${g&&!counted(q,l)?`<button class="btn sm ghost" onclick="pickOpt('${q.id}','${l.grp}','${l.id}',1)">Use in total</button>`:''}</div>`}
+function setArea(qid,lid,v){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);l.area=String(v||'').trim().slice(0,40);if(l.grp)grpLines(q,l.grp).forEach(x=>x.area=l.area);save();vQuote(qid)}
+function setAlt(qid,lid,tid){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);delete l.grp;
+  if(tid){const t=q.lines.find(x=>x.id===tid);if(!t.grp)t.grp='g'+t.id;l.grp=t.grp;l.area=t.area||l.area||'';if(!t.area)t.area=l.area;q.lines=q.lines.filter(x=>x!==l);const last=q.lines.map(x=>x.grp).lastIndexOf(t.grp);q.lines.splice(last+1,0,l);log(q,'Quoted '+lineTitle(l).t+' as an option with '+lineTitle(t).t)}
+  else log(q,lineTitle(l).t+' made a firm line');
+  revise(q);save();vQuote(qid)}
+function pickOpt(qid,g,lid,rep){const q=getQ(qid);q.pick=q.pick||{};if(q.pick[g]===lid&&!rep)return;q.pick[g]=lid;const l=q.lines.find(x=>x.id===lid);
+  log(q,(rep?'Rep put ':'Venue chose ')+itemCode(q,l)+' '+lineTitle(l).t+(rep?' in the total':''));save();
+  if(rep){vQuote(qid);return}const y=window.scrollY;vApprove(qid);window.scrollTo(0,y)}
+function venueLines(q,canPick){
+  const areas=[...new Set(q.lines.map(l=>l.area||''))];
+  return areas.map(a=>{const done=new Set();return(a&&areas.length>0?`<div class="areah">${esc(a)}</div>`:'')+q.lines.filter(l=>(l.area||'')===a).map(l=>{
+    if(isOpt(q,l)){if(done.has(l.grp))return'';done.add(l.grp);const g=grpLines(q,l.grp);
+      return`<div class="ogrp" role="radiogroup" aria-label="Choose one option"><div class="ogh">Choose one of ${g.length} options${canPick?'. Tap the one you want.':''}</div>${g.map(x=>dlRow(q,x,canPick)).join('')}</div>`}
+    return dlRow(q,l,false)}).join('')}).join('')}
+function dlRow(q,l,canPick){const c=lineCalc(l),tt=lineTitle(l),g=isOpt(q,l),on=counted(q,l);
+  return`<div class="dl${g?' opt':''}${g&&!on?' off':''}${g&&on?' pick':''}" ${g&&canPick?`role="radio" aria-checked="${on}" tabindex="0" onclick="pickOpt('${q.id}','${l.grp}','${l.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`:''}><div class="th">${thumbFor(l)}</div><div><div class="tiny muted"><b>${itemCode(q,l)}</b>${g?' · Option '+optLetter(q,l)+(on?' · <b style="color:var(--ok)">chosen</b>':''):''}</div><div><b>${esc(tt.t)}</b></div><div class="tiny muted">${esc(tt.s)}</div></div><div class="qq r small">${l.qty} x ${c.pending?'':money(c.net)}</div><div class="r"><b>${c.pending?'<span class="muted small">To follow</span>':money(c.total)}</b><div class="tiny muted dlq">${g?(on?'In the total':'Not in the total'):l.qty+' units'}</div></div></div>`}
+function paySched(q){const t=totals(q).total;const st=QP.full&&t<QP.full?[['Full payment at order',1]]:QP.pay;return st.map(([label,pct])=>({label,pct,amt:Math.round(t*pct*100)/100}))}
+function newInv(){S.seq.i=(S.seq.i||0)+1;return'INV-'+(5100+S.seq.i)}
+function startPay(q){q.pay=paySched(q).map(p=>Object.assign(p,{state:'Not yet'}));q.pay[0].state='Invoiced';q.pay[0].inv=newInv();return q.pay[0]}
+function payOf(q){if(!q.pay){q.pay=paySched(q).map(p=>Object.assign(p,{state:'Not yet'}));if(q.status==='Ordered'){q.pay[0].state='Paid';q.pay[0].inv=newInv()}}return q.pay}
+function payStep(qid,i,st){const q=getQ(qid);const p=payOf(q)[i];p.state=st;if(st==='Invoiced'&&!p.inv)p.inv=newInv();log(q,st==='Paid'?'Payment received: '+p.label+' ('+p.inv+')':'Invoice '+p.inv+' raised: '+p.label+', '+money2(p.amt));save();vQuote(qid);toast(st==='Paid'?'Marked paid':'Invoice '+p.inv+' raised')}
+function payCard(q){if(!['Approved','Ordered'].includes(q.status))return'';const ps=q.status==='Ordered'?payOf(q):paySched(q).map(p=>Object.assign(p,{state:'After order'}));
+  return`<div class="card mt"><h2>Payments</h2><p class="small muted" style="margin:4px 0 6px">${q.status==='Ordered'?'Each invoice comes straight from the signed quote at its stage.':'The deposit invoice goes out when this becomes an order.'}</p>${ps.map((p,i)=>`<div class="fu"><span class="dot" style="background:${p.state==='Paid'?'#3f9a63':p.state==='Invoiced'?'#d18a2c':'#c9bba6'}"></span><div style="flex:1"><div>${esc(p.label)}</div><div class="tiny muted">${p.inv?esc(p.inv)+' · ':''}${money2(p.amt)} · ${p.state}</div></div>${q.status==='Ordered'&&p.state==='Invoiced'?`<button class="btn sm" onclick="payStep('${q.id}',${i},'Paid')">Mark paid</button>`:''}${q.status==='Ordered'&&p.state==='Not yet'&&ps[i-1]&&ps[i-1].state==='Paid'?`<button class="btn sm" onclick="payStep('${q.id}',${i},'Invoiced')">Raise invoice</button>`:''}</div>`).join('')}</div>`}
+function termsHtml(q){const ps=paySched(q);return`<div class="small muted mt2" style="line-height:1.6"><b style="color:var(--ink)">Terms.</b> ${esc(QP.terms)}<div class="mt1"><b style="color:var(--ink)">Payments.</b> ${ps.map(p=>esc(p.label)+' '+money2(p.amt)).join(', then ')}.</div></div>`}
+const ROAD=[["let's chat","Go over the package together, check finishes and try the pieces in the showroom."],["sign off","Sign the quote online. The deposit invoice goes out and your stock and materials are booked."],["drawings and details","Custom pieces get a quick shop drawing sign off from you or your designer."],["shipment","Everything is checked before it ships, with a progress payment at this stage."],["quality control","Your pieces land at the warehouse for a final check, then delivery is booked."],["delivery day","We deliver, assemble and place every piece, and confirm the plan 24 to 48 hours before."],["ongoing support","Help with anything after delivery, from a red wine spill to a repair."]];
+function vPdf(id){const q=getQ(id);if(!q){location.hash='#quotes';return}
+  const t=totals(q),date=fdate2(q.sentAt||q.created),areas=[...new Set(q.lines.map(l=>l.area).filter(Boolean))];
+  const ref=esc(q.venue||'Venue')+(areas.length?', '+esc(areas.join(' and ')):'');
+  const picked=['Approved','Ordered'].includes(q.status)||!!(q.pick&&Object.keys(q.pick).length);const groups=q.lines.some(l=>isOpt(q,l));
+  const logo=big=>BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo"${big?' style="max-height:96px;max-width:380px"':''}>`:`<b style="font-family:var(--serif);font-size:${big?40:22}px">${esc(BR.l1||BR.name)}</b>`;
+  const foot=`<div class="pf">${esc(QP.foot||(BR.name+(BR.footer?' | '+BR.footer:'')))}</div>`;
+  const head=`<div class="pph"><div>${logo(0)}</div><div class="small"><div><span class="k">Quote #</span><b>${esc(q.no)}</b></div><div><span class="k">Reference</span>${ref}</div><div><span class="k">Date</span>${date}</div></div></div>`;
+  const row=l=>{const c=lineCalc(l),tt=lineTitle(l),g=isOpt(q,l),on=counted(q,l);
+    const spec=[tt.s,'Leadtime: '+(q.lead||12)+'+ weeks'].filter(Boolean).join('\n');
+    return`<tr class="${g&&!on&&picked?'off':''}"><td><div class="cd">${itemCode(q,l)}</div>${l.area?`<div class="ar">${esc(l.area)}</div>`:''}</td><td><b>${esc(tt.t)}</b><div class="sp">${esc(spec)}</div>${g?`<div class="tiny mt1"><b>OPTION ${optLetter(q,l)}</b>${picked?(on?', chosen':', not in the total'):', choose one'}</div>`:''}</td><td class="im"><div class="pim">${thumbFor(l)}</div></td><td class="r">${l.qty}</td><td class="r">${c.pending?'To follow':money2(c.net)}</td><td class="r">${c.pending?'To follow':money2(c.total)}</td></tr>`};
+  const s=q.signed;
+  $('#main').innerHTML=`<div class="pdfbar noprint"><a class="btn" href="#quote/${q.id}">Back to the quote</a><span class="small muted" style="align-self:center">${esc(q.no)} as the venue receives it</span><button class="btn pri" onclick="window.print()">Save as PDF or print</button></div>
+  <div class="pp ppcover">${logo(1)}<div style="font-size:28px;margin-top:14px">furniture package</div><div class="small muted mt2">Prepared for ${esc(q.venue||'Venue')}${q.contact?', '+esc(q.contact):''}<br>Quote ${esc(q.no)}, ${date}</div></div>
+  <div class="pp"><div class="ppt">THE ROADMAP</div><p class="small muted" style="margin:6px 0 0">From signing to delivery day, and after.</p><div class="road">${ROAD.map((r,i)=>`<div><i>0${i+1}</i><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>${foot}</div>
+  <div class="pp">${head}<div class="ptw"><table class="ptab"><thead><tr><th>Item</th><th>Description</th><th class="im">Product image</th><th class="r">Quantity</th><th class="r">Unit price</th><th class="r">Subtotal</th></tr></thead><tbody>${q.lines.map(row).join('')}${t.del?`<tr><td><div class="cd">DEL</div></td><td><b>${esc(QP.del)}</b><div class="sp">${esc(QP.delNote)}</div></td><td class="im"></td><td class="r">1</td><td class="r">${money2(t.del)}</td><td class="r">${money2(t.del)}</td></tr>`:''}</tbody></table></div>
+   <div class="totals mt" style="max-width:320px">${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>Subtotal</span><span>${money2(t.ex)}</span></div><div class="t"><span>GST</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Grand Total</span><span>${money2(t.total)}</span></div></div>
+   ${groups?`<p class="tiny muted" style="text-align:right">The total counts one option per group${picked?': the one chosen':': option A until the venue picks'}.</p>`:''}${foot}</div>
+  <div class="pp">${head}<div class="ppterms"><b>Terms and conditions.</b> ${esc(QP.terms)}<div class="mt1"><b>Payment terms.</b></div><ul style="margin:4px 0 0;padding-left:18px">${paySched(q).map(p=>`<li>${esc(p.label)}: ${money2(p.amt)}</li>`).join('')}</ul></div>
+   <div class="ppt mt2">ACCEPTANCE</div><div class="accept"><div><span class="tiny muted">Accepted by</span><br>${s?esc(s.name)+(s.role?', '+esc(s.role):''):''}</div><div><span class="tiny muted">Date</span><br>${s?fdate2(s.at):''}</div><div><span class="tiny muted">Signature</span><br>${s&&s.sig?`<img src="${s.sig}" alt="Signature">`:s?'Signed online':''}</div></div>
+   ${s&&s.picks?`<p class="small mt1">Options chosen: ${esc(s.picks)}</p>`:''}${foot}</div>
+  <div class="pp"><div class="ppt">NEXT STEPS</div><p class="small" style="max-width:640px;line-height:1.6">Ready to move forward? Open your quote link, choose your options and sign on any phone or computer. The deposit invoice comes straight back to you and your package is booked into production. Want to change finishes, quantities or the budget? Ask for changes at the same link and your rep sends a revised package.</p>
+   <div class="ppt mt2">THANK YOU</div><p class="small" style="line-height:1.7">${esc(q.rep)}, your account manager<br>${esc(QP.contact||BR.footer||BR.name)}</p>${foot}</div>`}
+
 /* ---------- ui helpers ---------- */
 function chip(st){const k=st.split(' ')[0];return`<span class="chip st-${k}">${esc(st)}</span>`}
 function toast(m,act,fn){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.remove();fn()};t.appendChild(b)}document.body.appendChild(t);setTimeout(()=>t.remove(),act?6000:2600)}
@@ -567,11 +657,11 @@ function badges(){const n=S.reqs.filter(r=>r.status==='Waiting on factory').leng
 /* ---------- router ---------- */
 function route(){
   const h=(location.hash||'#dash').slice(1);const [v,a]=h.split('/');
-  document.body.classList.toggle('solo',v==='factory'||v==='approve');if(v!=='approve')document.body.classList.remove('phone');
+  document.body.classList.toggle('solo',v==='factory'||v==='approve'||v==='pdf');document.body.classList.toggle('pdfm',v==='pdf');if(v!=='approve')document.body.classList.remove('phone');
   const navKey={quote:'quotes',newreq:'requests'}[v]||v;if(MK&&v!=='builder'){MK.dispose();MK=null}PLV=null;RV=null;LCV=null;
   document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===navKey));
   closeSheet();
-  const views={builder:()=>vBuilder(a),rates:vRates,planner:()=>a?vPlan(a):vPlans(),dash:vDash,catalogue:vCat,quotes:vQuotes,quote:()=>vQuote(a),requests:vReqs,newreq:()=>vReqNew(a),landed:()=>vLanded(a),factory:()=>vFactory(a),approve:()=>vApprove(a)};
+  const views={builder:()=>vBuilder(a),rates:vRates,planner:()=>a?vPlan(a):vPlans(),dash:vDash,catalogue:vCat,quotes:vQuotes,quote:()=>vQuote(a),requests:vReqs,newreq:()=>vReqNew(a),landed:()=>vLanded(a),factory:()=>vFactory(a),approve:()=>vApprove(a),pdf:()=>vPdf(a)};
   try{(views[v]||vDash)()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card empty"><h2>That page did not open</h2><p class="small muted">Your saved quotes are safe. Go back to the dashboard and try again.</p><a class="btn pri" href="#dash">Dashboard</a></div>`}badges();window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -718,14 +808,15 @@ function vQuote(id){
     </div></div>
     <div class="card mt"><div class="row between"><h2>Pieces</h2>${ed?`<div class="row"><button class="btn sm" onclick="S.active='${q.id}';save();location.hash='#catalogue'">Add from catalogue</button><button class="btn sm brass" onclick="location.hash='#newreq/${q.id}'">Custom piece</button></div>`:''}</div>
      <div class="qhead mt"><span></span><span>Piece</span><span class="r">Qty</span><span class="r">Unit</span><span class="r">Total</span><span></span></div>
-     <div id="qlines">${q.lines.length?q.lines.map(l=>qLine(q,l,ed)).join(''):'<div class="empty">No pieces yet. Add from the catalogue or request a custom piece.</div>'}</div>
+     <datalist id="areaList">${[...new Set(["Board lounge","Bistro","Function room","Terrace","Gaming room","Lobby","Bar",...q.lines.map(l=>l.area).filter(Boolean)])].map(a=>`<option value="${esc(a)}">`).join("")}</datalist><div id="qlines">${q.lines.length?q.lines.map(l=>qLine(q,l,ed)).join(''):'<div class="empty">No pieces yet. Add from the catalogue or request a custom piece.</div>'}</div>
      <div class="fg mt"><div><label class="f" for="qd">Project discount %</label><input id="qd" type="number" min="0" max="30" inputmode="decimal" value="${q.disc||0}" ${ed?'':'disabled'} oninput="qf('${q.id}','disc',+this.value||0)"></div>
-      <div><label class="f" for="qdl">Delivery and install, AUD</label><input id="qdl" type="number" min="0" inputmode="decimal" value="${q.delivery||0}" ${ed?'':'disabled'} oninput="qf('${q.id}','delivery',+this.value||0)"></div></div>
+      <div><label class="f" for="qdl">${esc(QP.del)}, AUD</label><input id="qdl" type="number" min="0" inputmode="decimal" value="${q.delivery||0}" ${ed?'':'disabled'} oninput="qf('${q.id}','delivery',+this.value||0)"></div></div>
      <div class="totals mt" id="qtot"></div>
     </div>
    </div>
    <div>
     ${quote3dCards(q)}
+    ${payCard(q)}
     <div class="card mt"><h2>Follow ups</h2>${q.followups.length?`<p class="small muted" style="margin:4px 0 6px">Sent automatically by email and SMS until the venue signs.</p>${q.followups.map((f,i)=>`<div class="fu"><span class="dot" style="background:${f.state==='done'?'#3f9a63':f.state==='skipped'?'#c9bba6':f.due<Date.now()?'#c0392b':'#d18a2c'}"></span><div style="flex:1"><div>${esc(f.label)}</div><div class="tiny muted">Day ${f.d} · ${fdate(f.due)} · ${f.state==='done'?'Sent':f.state==='skipped'?'Not needed':f.due<Date.now()?'Overdue':'Scheduled'}</div></div>${f.state==='due'?`<button class="btn sm" onclick="fuDone('${q.id}',${i})">Send now</button>`:''}</div>`).join('')}`:'<p class="small muted">Follow ups start once the quote is sent to the venue.</p>'}</div>
     <div class="card mt"><h2>History</h2><div class="tl mt">${q.log.slice().reverse().map(e=>`<div class="e">${esc(e.m)}<div class="tiny muted">${ftime(e.t)}</div></div>`).join('')}</div></div>
    </div>
@@ -734,19 +825,19 @@ function vQuote(id){
 }
 function qLine(q,l,ed){
   const c=lineCalc(l),tt=lineTitle(l);const r=l.kind==='custom'?getR(l.reqId):null;
-  return`<div class="qline"><div class="th">${thumbFor(l)}</div><div class="m"><div class="ttl">${esc(tt.t)}</div><div class="opt">${esc(tt.s)}</div>${r?`<div class="mt1">${chip(r.status)} ${r.status==='Waiting on factory'?`<a class="small" href="#factory/${r.id}">Open factory link</a>`:`<a class="small" href="#landed/${r.id}">Landed cost</a>`}${r.design?` <a class="small" href="#builder/r-${r.id}">Open in 3D builder</a>`:''}</div>`:(c.tier[1]?`<div class="tiny" style="color:var(--ok)">${Math.round(c.tier[1]*100)}% volume price applied</div>`:'')}${ed&&l.kind==='std'?`<a class="small" href="javascript:void 0" onclick="openProduct('${l.sku}','${l.id}')">Change options</a>`:''}</div>
+  return`<div class="qline${counted(q,l)?'':' off'}"><div class="th">${thumbFor(l)}</div><div class="m"><div class="ttl"><span class="icode">${itemCode(q,l)}</span>${esc(tt.t)}</div><div class="opt">${esc(tt.s)}</div>${lineMeta(q,l,ed)}${r?`<div class="mt1">${chip(r.status)} ${r.status==='Waiting on factory'?`<a class="small" href="#factory/${r.id}">Open factory link</a>`:`<a class="small" href="#landed/${r.id}">Landed cost</a>`}${r.design?` <a class="small" href="#builder/r-${r.id}">Open in 3D builder</a>`:''}</div>`:(c.tier[1]?`<div class="tiny" style="color:var(--ok)">${Math.round(c.tier[1]*100)}% volume price applied</div>`:'')}${ed&&l.kind==='std'?`<a class="small" href="javascript:void 0" onclick="openProduct('${l.sku}','${l.id}')">Change options</a>`:''}</div>
    <div class="q"><input type="number" min="1" inputmode="numeric" value="${l.qty}" ${ed?'':'disabled'} aria-label="Quantity" onchange="setQty('${q.id}','${l.id}',this.value)"></div>
-   <div class="u r">${c.pending?'<span class="muted">Pending</span>':money(c.net)}</div><div class="a r"><b>${c.pending?'<span class="muted small">Waiting on factory</span>':money(c.total)}</b></div>
+   <div class="u r">${c.pending?'<span class="muted">Pending</span>':money(c.net)}</div><div class="a r"><b>${c.pending?'<span class="muted small">Waiting on factory</span>':money(c.total)}</b>${counted(q,l)?'':'<div class="tiny muted">Not in the total</div>'}</div>
    <div class="del">${ed?`<button class="x" title="Remove" aria-label="Remove line" onclick="rmLine('${q.id}','${l.id}')">×</button>`:''}</div></div>`;
 }
-function drawTotals(q){const t=totals(q);$('#qtot').innerHTML=`<div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>Delivery and install</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div>${t.pending?`<p class="small" style="color:var(--warn);margin:6px 0 0">${t.pending} custom piece${t.pending>1?'s are':' is'} waiting on a factory price. The total updates when the factory replies.</p>`:''}`}
+function drawTotals(q){const t=totals(q);$('#qtot').innerHTML=`<div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>${esc(QP.del)}</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div>${t.pending?`<p class="small" style="color:var(--warn);margin:6px 0 0">${t.pending} custom piece${t.pending>1?'s are':' is'} waiting on a factory price. The total updates when the factory replies.</p>`:''}`}
 function setQty(qid,lid,v){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);l.qty=Math.max(1,Math.min(9999,Math.round(+v)||1));if(l.kind==='custom'){const r=getR(l.reqId);if(r)r.qty=l.qty}revise(q);save();vQuote(qid)}
 function rmLine(qid,lid){const q=getQ(qid);const idx=q.lines.findIndex(x=>x.id===lid);const l=q.lines[idx];const rq=l.kind==='custom'?getR(l.reqId):null;const st0=q.status;q.lines=q.lines.filter(x=>x.id!==lid);if(l.kind==='custom'){S.reqs=S.reqs.filter(r=>r.id!==l.reqId)}log(q,'Removed a line');setTimeout(()=>toast('Line removed','Undo',()=>{q.lines.splice(idx,0,l);if(rq)S.reqs.push(rq);q.status=st0;log(q,'Line put back');save();vQuote(qid)}),30);if(q.status==='Waiting on factory'&&!q.lines.some(x=>lineCalc(x).pending))q.status='Draft';revise(q);save();vQuote(qid)}
 function quoteActions(q){
   const a=[];const t=totals(q);
   if(['Draft','Waiting on factory','Changes requested'].includes(q.status))a.push(`<button class="btn pri" ${t.pending||!q.lines.length?'disabled title="Waiting on prices"':''} onclick="sendQuote('${q.id}')">Send to venue</button>`);
   if(q.sentAt&&q.status!=='Lost')a.push(`<button class="btn" onclick="shareQuote('${q.id}')">Approval link</button>`);
-  a.push(`<a class="btn" href="#approve/${q.id}">Venue view</a>`);
+  a.push(`<a class="btn" href="#approve/${q.id}">Venue view</a><a class="btn" href="#pdf/${q.id}">Quote PDF</a>`);
   if(q.status==='Approved')a.push(`<button class="btn ok" onclick="toOrder('${q.id}')">Convert to order</button>`);
   if(['Sent','Viewed','Changes requested'].includes(q.status))a.push(`<button class="btn ghost danger" onclick="markLost('${q.id}')">Mark lost</button>`);
   return a.join('');
@@ -754,7 +845,7 @@ function quoteActions(q){
 function sendQuote(id){const q=getQ(id);if(!q.venue||!q.contact){toast('Add the venue and contact first');return}q.status='Sent';q.sentAt=Date.now();q.viewedAt=null;q.changeNote=null;q.followups=mkFollowups(q.sentAt);log(q,'Sent to '+q.contact+' by email and SMS');save();vQuote(id);badges();shareQuote(id,true)}
 function shareQuote(id,justSent){const q=getQ(id);const u=link('#approve/'+id);sheet(justSent?'Quote sent':'Approval link',`<p>${justSent?`${esc(q.contact)} at ${esc(q.venue)} gets an email and SMS with this link. Three follow ups are booked for day 2, 5 and 10 and stop on their own once they sign.`:'Share this link with the venue. They can review, sign and approve on any phone or computer.'}</p><div class="linkbox"><input readonly value="${esc(u)}" onclick="this.select()"><button class="btn" onclick="copy('${u}')">Copy</button></div><p class="tiny muted">In this demo the link opens in this browser, where the sample data is saved.</p><div class="row mt" style="justify-content:flex-end"><button class="btn" onclick="closeSheet()">Done</button><a class="btn pri" href="#approve/${id}">Open as the venue</a></div>`)}
 function fuDone(qid,i){const q=getQ(qid);q.followups[i].state='done';log(q,'Follow up sent: '+q.followups[i].label);save();vQuote(qid);toast('Follow up sent')}
-function toOrder(id){const q=getQ(id);const n=++S.seq.o;q.orderNo='SO-'+String(n).padStart(4,'0');q.status='Ordered';q.orderedAt=Date.now();log(q,'Converted to sales order '+q.orderNo+', 50% deposit invoice raised');save();vQuote(id);toast('Sales order '+q.orderNo+' created')}
+function toOrder(id){const q=getQ(id);const n=++S.seq.o;q.orderNo='SO-'+String(n).padStart(4,'0');q.status='Ordered';q.orderedAt=Date.now();const p0=startPay(q);log(q,'Converted to sales order '+q.orderNo+', invoice '+p0.inv+' raised: '+p0.label+' '+money2(p0.amt));save();vQuote(id);toast('Sales order '+q.orderNo+' created')}
 function markLost(id){const why=prompt('Why was it lost?','Went with another supplier');if(why===null)return;const q=getQ(id);q.status='Lost';q.lostAt=Date.now();q.lostWhy=why;q.followups.forEach(f=>{if(f.state==='due')f.state='skipped'});log(q,'Marked lost: '+why);save();vQuote(id)}
 
 /* ---------- custom piece requests ---------- */
@@ -883,18 +974,18 @@ function vApprove(id){
   <div class="docb">
    <div class="row between" style="align-items:flex-start"><div><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1px;font-weight:700">Prepared for</div><h2 style="margin-top:4px">${esc(q.venue||'Venue')}</h2><div class="small muted">${esc(q.contact)}${q.city?' · '+esc(q.city):''}</div></div>
    <div style="text-align:right"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1px;font-weight:700">Your rep</div><div style="margin-top:4px"><b>${esc(q.rep)}</b></div><div class="small muted">Lead time about ${q.lead||12} weeks</div></div></div>
-   <div class="mt2">${q.lines.map(l=>{const c=lineCalc(l),tt=lineTitle(l);return`<div class="dl"><div class="th">${thumbFor(l)}</div><div><div><b>${esc(tt.t)}</b></div><div class="tiny muted">${esc(tt.s)}</div></div><div class="qq r small">${l.qty} x ${c.pending?'':money(c.net)}</div><div class="r"><b>${c.pending?'<span class="muted small">To follow</span>':money(c.total)}</b><div class="tiny muted dlq">${l.qty} units</div></div></div>`}).join('')}</div>
-   <div class="totals mt"><div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>Delivery and install</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div></div>
+   <div class="mt2">${venueLines(q,canSign)}</div>
+   <div class="totals mt"><div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>${esc(QP.del)}</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div></div>
    ${(()=>{const pl=q.planId&&(S.plans||[]).find(x=>x.id===q.planId);return pl&&pl.items.length?`<div class="mt2 noprint"><h2>Your room in 3D</h2><p class="small muted" style="margin:4px 0 10px">${esc(pl.name)}, ${pl.w} x ${pl.d} m${pl.copies>1?', one of '+pl.copies+' rooms':''}. Turn and zoom to see how the pieces sit. The layout is a guide.</p><div class="v3d room3d" id="rv3"><div class="fallback small muted">3D needs a browser with graphics turned on.</div><div class="vhint">Drag to turn, pinch to zoom</div><div class="vbar"><button onclick="RV&&RV.view('3d')">3D</button><button onclick="RV&&RV.view('top')">From above</button><button onclick="RV&&RV.view('eye')">Eye level</button></div></div></div>`:''})()}
-   <div class="small muted mt2" style="line-height:1.6"><b style="color:var(--ink)">Terms.</b> 50% deposit confirms the order and books production. Balance is due before dispatch. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.</div>
-   ${done?`<div class="signed mt2"><h3 style="color:var(--ok)">Approved and signed</h3><p class="small" style="margin:6px 0 0">Signed by <b>${esc(q.signed.name)}</b>${q.signed.role?', '+esc(q.signed.role):''} on ${ftime(q.signed.at)}.${q.orderNo?` Sales order ${esc(q.orderNo)} is in production planning.`:' A deposit invoice is on its way.'}</p>${q.signed.sig?`<img class="mt1" src="${q.signed.sig}" alt="Signature">`:''}</div>`:''}
+   ${termsHtml(q)}
+   ${done?`<div class="signed mt2"><h3 style="color:var(--ok)">Approved and signed</h3><p class="small" style="margin:6px 0 0">Signed by <b>${esc(q.signed.name)}</b>${q.signed.role?', '+esc(q.signed.role):''} on ${ftime(q.signed.at)}.${q.signed.picks?' Options chosen: '+esc(q.signed.picks)+'.':''}${q.orderNo?` Sales order ${esc(q.orderNo)} is in production planning.`:' A deposit invoice is on its way.'}</p>${q.signed.sig?`<img class="mt1" src="${q.signed.sig}" alt="Signature">`:''}</div>`:''}
    ${q.status==='Lost'?`<div class="signed mt2" style="background:#f7eceb;border-color:#e6c4bf"><h3>This quote is closed</h3><p class="small">Contact your rep for an updated quote.</p></div>`:''}
    ${q.status==='Changes requested'?`<div class="signed mt2" style="background:#fdf3e6;border-color:#eed2a8"><h3>Thanks, your changes are with ${esc(q.rep.split(' ')[0])}</h3><p class="small">"${esc(q.changeNote||'')}" You will get an updated quote at this same link.</p></div>`:''}
    ${t.pending&&!done?`<div class="signed mt2" style="background:#fdf3e6;border-color:#eed2a8"><p class="small" style="margin:0">One or more custom pieces are still being priced. This quote can be signed once every price is in.</p></div>`:''}
    ${canSign?`<div class="mt2 noprint"><h2>Approve this quote</h2><div class="fg mt1"><div><label class="f" for="a_n">Full name</label><input id="a_n" value="${esc(q.contact)}"></div><div><label class="f" for="a_r">Position</label><input id="a_r" placeholder="Venue Manager"></div></div>
     <label class="f mt">Sign here</label><canvas id="sig" class="sig"></canvas><div class="row between mt1"><button class="btn sm ghost" onclick="SIGPAD&&SIGPAD.clear()">Clear signature</button><label class="small row" style="gap:8px"><input type="checkbox" id="a_ok" style="width:auto"> I accept the quote and terms</label></div>
     <div class="row mt" style="justify-content:flex-end"><button class="btn" onclick="askChanges('${q.id}')">Request changes</button><button class="btn ok" onclick="approve('${q.id}')">Approve and sign</button></div></div>`:''}
-   <div class="row mt2 noprint" style="justify-content:space-between"><span class="tiny muted">${esc(BR.name)}${BR.footer?' · '+esc(BR.footer):''}</span><button class="btn sm" onclick="window.print()">Print or save PDF</button></div>
+   <div class="row mt2 noprint" style="justify-content:space-between"><span class="tiny muted">${esc(BR.name)}${BR.footer?' · '+esc(BR.footer):''}</span><a class="btn sm" href="#pdf/${q.id}">Download quote PDF</a></div>
   </div></div>
   <div class="demo-back"><a href="#quote/${q.id}">Demo only: back to the rep's quote</a></div>`;
   if(canSign)SIGPAD=sigPad($('#sig'));
@@ -923,8 +1014,8 @@ function sigPad(cv){
 function approve(id){
   const q=getQ(id);const n=$('#a_n').value.trim();
   if(!n){toast('Please type your full name');return}if(!SIGPAD.isDirty()){toast('Please sign in the box');return}if(!$('#a_ok').checked){toast('Please tick to accept the terms');return}
-  q.status='Approved';q.signed={name:n,role:$('#a_r').value.trim(),at:Date.now(),sig:SIGPAD.data()};q.followups.forEach(f=>{if(f.state==='due')f.state='skipped'});
-  log(q,'Approved and signed online by '+n+'. Follow ups stopped');save();vApprove(id);window.scrollTo(0,document.body.scrollHeight);toast('Thank you. Quote approved.');
+  q.status='Approved';q.signed={name:n,role:$('#a_r').value.trim(),at:Date.now(),sig:SIGPAD.data()};const ch=chosenText(q);if(ch)q.signed.picks=ch;q.followups.forEach(f=>{if(f.state==='due')f.state='skipped'});
+  log(q,'Approved and signed online by '+n+(ch?'. Chose '+ch:'')+'. Follow ups stopped');save();vApprove(id);window.scrollTo(0,document.body.scrollHeight);toast('Thank you. Quote approved.');
 }
 function askChanges(id){const m=prompt('What would you like changed?');if(!m)return;const q=getQ(id);q.status='Changes requested';q.changeNote=m;q.followups.forEach(f=>{if(f.state==='due')f.state='skipped'});log(q,'Venue asked for changes: "'+m+'"');save();vApprove(id)}
 
@@ -1170,7 +1261,7 @@ const STEP_GO=[
  async()=>{location.hash='#landed/'+DM.rid;await wait(300);demoCard(5);const fx=$('#l_fx');if(!fx)return;fitView('#l_fx','#lout .pricebox');flash('#lout .pricebox',1);await wait(1300);const from=+fx.value||1.53,to=1.62;const live=()=>{const L=landedCalc(readLanded());const d=$('#dlive');if(d)d.innerHTML=`<span>Rate <b>${(+fx.value).toFixed(2)}</b></span><span>Landed <b>${money(L.landed)}</b></span><span>Sell <b>${money(L.sell)}</b></span>`};live();await wait(900);for(let k=1;k<=18;k++){fx.value=(from+(to-from)*k/18).toFixed(2);drawLanded();live();await wait(70)}flash('#l_fx',1);flash('#lout .pricebox')},
  async()=>{if(LRID===DM.rid&&$('#l_fx'))useLanded();const q=getQ(DM.qid);await wait(200);q.status='Sent';q.sentAt=Date.now();q.viewedAt=null;q.followups=mkFollowups(q.sentAt);log(q,'Sent to '+q.contact+' by email and SMS');save();location.hash='#approve/'+q.id;await wait(250);document.body.classList.add('phone');demoCard(6);const m=document.querySelector('main');
    await wait(400);const sig=$('#sig');if(!sig)return;sig.scrollIntoView({block:'center',behavior:'smooth'});await wait(700);if(!SIGPAD)SIGPAD=sigPad(sig);await typeInto('#a_r','Venue Manager');await new Promise(res=>SIGPAD.auto(res,($('#a_n')||{}).value));await wait(200);$('#a_ok').checked=true},
- async()=>{const q=getQ(DM.qid);if(['Sent','Viewed'].includes(q.status)){if(!SIGPAD||!SIGPAD.isDirty()){toast('Sign in the box first');return}if(!$('#a_ok').checked)$('#a_ok').checked=true;approve(q.id);await wait(900)}if(q.status==='Approved'){const n=++S.seq.o;q.orderNo='SO-'+String(n).padStart(4,'0');q.status='Ordered';q.orderedAt=Date.now();log(q,'Converted to sales order '+q.orderNo+', 50% deposit invoice raised');save()}
+ async()=>{const q=getQ(DM.qid);if(['Sent','Viewed'].includes(q.status)){if(!SIGPAD||!SIGPAD.isDirty()){toast('Sign in the box first');return}if(!$('#a_ok').checked)$('#a_ok').checked=true;approve(q.id);await wait(900)}if(q.status==='Approved'){const n=++S.seq.o;q.orderNo='SO-'+String(n).padStart(4,'0');q.status='Ordered';q.orderedAt=Date.now();const p0=startPay(q);log(q,'Converted to sales order '+q.orderNo+', invoice '+p0.inv+' raised: '+p0.label+' '+money2(p0.amt));save()}
    document.body.classList.remove('phone');location.hash='#dash';await wait(300);demoCard(7);flash('.kpis .kpi:nth-child(3)');await wait(300);const a=[...document.querySelectorAll('.list .it')].find(x=>x.textContent.includes(STORY_V[0]));if(a){a.classList.add('flash');}},
  async()=>{demoStart()}];
 document.addEventListener('keydown',e=>{if(!DM.on||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();demoNext()}});
