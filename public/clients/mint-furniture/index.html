@@ -232,6 +232,11 @@ body.solo.pdfm main{max-width:1120px}
 .accept{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:14px}.accept div{border-bottom:1px solid #222;min-height:64px;font-size:12.5px}.accept img{max-height:56px;max-width:100%}
 @media(max-width:700px){.pp{padding:20px 16px;min-height:0}.road{grid-template-columns:1fr 1fr}.ptab .im{display:none}.pph{flex-direction:column;gap:8px}.accept{grid-template-columns:1fr}.ppt{font-size:16px;letter-spacing:4px}}
 @media print{@page{size:A4 landscape;margin:8mm}.pp{border:none;box-shadow:none;margin:0;break-after:page;min-height:185mm;border-radius:0}.pdfbar{display:none!important}body.solo main{max-width:none;padding:0}}
+.bcat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:330px;overflow:auto}
+.bcat button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;text-align:left}
+.bcat button:hover{border-color:var(--wood)}.bcat img{width:100%;aspect-ratio:1;object-fit:contain}.bcat span{font-size:11.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bref{position:absolute;top:10px;right:10px;width:120px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:3;font-size:11px;line-height:1.25}.bref img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+@media(max-width:700px){.bcat{grid-template-columns:repeat(3,1fr)}.bref{width:84px}}
 @media print{aside.nav,.bottomnav,.topbar,.noprint,.demo-back{display:none!important}body{background:#fff}.doc{box-shadow:none;border:none}}
 /* builder */
 .bkinds{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
@@ -1147,8 +1152,8 @@ function plRestyle(){plPush();PL.coll=$('#p_coll').value;PL.o={finish:+$('#p_fin
   PL.items.forEach(it=>{let p=PBY[it.sku];if(!p.sig){const ns=skuIn(PL.coll,p.c);if(PBY[ns]){it.sku=ns;p=PBY[ns]}}it.opts=styleOpts(p,PL.o,it.opts.size)});save();plRefresh();drawPal();toast('Every piece restyled to '+PL.coll,'Undo',plUndo)}
 function plReplace(k){if(PL.items.length&&!confirm('Replace this room with a new layout? Undo brings it back.'))return;plPush();const L=k==='empty'?{w:10,d:8,items:[]}:layout(k,PL.coll,PL.o);PL.w=L.w;PL.d=L.d;PL.items=L.items;PL.kind=k;$('#p_w').value=PL.w;$('#p_d').value=PL.d;save();plRefresh()}
 function drawPal(){const el=$('#pal');if(!el)return;const q=($('#p_q').value||'').trim().toLowerCase();
-  const list=P.filter(p=>q?(p.name+' '+p.cat+' '+p.sku).toLowerCase().includes(q):(p.coll===PL.coll||p.sig)).slice(0,40);
-  el.innerHTML=list.map(p=>`<div class="it"><div class="th">${artFor(p,styleOpts(p,PL.o,0))}</div><div class="grow" style="min-width:0"><div class="small ell"><b>${esc(p.name)}</b></div><div class="tiny muted">${esc(p.cat)} · from ${money(calc(p,{},1).unit)}</div></div><button class="btn sm" onclick="plAdd('${p.sku}')">Add</button></div>`).join('')||'<div class="empty small">No pieces match.</div>'}
+  let list=P.filter(p=>q?(p.name+' '+p.cat+' '+p.sku+' '+(p.coll||'')).toLowerCase().includes(q):(p.coll===PL.coll||p.sig)).slice(0,40);if(!q&&!list.length)list=P.filter(p=>p.img).slice(0,40);
+  el.innerHTML=list.map(p=>`<div class="it"><div class="th">${p.img?`<img src="${p.img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#fff">`:artFor(p,styleOpts(p,PL.o,0))}</div><div class="grow" style="min-width:0"><div class="small ell"><b>${esc(p.name)}</b></div><div class="tiny muted">${esc(p.cat)} · from ${money(calc(p,{},1).unit)}</div></div><button class="btn sm" onclick="plAdd('${p.sku}')">Add</button></div>`).join('')||'<div class="empty small">No pieces match.</div>'}
 function plSelItem(){const id=PLV&&PLV.sel;return id?PL.items.find(i=>i.id===id):null}
 function plAdd(sku){const p=PBY[sku];if(!p)return;plPush();const it={id:uid(),sku,opts:styleOpts(p,PL.o,0),x:Math.round((Math.random()-.5)*Math.min(3,PL.w/2)*20)/20,z:Math.round((Math.random()-.5)*Math.min(3,PL.d/2)*20)/20,r:0};PL.items.push(it);save();plRefresh();if(PLV)PLV.select(it.id);drawSel();toast(p.name+' added. Drag it into place.')}
 function plRot(dir){const it=plSelItem();if(!it)return;plPush();it.r=Math.round(((it.r||0)+dir*Math.PI/4)*1e4)/1e4;save();plRefresh()}
@@ -1424,7 +1429,18 @@ const fmtq=(q,u)=>u==='m³'?q.toFixed(q<.1?4:3):u==='each'?Math.round(q):q<10?q.
 let MK=null,BD=null,BRAF=0,BDIMS=null;
 function bDefault(){return JSON.parse(JSON.stringify(BPRESETS[0][1]))}
 function bName(d){const p=BPRESETS.find(x=>JSON.stringify(x[1])===JSON.stringify(Object.assign({},d,{name:undefined,qty:undefined})));return d.name||(p?p[0]:'Custom '+BKINDS[d.kind][0].toLowerCase())}
-function bLoadPreset(i){const keep=BD&&BD.qty;BD=JSON.parse(JSON.stringify(BPRESETS[i][1]));BD.name=BPRESETS[i][0];BD.qty=keep||(BD.kind==='chair'?60:BD.kind==='bowl'||BD.kind==='fish'?12:10);S.bdraft=BD;save();vBuilder()}
+function bLoadPreset(i){const keep=BD&&BD.qty;BD=JSON.parse(JSON.stringify(BPRESETS[i][1]));BD.name=BPRESETS[i][0];delete BD.ref;BD.qty=keep||(BD.kind==='chair'?60:BD.kind==='bowl'||BD.kind==='fish'?12:10);S.bdraft=BD;save();vBuilder()}
+function bCat(){const el=$('#bcat');if(!el)return;const q=(($('#b_cq')||{}).value||'').trim().toLowerCase();
+  const list=P.filter(p=>p.img&&(q?(p.name+' '+p.cat+' '+(p.coll||'')).toLowerCase().includes(q):true)).slice(0,q?24:12);
+  el.innerHTML=list.map(p=>`<button onclick="bFromProduct('${p.sku}')" title="${esc(p.name)}"><img src="${p.img}" alt="" loading="lazy"><span>${esc(p.name)}</span></button>`).join('')||'<div class="small muted">No pieces match.</div>'}
+function bFromProduct(sku){const p=PBY[sku];if(!p)return;const L=p.lk||{},c=p.c||'',sh=String(p.shape||''),cat=p.cat||'';
+  const nm=sh==='stool'?'Bar stool':sh==='banquette'?'Booth seating':sh==='sofa'||sh==='ottoman'?'Lounge sofa':sh==='bartable'?'Marble bar table':/table/.test(sh)?'Round dining table':sh==='lounge'||sh==='armchair'?'Lounge armchair':sh==='chair'?'Banquet chair':cat==='Tables'?'Round dining table':'Banquet chair';
+  const i=Math.max(0,BPRESETS.findIndex(x=>x[0]===nm));const keep=BD&&BD.qty;BD=JSON.parse(JSON.stringify(BPRESETS[i][1]));
+  if(sh==='lowtable'&&BD.kind==='table'){BD.h=45;BD.w=BD.d=90}
+  const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:null;if(hex(L.sc)&&'colour' in BD)BD.colour=L.sc;
+  if(BD.kind==='chair'){if(L.up)BD.seat='upholstered';const bk={slats:'slats',spindle:'ladder',ladder:'ladder',panel:'upholstered',shell:'upholstered',tub:'upholstered',cane:'cane',rope:'cane'}[L.back];if(bk)BD.back=bk;if(L.arms&&BD.arms==='none')BD.arms='wood'}
+  BD.name='Custom '+p.name;BD.qty=keep||BD.qty||10;BD.ref={sku:p.sku,img:p.img,name:p.name};S.bdraft=BD;save();vBuilder();toast('Started from '+p.name+'. Change anything and the price follows.')}
+function bRef(){const st=$('#bst');if(!st||!BD||!BD.ref)return;const d=document.createElement('div');d.className='bref';d.innerHTML=`<img src="${BD.ref.img}" alt=""><span>From your catalogue: ${esc(BD.ref.name)}</span>`;st.appendChild(d)}
 function vBuilder(id){
   if(id&&id.startsWith('r-')){const r=getR(id.slice(2));if(r&&r.design){BD=JSON.parse(JSON.stringify(r.design));BD.qty=r.qty;BD.name=r.title}}
   else if(id){const s=(S.designs||[]).find(x=>x.id===id);if(s){BD=JSON.parse(JSON.stringify(s.d));BD.name=s.name}}
@@ -1441,13 +1457,14 @@ function vBuilder(id){
    </div>
    <div class="bright">
     <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-end"><div style="flex:1;min-width:180px"><label class="f" for="b_name">Design name</label><input id="b_name" value="${esc(BD.name||'')}" oninput="BD.name=this.value;bSaveDraft()"></div><div style="width:120px"><label class="f" for="b_qty">Quantity</label><input id="b_qty" type="number" min="1" inputmode="numeric" value="${BD.qty||1}" oninput="BD.qty=Math.max(1,Math.min(9999,Math.round(+this.value)||1));bDraw(1)"></div></div>
-     <label class="f mt">Start from</label><div class="bpre">${BPRESETS.map((p,i)=>p[1].kind===BD.kind?`<button onclick="bLoadPreset(${i})">${esc(p[0])}</button>`:'').join('')}</div></div>
+     <label class="f mt">Start from a shape</label><div class="bpre">${BPRESETS.map((p,i)=>p[1].kind===BD.kind?`<button onclick="bLoadPreset(${i})">${esc(p[0])}</button>`:'').join('')}</div></div>
+    <div class="card mt"><h3>Start from your catalogue</h3><p class="small muted" style="margin:4px 0 8px">Pick one of your ${P.length} pieces and make a custom version: change the size, timber, fabric and finish, and the price follows your rates.</p><input id="b_cq" placeholder="Search your pieces, e.g. banquette, stool, Darling" oninput="bCat()" aria-label="Search your catalogue"><div id="bcat" class="bcat mt1"></div></div>
     <div class="card mt"><h3>Shape and size</h3><div id="bparams"></div></div>
     <div class="card mt"><h3>Materials</h3><div id="bmats"></div></div>
     <div class="card mt"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Saved designs</h3><button class="btn sm" onclick="bSave()">Save this design</button></div><div id="bsaved" class="mt1"></div></div>
    </div>
   </div>`;
-  bControls();bDraw(1);drawSaved();
+  bControls();bDraw(1);drawSaved();bCat();bRef();
   when3D(F=>{const el=$('#bst');if(!el)return;try{MK=F.maker(el);bDraw()}catch(e){console.error(e)}});
 }
 function bSaveDraft(){S.bdraft=BD;clearTimeout(bSaveDraft.t);bSaveDraft.t=setTimeout(save,500)}
