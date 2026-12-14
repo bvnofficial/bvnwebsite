@@ -99,7 +99,7 @@ textarea{min-height:84px;resize:vertical}
 .tag{position:absolute;top:8px;left:8px;background:var(--wood);color:var(--brass2);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:20px}
 .banner{background:#fff6e4;border:1px solid #ecd3a3;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .overlay{position:fixed;inset:0;background:rgba(32,18,10,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
-.sheet{background:var(--paper);border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.sheet{background:var(--paper);border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;overflow-x:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
 .sheet .sh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
 .sheet .sb{padding:18px}
 .x{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
@@ -206,7 +206,49 @@ body.solo main{max-width:900px;padding-top:28px}
   .kpi .v{font-size:23px}
 }
 @media print{aside.nav,.bottomnav,.topbar,.noprint,.demo-back{display:none!important}body{background:#fff}.doc{box-shadow:none;border:none}}
+/* 3D */
+.v3d{position:relative;background:radial-gradient(ellipse at 50% 30%,#fffaf2,#efe3d0 75%);border-radius:14px;overflow:hidden;aspect-ratio:1/1;width:100%}
+.v3d-c{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;outline:none}
+.v3d .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center}
+.v3d .fallback svg{width:82%;height:82%}
+.v3d.v3d-on .fallback{display:none}
+.v3d:not(.v3d-on) .vbar,.v3d:not(.v3d-on) .vhint,.v3d:not(.v3d-on) .vdim{display:none}
+.v3d.v3d-lost::after{content:"3D paused to save memory. Close and reopen to see it again.";position:absolute;inset:0;display:grid;place-items:center;background:rgba(246,240,230,.9);font-size:13px;color:var(--muted);padding:20px;text-align:center}
+.vbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:2;pointer-events:none}
+.vbar button{pointer-events:auto;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer;color:var(--wood);box-shadow:0 2px 8px rgba(74,38,22,.08)}
+.vbar button.on{background:var(--wood);border-color:var(--wood);color:#fff}
+.vhint{position:absolute;top:8px;left:10px;font-size:11px;color:var(--muted);z-index:2;background:rgba(255,253,249,.85);padding:2px 9px;border-radius:10px;pointer-events:none}
+.vdim{position:absolute;top:8px;right:10px;font-size:11.5px;color:var(--wood);z-index:2;background:rgba(255,253,249,.9);padding:2px 9px;border-radius:10px;font-weight:600;pointer-events:none}
+.tag3{position:absolute;top:8px;right:8px;background:rgba(255,253,249,.92);color:var(--wood);border:1px solid var(--line);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.5px}
+.planwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.planwrap>div{min-width:0}
+.plan3d{aspect-ratio:auto;height:min(72vh,700px)}
+.cont3d{aspect-ratio:auto;height:380px}
+.room3d{aspect-ratio:auto;height:440px}
+.sticky3d{position:sticky;top:16px}
+.selbar{padding:10px 4px 2px}
+.fg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fg4 label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kind{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:5px;transition:border-color .12s,transform .12s}
+.kind:hover{border-color:var(--brass);transform:translateY(-1px)}
+.kind b{font-family:var(--serif);color:var(--wood);font-size:16px}.kind span{font-size:13px;color:var(--muted)}
+.pal{max-height:330px;overflow:auto}
+.pal .it{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pal .th{width:44px;height:44px;flex:none;background:#f4ebdd;border-radius:8px;display:grid;place-items:center}.pal .th svg{width:86%;height:86%}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini3>div{background:#faf5ec;border-radius:10px;padding:8px 10px}
+.mini3 .k{font-size:11px;color:var(--muted)}.mini3 .v{font-family:var(--serif);font-size:20px;color:var(--wood)}.mini3 small{font-size:12px}
+.bomt{width:100%;border-collapse:collapse;font-size:13px}
+.bomt td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bomt td.r{text-align:right;white-space:nowrap;padding-left:8px}
+.kv{width:100%;font-size:14px;border-collapse:collapse}.kv td{padding:5px 0;border-bottom:1px solid var(--line)}.kv td:last-child{text-align:right;font-weight:600}
+.toast button{margin-left:12px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+@media (max-width:1000px){.planwrap{grid-template-columns:1fr}.plan3d{height:58vh}.sticky3d{position:static}}
+@media (max-width:820px){.v3d.pv{aspect-ratio:auto;height:300px}.cont3d{height:300px}.room3d{height:340px}.mini3 .v{font-size:17px}.hide-m{display:none}}
+@media print{.v3d,.vbar{display:none!important}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div class="topbar"><div class="l1">Creazione <i>Quote Studio</i></div><button onclick="resetDemo()">Reset demo</button></div>
@@ -215,16 +257,18 @@ body.solo main{max-width:900px;padding-top:28px}
     <div class="brand"><div class="l1">Filipino Creazione</div><div class="l2">de Mano</div><div class="l3">Quote Studio</div></div>
     <a href="#dash" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
     <a href="#catalogue" data-v="catalogue"><svg class="ico" viewBox="0 0 24 24"><path d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/><path d="M3 11h18v5H3z"/><path d="M5 16v4M19 16v4"/></svg>Catalogue</a>
+    <a href="#planner" data-v="planner"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Venue planner 3D</a>
     <a href="#quotes" data-v="quotes"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Quotes<span class="n" id="nq"></span></a>
     <a href="#requests" data-v="requests"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg>Factory requests<span class="n" id="nr"></span></a>
     <a href="#landed" data-v="landed"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17h13l3-5h2"/><path d="M5 17l-2-6h12l1 3"/><circle cx="7" cy="19" r="1.4"/><circle cx="15" cy="19" r="1.4"/></svg>Landed cost</a>
-    <div class="navfoot">Sample data for demonstration. Every price shown is an example only.<br><button onclick="resetDemo()">Reset demo</button></div>
+    <div class="navfoot">Sample data for demonstration. Every price shown is an example only.<br><button onclick="resetDemo()">Reset demo</button> <button onclick="backup()">Backup</button></div>
   </aside>
   <main id="main"></main>
 </div>
 <nav class="bottomnav">
   <a href="#dash" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Home</a>
   <a href="#catalogue" data-v="catalogue"><svg class="ico" viewBox="0 0 24 24"><path d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/><path d="M3 11h18v5H3z"/><path d="M5 16v4M19 16v4"/></svg>Catalogue</a>
+  <a href="#planner" data-v="planner"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Planner</a>
   <a href="#quotes" data-v="quotes"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Quotes</a>
   <a href="#requests" data-v="requests"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V5h6v16z"/></svg>Factory<span class="n" id="nr2"></span></a>
   <a href="#landed" data-v="landed"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17h13l3-5h2"/><path d="M5 17l-2-6h12l1 3"/><circle cx="7" cy="19" r="1.4"/><circle cx="15" cy="19" r="1.4"/></svg>Landed</a>
@@ -348,7 +392,7 @@ function art(shape,wood,fab){
 function artFor(p,o){o=o||{};const w=(FINISHES[o.finish||0]||FINISHES[0])[2];const c=(colsFor(p)[o.colour||0]||colsFor(p)[0])[2];return art(p.shape,w,p.uph?c:(p.shape==='pendant'||p.shape==='floorlamp'?c:w))}
 
 /* ---------- state ---------- */
-const S_KEY='fcq-demo-v4';
+const S_KEY='fcq-demo-v5';
 const STAGES=['Draft','Waiting on factory','Sent','Viewed','Changes requested','Approved','Ordered','Lost'];
 const OPEN=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
 const EDITABLE=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
@@ -366,7 +410,7 @@ function newQuoteObj(s,v,t){
 function mkFollowups(sent){return FU.map(f=>({d:f[0],label:f[1],due:sent+f[0]*DAY,state:'due'}))}
 function seed(){
   const r=rng(11);const pick=a=>a[Math.floor(r()*a.length)];
-  const s={v:3,seq:{q:40,r:11,o:6},quotes:[],reqs:[],landed:Object.assign({},DEF_LANDED),active:null};
+  const s={v:5,seq:{q:40,r:11,o:6,p:0},quotes:[],reqs:[],plans:[],landed:Object.assign({},DEF_LANDED),active:null};
   const plan=[['Draft',1],['Draft',3],['Waiting on factory',2],['Waiting on factory',5],['Sent',4],['Sent',8],['Sent',6],['Viewed',9],['Viewed',12],['Changes requested',13],['Approved',17],['Approved',21],['Approved',26],['Ordered',32],['Ordered',40],['Ordered',51],['Lost',36],['Lost',46]];
   const seatTypes=P.filter(p=>['Seating','Lounge'].includes(p.cat)),tables=P.filter(p=>p.cat==='Tables'),other=P.filter(p=>!['Seating','Lounge','Tables'].includes(p.cat));
   plan.forEach(([st,ago],i)=>{
@@ -403,13 +447,16 @@ function seed(){
   const A=s.quotes.find(q=>q.status==='Approved'),Sx=s.quotes.find(q=>q.status==='Sent');
   mkReq(A,{title:'Brass edged marble bar table',type:'Bar Table',dims:'1400 x 700, H 1050 mm',material:'Carrara marble top, brass edge, steel base',finish:'Brushed brass',fabric:'',qty:10,needBy:'January',notes:'Top must be sealed for wine.',factory:FACTORIES[1]},24,{unitUsd:318,moq:10,lead:45,cbm:.42,notes:'Marble from Yunfu. Sample photo can be sent in 3 days.'},'Added to quote');
   mkReq(Sx,{title:'Hotel headboard, full wall',type:'Hotel Bed Frame',dims:'3000 x 1300 mm, wall mounted',material:'Plywood panel, upholstered',finish:'',fabric:'Grade A velvet, Forest',qty:24,needBy:'April',notes:'Integrated reading lights both sides.',factory:FACTORIES[0]},10,{unitUsd:265,moq:20,lead:40,cbm:.35,notes:'Light fittings priced in. Can do 20 per carton batch.'},'Added to quote');
+  seedPlans(s);
   s.quotes.forEach(q=>q.log.sort((a,b)=>a.t-b.t));
   return s;
 }
-let S=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(S_KEY));if(s&&s.v===3)return s}catch(e){}const s=seed();try{localStorage.setItem(S_KEY,JSON.stringify(s))}catch(e){}return s}
+let S;
+function load(){try{const s=JSON.parse(localStorage.getItem(S_KEY));if(s&&s.v===5&&valid(s))return migrate(s)}catch(e){console.warn('Saved data unreadable, trying older copy',e)}
+  try{const o=JSON.parse(localStorage.getItem('fcq-demo-v4'));if(o&&valid(o)){const s=migrate(o);seedPlans(s);localStorage.setItem(S_KEY,JSON.stringify(s));return s}}catch(e){}
+  const s=seed();try{localStorage.setItem(S_KEY,JSON.stringify(s))}catch(e){}return s}
 function save(){try{localStorage.setItem(S_KEY,JSON.stringify(S))}catch(e){toast('This browser is out of space for the photo. Try a smaller picture.')}}
-function resetDemo(){if(!confirm('Reset the demo back to the sample data?'))return;localStorage.removeItem(S_KEY);S=load();closeSheet();location.hash='#dash';route();toast('Demo reset')}
+function resetDemo(){if(!confirm('Reset the demo back to the sample data?'))return;localStorage.removeItem(S_KEY);localStorage.removeItem('fcq-demo-v4');S=load();closeSheet();location.hash='#dash';route();toast('Demo reset')}
 const getQ=id=>S.quotes.find(q=>q.id===id);
 const getR=id=>S.reqs.find(r=>r.id===id);
 function log(q,m){q.log.push({t:Date.now(),m})}
@@ -438,9 +485,9 @@ function landedCalc(i){
 
 /* ---------- ui helpers ---------- */
 function chip(st){const k=st.split(' ')[0];return`<span class="chip st-${k}">${esc(st)}</span>`}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toast(m,act,fn){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.remove();fn()};t.appendChild(b)}document.body.appendChild(t);setTimeout(()=>t.remove(),act?6000:2600)}
 function sheet(title,body){$('#ov').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2>${title}</h2><button class="x" onclick="closeSheet()" aria-label="Close">×</button></div><div class="sb">${body}</div></div></div>`;document.body.style.overflow='hidden'}
-function closeSheet(){$('#ov').innerHTML='';document.body.style.overflow=''}
+function closeSheet(){$('#ov').innerHTML='';document.body.style.overflow='';PV=null;gc3d()}
 function link(hash){return location.origin+location.pathname+hash}
 function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{const i=document.createElement('textarea');i.value=txt;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast('Link copied')}catch(e){toast('Copy the link from the box')}i.remove()})}
 function thumbFor(l){if(l.kind==='std'){const p=PBY[l.sku];return artFor(p,l.opts)}const r=getR(l.reqId);if(r&&r.photo)return`<img src="${r.photo}" alt="">`;const t=TYPES.find(t=>t.name===(r&&r.type));return art(t?t.shape:'chair','#8a6a4a','#cdb892')}
@@ -451,11 +498,11 @@ function badges(){const n=S.reqs.filter(r=>r.status==='Waiting on factory').leng
 function route(){
   const h=(location.hash||'#dash').slice(1);const [v,a]=h.split('/');
   document.body.classList.toggle('solo',v==='factory'||v==='approve');
-  const navKey={quote:'quotes',newreq:'requests'}[v]||v;
+  const navKey={quote:'quotes',newreq:'requests'}[v]||v;PLV=null;RV=null;LCV=null;
   document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===navKey));
   closeSheet();
-  const views={dash:vDash,catalogue:vCat,quotes:vQuotes,quote:()=>vQuote(a),requests:vReqs,newreq:()=>vReqNew(a),landed:()=>vLanded(a),factory:()=>vFactory(a),approve:()=>vApprove(a)};
-  (views[v]||vDash)();badges();window.scrollTo(0,0);
+  const views={planner:()=>a?vPlan(a):vPlans(),dash:vDash,catalogue:vCat,quotes:vQuotes,quote:()=>vQuote(a),requests:vReqs,newreq:()=>vReqNew(a),landed:()=>vLanded(a),factory:()=>vFactory(a),approve:()=>vApprove(a)};
+  try{(views[v]||vDash)()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card empty"><h2>That page did not open</h2><p class="small muted">Your saved quotes are safe. Go back to the dashboard and try again.</p><a class="btn pri" href="#dash">Dashboard</a></div>`}badges();window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 
@@ -478,7 +525,7 @@ function vDash(){
   const act=[];qs.forEach(q=>q.log.forEach(e=>act.push({q,e})));act.sort((a,b)=>b.e.t-a.e.t);
   $('#main').innerHTML=`
   <div class="pagehead"><div><h1>Good day, ${esc(REPS[0].split(' ')[0])}</h1><p>${new Date().toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}. Here is where every venue quote stands.</p></div>
-  <div class="row"><a class="btn" href="#catalogue">Browse catalogue</a><button class="btn pri" onclick="newQuote()">New quote</button></div></div>
+  <div class="row"><a class="btn" href="#catalogue">Browse catalogue</a><a class="btn brass" href="#planner">Plan a venue in 3D</a><button class="btn pri" onclick="newQuote()">New quote</button></div></div>
   <div class="kpis">
     <div class="card kpi"><div class="k">Open quotes</div><div class="v">${open.length}</div><div class="s">${money(openVal)} incl. GST</div></div>
     <div class="card kpi"><div class="k">Waiting on factory</div><div class="v">${waiting.length}</div><div class="s">${waiting.length?'Oldest '+oldest+' day'+(oldest===1?'':'s')+' ago':'Nothing waiting'}</div></div>
@@ -524,7 +571,7 @@ function drawGrid(){
   const q=CF.q.trim().toLowerCase();
   const list=P.filter(p=>(!CF.cat||p.cat===CF.cat)&&(!CF.coll||p.coll===CF.coll)&&(!q||(p.name+' '+p.sku+' '+p.coll+' '+p.mat).toLowerCase().includes(q)));
   $('#ccount').textContent=list.length+' of '+P.length+' SKUs';
-  $('#grid').innerHTML=list.slice(0,CF.shown).map(p=>`<div class="pc" onclick="openProduct('${p.sku}')" role="button" tabindex="0"><div class="art">${p.sig?'<span class="tag">Signature</span>':''}${artFor(p,{})}</div><div class="b"><div class="nm">${esc(p.name)}</div><div class="sku">${p.sku}</div><div class="pr small muted">${esc(p.mat)}</div><div class="pr">from <b>${money(calc(p,{},1).unit)}</b></div></div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No pieces match. Try another search, or request a custom piece from a quote.</div>';
+  $('#grid').innerHTML=list.slice(0,CF.shown).map(p=>`<div class="pc" onclick="openProduct('${p.sku}')" onkeydown="if(event.key==='Enter')openProduct('${p.sku}')" role="button" tabindex="0"><div class="art">${p.sig?'<span class="tag">Signature</span>':''}<span class="tag3">3D</span>${artFor(p,{})}</div><div class="b"><div class="nm">${esc(p.name)}</div><div class="sku">${p.sku}</div><div class="pr small muted">${esc(p.mat)}</div><div class="pr">from <b>${money(calc(p,{},1).unit)}</b></div></div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No pieces match. Try another search, or request a custom piece from a quote.</div>';
   $('#more').style.display=list.length>CF.shown?'':'none';
 }
 
@@ -536,7 +583,7 @@ function openProduct(sku,lineId){
   ED={sku,o,qty,lineId,qid:q?q.id:(S.active&&getQ(S.active)&&EDITABLE.includes(getQ(S.active).status)?S.active:'')};
   const sel=(k,arr,lbl)=>`<div><label class="f" for="o_${k}">${lbl}</label><select id="o_${k}" onchange="ED.o.${k}=+this.value;drawP()">${arr.map((a,i)=>`<option value="${i}" ${o[k]==i?'selected':''}>${esc(a[0])}${a[1]&&k!=='size'?(k==='fabric'?(a[1]>0?' (+'+money(a[1])+'/m)':' ('+money(a[1])+'/m)'):' (+'+Math.round(a[1]*100)+'%)'):''}${k==='size'&&a[1]!==1?' (x'+a[1]+')':''}</option>`).join('')}</select></div>`;
   const qsel=EDITABLE.length?S.quotes.filter(x=>EDITABLE.includes(x.status)):[];
-  sheet(esc(p.name),`<div class="pgrid"><div><div class="bigart" id="pa"></div><p class="small muted" style="margin:10px 2px 0">${p.sku} · ${esc(p.mat)} · ${esc(p.cat)}${p.sig?'<br>Piece from the Creazione trade catalogue. Price is a sample.':''}</p></div>
+  sheet(esc(p.name),`<div class="pgrid"><div><div class="v3d pv" id="pa"><div class="fallback" id="pafb"></div><div class="vhint">Drag to turn, pinch to zoom</div><div class="vdim" id="pdim"></div><div class="vbar"><button class="on" onclick="PV&&PV.auto(this.classList.toggle('on'))">Turn</button><button onclick="PV&&PV.dims(this.classList.toggle('on'))">Sizes</button><button onclick="PV&&PV.reset()">Reset</button><button onclick="pvShot()">Picture</button><button onclick="pvGlb()">3D file</button></div></div><p class="small muted" style="margin:10px 2px 0">${p.sku} · ${esc(p.mat)} · ${esc(p.cat)}${p.sig?'<br>Piece from the Creazione trade catalogue. Price is a sample.':''}</p></div>
   <div><div class="fg">${sel('size',p.sizes,'Size')}${sel('finish',FINISHES,'Timber finish')}${p.uph?sel('fabric',fabricsFor(p),'Fabric'):''}${sel('colour',colsFor(p),p.uph?'Fabric colour':'Hardware colour')}
    <div><label class="f" for="o_qty">Quantity</label><input id="o_qty" type="number" min="1" inputmode="numeric" value="${qty}" oninput="ED.qty=Math.max(1,+this.value||1);drawP()"></div>
    ${lineId?'':`<div><label class="f" for="o_q">Add to quote</label><select id="o_q" onchange="ED.qid=this.value"><option value="">New quote</option>${qsel.map(x=>`<option value="${x.id}" ${ED.qid===x.id?'selected':''}>${esc(x.no)} · ${esc(x.venue||'New venue')}</option>`).join('')}</select></div>`}
@@ -545,10 +592,11 @@ function openProduct(sku,lineId){
   <div class="rules mt" id="pr"></div>
   <div class="row mt" style="justify-content:flex-end"><button class="btn" onclick="closeSheet()">Cancel</button><button class="btn pri" onclick="saveLine()">${lineId?'Update line':'Add to quote'}</button></div></div></div>`);
   drawP();
+  when3D(F=>{const el=$('#pa');if(!el||!ED||ED.sku!==sku)return;PV=F.viewer(el);drawP()});
 }
 function drawP(){
   const p=PBY[ED.sku],o=ED.o,c=calc(p,o,ED.qty);
-  $('#pa').innerHTML=artFor(p,o);
+  $('#pafb').innerHTML=artFor(p,o);let dm=null;if(PV){try{dm=PV.set(p,o);$('#pdim').textContent=dm.w+' x '+dm.d+' x '+dm.h+' cm'}catch(e){console.error(e)}}
   $('#pp').innerHTML=`<div><div class="sub">Unit price ${c.tier[1]?'after volume discount':''}</div><div class="big">${money(c.net)}</div><div class="sub">${c.tier[1]?'List '+money(c.unit)+' less '+Math.round(c.tier[1]*100)+'% for '+c.tier[2]:'List price, '+c.tier[2]}</div></div><div style="text-align:right"><div class="sub">Line total, ${ED.qty} units</div><div class="big">${money(c.total)}</div><div class="sub">ex GST</div></div>`;
   const fab=p.uph?fabricsFor(p)[o.fabric||0]:null;
   $('#pr').innerHTML=`<b>Pricing rules for this SKU</b><table class="mt1">
@@ -558,6 +606,7 @@ function drawP(){
    <tr><td>Finish: ${esc(FINISHES[o.finish||0][0])}</td><td>+${Math.round(c.fin*100)}%</td></tr>
    <tr><td>${p.uph?'Fabric':'Hardware'} colour: ${esc(colsFor(p)[o.colour||0][0])}</td><td>+${Math.round(c.col*100)}%</td></tr>
    <tr><td>Volume tiers</td><td>${TIERS.slice(1).map(t=>t[0]+'+ less '+Math.round(t[1]*100)+'%').join(', ')}</td></tr>
+   ${dm?`<tr><td>Overall size, from the 3D model</td><td>W ${dm.w} x D ${dm.d} x H ${dm.h} cm</td></tr>`:''}
    <tr><td>Carton volume</td><td>${(p.cbm*c.size[1]).toFixed(2)} cbm each</td></tr></table>`;
 }
 function saveLine(){
@@ -581,7 +630,7 @@ function vQuotes(){
   <div class="qcards mt">${list.map(q=>{const t=totals(q);return`<div class="card qc" onclick="location.hash='#quote/${q.id}'"><div class="row between"><span class="small muted">${esc(q.no)}</span>${chip(q.status)}</div><h3 class="mt1 ell">${esc(q.venue||'New venue')}</h3><div class="small muted">${esc(q.city)} · ${q.lines.length} line${q.lines.length===1?'':'s'} · ${esc(q.rep)}</div><div class="row between mt1"><span class="amt">${t.pending?'Pending':money(t.total)}</span><span class="small muted">${fdate(q.created)}</span></div></div>`}).join('')||'<div class="empty">No quotes here.</div>'}</div>`;
 }
 function newQuote(){const q=newQuoteObj(S,null);q.rep=REPS[0];S.quotes.unshift(q);S.active=q.id;save();location.hash='#quote/'+q.id}
-function qf(id,k,v){const q=getQ(id);q[k]=v;save();if(['disc','delivery'].includes(k))drawTotals(q)}
+function qf(id,k,v){const q=getQ(id);if(k==='disc'&&(v<0||v>30)){v=Math.max(0,Math.min(30,v));toast('Project discount is capped at 30%');const i=$('#qd');if(i)i.value=v}if(k==='delivery'&&v<0){v=0;const i=$('#qdl');if(i)i.value=0}q[k]=v;save();if(['disc','delivery'].includes(k))drawTotals(q)}
 function vQuote(id){
   const q=getQ(id);if(!q){location.hash='#quotes';return}
   const ed=EDITABLE.includes(q.status);
@@ -606,7 +655,8 @@ function vQuote(id){
     </div>
    </div>
    <div>
-    <div class="card"><h2>Follow ups</h2>${q.followups.length?`<p class="small muted" style="margin:4px 0 6px">Sent automatically by email and SMS until the venue signs.</p>${q.followups.map((f,i)=>`<div class="fu"><span class="dot" style="background:${f.state==='done'?'#3f9a63':f.state==='skipped'?'#c9bba6':f.due<Date.now()?'#c0392b':'#d18a2c'}"></span><div style="flex:1"><div>${esc(f.label)}</div><div class="tiny muted">Day ${f.d} · ${fdate(f.due)} · ${f.state==='done'?'Sent':f.state==='skipped'?'Not needed':f.due<Date.now()?'Overdue':'Scheduled'}</div></div>${f.state==='due'?`<button class="btn sm" onclick="fuDone('${q.id}',${i})">Send now</button>`:''}</div>`).join('')}`:'<p class="small muted">Follow ups start once the quote is sent to the venue.</p>'}</div>
+    ${quote3dCards(q)}
+    <div class="card mt"><h2>Follow ups</h2>${q.followups.length?`<p class="small muted" style="margin:4px 0 6px">Sent automatically by email and SMS until the venue signs.</p>${q.followups.map((f,i)=>`<div class="fu"><span class="dot" style="background:${f.state==='done'?'#3f9a63':f.state==='skipped'?'#c9bba6':f.due<Date.now()?'#c0392b':'#d18a2c'}"></span><div style="flex:1"><div>${esc(f.label)}</div><div class="tiny muted">Day ${f.d} · ${fdate(f.due)} · ${f.state==='done'?'Sent':f.state==='skipped'?'Not needed':f.due<Date.now()?'Overdue':'Scheduled'}</div></div>${f.state==='due'?`<button class="btn sm" onclick="fuDone('${q.id}',${i})">Send now</button>`:''}</div>`).join('')}`:'<p class="small muted">Follow ups start once the quote is sent to the venue.</p>'}</div>
     <div class="card mt"><h2>History</h2><div class="tl mt">${q.log.slice().reverse().map(e=>`<div class="e">${esc(e.m)}<div class="tiny muted">${ftime(e.t)}</div></div>`).join('')}</div></div>
    </div>
   </div>`;
@@ -620,8 +670,8 @@ function qLine(q,l,ed){
    <div class="del">${ed?`<button class="x" title="Remove" aria-label="Remove line" onclick="rmLine('${q.id}','${l.id}')">×</button>`:''}</div></div>`;
 }
 function drawTotals(q){const t=totals(q);$('#qtot').innerHTML=`<div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>Delivery and install</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div>${t.pending?`<p class="small" style="color:var(--warn);margin:6px 0 0">${t.pending} custom piece${t.pending>1?'s are':' is'} waiting on a factory price. The total updates when the factory replies.</p>`:''}`}
-function setQty(qid,lid,v){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);l.qty=Math.max(1,+v||1);if(l.kind==='custom'){const r=getR(l.reqId);if(r)r.qty=l.qty}revise(q);save();vQuote(qid)}
-function rmLine(qid,lid){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);q.lines=q.lines.filter(x=>x.id!==lid);if(l.kind==='custom'){S.reqs=S.reqs.filter(r=>r.id!==l.reqId)}log(q,'Removed a line');if(q.status==='Waiting on factory'&&!q.lines.some(x=>lineCalc(x).pending))q.status='Draft';revise(q);save();vQuote(qid)}
+function setQty(qid,lid,v){const q=getQ(qid);const l=q.lines.find(x=>x.id===lid);l.qty=Math.max(1,Math.min(9999,Math.round(+v)||1));if(l.kind==='custom'){const r=getR(l.reqId);if(r)r.qty=l.qty}revise(q);save();vQuote(qid)}
+function rmLine(qid,lid){const q=getQ(qid);const idx=q.lines.findIndex(x=>x.id===lid);const l=q.lines[idx];const rq=l.kind==='custom'?getR(l.reqId):null;const st0=q.status;q.lines=q.lines.filter(x=>x.id!==lid);if(l.kind==='custom'){S.reqs=S.reqs.filter(r=>r.id!==l.reqId)}log(q,'Removed a line');setTimeout(()=>toast('Line removed','Undo',()=>{q.lines.splice(idx,0,l);if(rq)S.reqs.push(rq);q.status=st0;log(q,'Line put back');save();vQuote(qid)}),30);if(q.status==='Waiting on factory'&&!q.lines.some(x=>lineCalc(x).pending))q.status='Draft';revise(q);save();vQuote(qid)}
 function quoteActions(q){
   const a=[];const t=totals(q);
   if(['Draft','Waiting on factory','Changes requested'].includes(q.status))a.push(`<button class="btn pri" ${t.pending||!q.lines.length?'disabled title="Waiting on prices"':''} onclick="sendQuote('${q.id}')">Send to venue</button>`);
@@ -730,7 +780,7 @@ function vLanded(rid){
     <h3 class="mt">Shipping and duty</h3><div class="fg mt1">${f('fx','AUD per 1 USD',.01,'Today\'s rate, editable')}${f('freightUsd','Sea freight per 40ft HC, US$',1)}${f('containerCbm','Usable cbm per container',1)}${f('insPct','Insurance %',.1)}${f('dutyPct','Customs duty %',.1,'Check the tariff code for each piece')}${f('brokerageAud','Customs, port and broker, AUD per order',1)}${f('localPerCbm','Local cartage AUD per cbm',1)}${f('margin','Target margin %',1)}</div>
     <div class="row mt"><button class="btn sm" onclick="saveLandedDefaults()">Save shipping as defaults</button></div>
    </div>
-   <div><div class="card calc" id="lout"></div></div>
+   <div><div class="card calc" id="lout"></div><div class="card mt"><h2>Container load</h2><p class="small muted" style="margin:4px 0 10px">Cartons for this order, stacked in a 40ft high cube.</p><div class="v3d cont3d" id="lc3"><div class="fallback small muted">3D needs a browser with graphics turned on.</div></div><p class="tiny muted" id="lcinfo"></p></div></div>
   </div>`;
   drawLanded(rid);
 }
@@ -739,6 +789,7 @@ function readLanded(){const o={};['unitUsd','qty','cbm','fx','freightUsd','conta
 function drawLanded(rid){
   if(rid!==undefined)LRID=rid||null;
   const i=readLanded(),L=landedCalc(i);const r=LRID&&getR(LRID);
+  landedLoad(L);
   const parts=[['Factory',L.goods,'#6b3a22'],['Freight',L.freight,'#4a7fb0'],['Insurance',L.ins,'#8fa7bd'],['Duty',L.duty,'#d18a2c'],['Customs and port',L.broker,'#b5a693'],['Local delivery',L.local,'#3f9a63']];
   $('#lout').innerHTML=`<h2>Per unit, AUD</h2><table class="mt1">${parts.map(p=>`<tr><td>${p[0]}</td><td>${money2(p[1])}</td></tr>`).join('')}<tr class="tot"><td>Landed cost</td><td>${money2(L.landed)}</td></tr></table>
   <div class="stack mt">${parts.map(p=>`<i style="width:${p[1]/L.landed*100}%;background:${p[2]}"></i>`).join('')}</div><div class="legend">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} ${Math.round(p[1]/L.landed*100)}%</span>`).join('')}</div>
@@ -746,6 +797,7 @@ function drawLanded(rid){
   <p class="small muted mt1">Order fills ${(L.fill*100).toFixed(0)}% of a 40ft container (${(L.qty*L.cbm).toFixed(1)} cbm). Import GST of ${money(L.gstImport*L.qty)} is paid at the border and claimed back.</p>
   ${r?`<button class="btn pri mt" style="width:100%" onclick="useLanded()">Put ${money(L.sell)} a unit on ${esc((getQ(r.quoteId)||{}).no||'the quote')}</button>`:''}`;
 }
+function landedLoad(L){clearTimeout(LCT);LCT=setTimeout(()=>when3D(F=>{const el=$('#lc3');if(!el)return;if(LCV)LCV.dispose();const cb=Math.max(.02,L.cbm||.02),a=Math.cbrt(cb);const qty=Math.max(1,Math.min(L.qty,1500));LCV=F.container(el,[{sku:'custom',box:{l:a*1.3,w:a,h:a/1.3,cbm:cb},qty,label:'Cartons'}]);$('#lcinfo').textContent=`${qty} cartons at ${cb} cbm each. ${LCV.count>1?'Needs '+LCV.count+' containers by this load plan. Showing the first, ':'One container, '}${LCV.info[0].cartons} cartons in it.`}),450)}
 function saveLandedDefaults(){const i=readLanded();['fx','freightUsd','containerCbm','insPct','dutyPct','brokerageAud','localPerCbm','margin'].forEach(k=>S.landed[k]=i[k]);save();toast('Saved. New factory prices use these settings.')}
 function useLanded(){const r=getR(LRID);const i=readLanded();const L=landedCalc(i);r.sellUnit=L.sell;r.status='Added to quote';const q=getQ(r.quoteId);if(q){log(q,'Sell price for '+r.no+' set to '+money(L.sell)+' from landed cost');if(q.status==='Waiting on factory'&&!q.lines.some(x=>lineCalc(x).pending))q.status='Draft'}save();location.hash='#quote/'+r.quoteId;toast('Price added to the quote')}
 
@@ -763,6 +815,7 @@ function vApprove(id){
    <div style="text-align:right"><div class="tiny muted" style="text-transform:uppercase;letter-spacing:1px;font-weight:700">Your rep</div><div style="margin-top:4px"><b>${esc(q.rep)}</b></div><div class="small muted">Lead time about ${q.lead||12} weeks</div></div></div>
    <div class="mt2">${q.lines.map(l=>{const c=lineCalc(l),tt=lineTitle(l);return`<div class="dl"><div class="th">${thumbFor(l)}</div><div><div><b>${esc(tt.t)}</b></div><div class="tiny muted">${esc(tt.s)}</div></div><div class="qq r small">${l.qty} x ${c.pending?'':money(c.net)}</div><div class="r"><b>${c.pending?'<span class="muted small">To follow</span>':money(c.total)}</b><div class="tiny muted dlq">${l.qty} units</div></div></div>`}).join('')}</div>
    <div class="totals mt"><div class="t"><span>Subtotal</span><span>${money2(t.sub)}</span></div>${t.disc?`<div class="t"><span>Project discount ${q.disc}%</span><span>-${money2(t.disc)}</span></div>`:''}<div class="t"><span>Delivery and install</span><span>${money2(t.del)}</span></div><div class="t"><span>GST 10%</span><span>${money2(t.gst)}</span></div><div class="t g"><span>Total AUD</span><span>${money2(t.total)}</span></div></div>
+   ${(()=>{const pl=q.planId&&(S.plans||[]).find(x=>x.id===q.planId);return pl&&pl.items.length?`<div class="mt2 noprint"><h2>Your room in 3D</h2><p class="small muted" style="margin:4px 0 10px">${esc(pl.name)}, ${pl.w} x ${pl.d} m${pl.copies>1?', one of '+pl.copies+' rooms':''}. Turn and zoom to see how the pieces sit. The layout is a guide.</p><div class="v3d room3d" id="rv3"><div class="fallback small muted">3D needs a browser with graphics turned on.</div><div class="vhint">Drag to turn, pinch to zoom</div><div class="vbar"><button onclick="RV&&RV.view('3d')">3D</button><button onclick="RV&&RV.view('top')">From above</button><button onclick="RV&&RV.view('eye')">Eye level</button></div></div></div>`:''})()}
    <div class="small muted mt2" style="line-height:1.6"><b style="color:var(--ink)">Terms.</b> 50% deposit confirms the order and books production. Balance is due before dispatch. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.</div>
    ${done?`<div class="signed mt2"><h3 style="color:var(--ok)">Approved and signed</h3><p class="small" style="margin:6px 0 0">Signed by <b>${esc(q.signed.name)}</b>${q.signed.role?', '+esc(q.signed.role):''} on ${ftime(q.signed.at)}.${q.orderNo?` Sales order ${esc(q.orderNo)} is in production planning.`:' A deposit invoice is on its way.'}</p>${q.signed.sig?`<img class="mt1" src="${q.signed.sig}" alt="Signature">`:''}</div>`:''}
    ${q.status==='Lost'?`<div class="signed mt2" style="background:#f7eceb;border-color:#e6c4bf"><h3>This quote is closed</h3><p class="small">Contact your rep for an updated quote.</p></div>`:''}
@@ -775,6 +828,7 @@ function vApprove(id){
   </div></div>
   <div class="demo-back"><a href="#quote/${q.id}">Demo only: back to the rep's quote</a></div>`;
   if(canSign)SIGPAD=sigPad($('#sig'));
+  const rpl=q.planId&&(S.plans||[]).find(x=>x.id===q.planId);if(rpl&&rpl.items.length)when3D(F=>{const el=$('#rv3');if(el)RV=F.planner(el,rpl,{readonly:true})});
 }
 function sigPad(cv){
   const ctx=cv.getContext('2d');let drawing=false,dirty=false,last=null;
@@ -793,7 +847,477 @@ function approve(id){
 }
 function askChanges(id){const m=prompt('What would you like changed?');if(!m)return;const q=getQ(id);q.status='Changes requested';q.changeNote=m;q.followups.forEach(f=>{if(f.state==='due')f.state='skipped'});log(q,'Venue asked for changes: "'+m+'"');save();vApprove(id)}
 
+/* ---------- 3D bridge ---------- */
+let PV=null,PLV=null,RV=null,LCV=null,LCT=null,PL=null,PU=[];
+function when3D(cb){const run=()=>{if(window.F3D&&F3D.ok){try{cb(F3D)}catch(e){console.error('3D view failed',e)}}};if(window.F3D)run();else window.addEventListener('f3d',run,{once:true})}
+function gc3d(){if(window.F3D&&F3D.gc)setTimeout(()=>F3D.gc(),0)}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function pvShot(){if(PV&&ED)dl(PV.shot(),ED.sku+'.png')}
+function pvGlb(){if(PV&&ED)PV.glb(ED.sku).then(()=>toast('3D file saved. It opens in any 3D viewer, AR app or design tool.')).catch(e=>{console.error(e);toast('Could not make the 3D file')})}
+const PAL3=['#e7c08a','#a9c7de','#c9dfb0','#e9b1a0','#cbb7e0','#f0dc8e','#b5d9d1','#e3c4d9','#d6c9a8'];
+
+/* ---------- data safety ---------- */
+function valid(s){return!!(s&&Array.isArray(s.quotes)&&Array.isArray(s.reqs)&&s.seq&&typeof s.seq.q==='number')}
+function migrate(s){s.plans=Array.isArray(s.plans)?s.plans:[];s.seq.p=s.seq.p||s.plans.length;s.seq.o=s.seq.o||0;s.seq.r=s.seq.r||0;s.landed=Object.assign({},DEF_LANDED,s.landed||{});s.v=5;
+  s.quotes.forEach(q=>{q.lines=(q.lines||[]).filter(l=>l.kind!=='std'||PBY[l.sku]);q.log=q.log||[];q.followups=q.followups||[]});
+  s.plans.forEach(p=>{p.items=(p.items||[]).filter(i=>PBY[i.sku]);p.o=p.o||{finish:0,fabric:0,colour:0};p.copies=p.copies||1});return s}
+function backup(){sheet('Backup and restore',`<p class="small">Everything in this demo is saved in this browser. Download a copy to keep it safe or move it to another device.</p><div class="row mt"><button class="btn pri" onclick="exportData()">Download backup</button><label class="btn" for="imp" style="cursor:pointer">Restore from a backup</label><input id="imp" type="file" accept="application/json,.json" style="display:none" onchange="importData(this)"></div><p class="tiny muted mt">${S.quotes.length} quotes, ${S.reqs.length} factory requests and ${S.plans.length} 3D plans in this browser.</p>`)}
+function exportData(){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));dl(u,'quote-studio-backup-'+new Date().toISOString().slice(0,10)+'.json');setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Backup downloaded')}
+function importData(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>20e6){toast('That file is too big to be a backup');return}const rd=new FileReader();rd.onload=()=>{let s;try{s=JSON.parse(rd.result)}catch(e){s=null}if(!valid(s)){toast('That file is not a Quote Studio backup');return}if(!confirm('Replace the data in this browser with this backup?'))return;S=migrate(s);save();closeSheet();route();toast('Backup restored')};rd.onerror=()=>toast('Could not read that file');rd.readAsText(f)}
+window.addEventListener('error',e=>{const m=String(e.message||'');if(/ResizeObserver|Script error/.test(m))return;console.error(e.error||m);toast('Something did not work there. Your quotes are saved.')});
+window.addEventListener('unhandledrejection',e=>console.error(e.reason));
+window.addEventListener('storage',e=>{if(e.key===S_KEY&&e.newValue){try{const s=JSON.parse(e.newValue);if(valid(s)){S=migrate(s);route()}}catch(x){}}});
+
+/* ---------- 3D venue planner ---------- */
+const PLAN_KINDS=[['restaurant','Restaurant, about 60 covers','Round tables for four, banquette run, pendants'],['lobby','Hotel lobby','Two lounge settings, console, mirror, planters'],['rooftop','Rooftop bar','Bar tables with stools, daybeds, planters'],['room','Hotel guest room','Plan one room, quote every room'],['empty','Empty room','Start from a bare floor']];
+function seatsOf(p,o){const s=(p.sizes[(o||{}).size||0]||p.sizes[0])[0];switch(p.shape){case'chair':case'armchair':case'stool':case'lounge':return 1;case'sofa':return +((s.match(/\d+/)||[2])[0]);case'banquette':return 2;case'daybed':return 2;default:return 0}}
+function styleOpts(p,o,size){o=o||{};return{size:Math.min(size||0,p.sizes.length-1),finish:o.finish||0,fabric:p.uph?Math.min(o.fabric||0,fabricsFor(p).length-1):0,colour:p.uph?Math.min(o.colour||0,FAB_COLOURS.length-1):0}}
+const ikey=i=>i.sku+'|'+[i.opts.size||0,i.opts.finish||0,i.opts.fabric||0,i.opts.colour||0].join('.');
+function skuIn(coll,code){const ci=Math.max(0,COLLECTIONS.findIndex(c=>c[0]===coll));const c=COLLECTIONS[ci];return`FC-${c[0].slice(0,3).toUpperCase()}-${code}${String(ci+1).padStart(2,'0')}`}
+function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
+  let w=12,d=9;const PI=Math.PI;
+  if(kind==='restaurant'){w=14;d=10;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=-w/2+3.1+i*2.7,z=-d/2+3.6+j*2.3;add('RT',x,z);[0,1,2,3].forEach(k=>{const a=k*PI/2;add('DC',x+Math.sin(a)*.74,z+Math.cos(a)*.74,a+PI)});add('PL',x,z)}
+    for(let i=0;i<10;i++)add('BN',-w/2+1.6+i,-d/2+.34);for(let i=0;i<5;i++){const x=-w/2+2.1+i*2;add('RT',x,-d/2+1.2);add('DC',x,-d/2+1.92,PI)}
+    add('PB',w/2-.6,-d/2+.6,0,1);add('PB',w/2-.6,d/2-.6,0,1);add('CN',-w/2+.25,1.5,PI/2,1);add('MR',-w/2+.06,1.5,PI/2,1);add('PB',-w/2+.6,d/2-.6,0,1)}
+  else if(kind==='lobby'){w=12;d=9;[[-3,.4],[3,.4]].forEach(([cx,cz])=>{add('SF',cx,cz-1.3,0,1);add('CT',cx,cz,0,1);add('LC',cx-1.05,cz+1.25,PI*.82);add('LC',cx+1.05,cz+1.25,-PI*.82);add('ST',cx-1.75,cz-1.3,0,1);add('ST',cx+1.75,cz-1.3,0,1);add('FL',cx-2.15,cz-1.75);add('OT',cx,cz+1.9,0,0);add('PL',cx,cz,0,1)});
+    add('CN',0,-d/2+.25,0,1);add('MR',0,-d/2+.06,0,1);add('PB',-w/2+.6,-d/2+.6,0,1);add('PB',w/2-.6,-d/2+.6,0,1);add('PB',-1.2,-d/2+.4,0,0);add('PB',1.2,-d/2+.4,0,0)}
+  else if(kind==='rooftop'){w=16;d=10;for(let i=0;i<4;i++)for(let j=0;j<2;j++){const x=-w/2+2+i*2.4,z=-d/2+2.2+j*2.6;add('BT',x,z);[0,1,2,3].forEach(k=>{const a=k*PI/2+PI/4;add('BS',x+Math.sin(a)*.62,z+Math.cos(a)*.62,a+PI,1)})}
+    [0,1,2].forEach(i=>add('OD',w/2-1.1-i*1.9,d/2-1.4,PI,1));for(let i=0;i<7;i++)add('PB',-w/2+.6+i*2.2,-d/2+.5,0,i%2);add('LC',-w/2+1.4,d/2-1.2,PI*.8);add('LC',-w/2+3.1,d/2-1.2,-PI*.8);add('CT',-w/2+2.25,d/2-2.3);add('LC',2,1.6,PI*.85);add('LC',3.6,1.6,-PI*.85);add('ST',2.8,2.1)}
+  else if(kind==='room'){w=5;d=4.4;add('HB',0,-d/2+1.12,0,1);add('NS',-1.33,-d/2+.26);add('NS',1.33,-d/2+.26);add('OT',0,.72,0,1);add('LC',w/2-.75,d/2-.8,-PI*.75);add('ST',w/2-.5,d/2-1.6);add('FL',w/2-.3,d/2-.3);add('CN',-w/2+.24,d/2-1.25,PI/2,0);add('MR',-w/2+.06,d/2-1.25,PI/2,0);add('DC',-w/2+.78,d/2-1.25,-PI/2)}
+  return{w,d,items:it}}
+function planGroups(pl){const g={};pl.items.forEach(it=>{if(!PBY[it.sku])return;const k=ikey(it);(g[k]=g[k]||{sku:it.sku,opts:Object.assign({},it.opts),n:0}).n++});return Object.values(g)}
+function planBom(pl){const c=Math.max(1,pl.copies||1);let total=0,seats=0,cbm=0,pieces=0;const rows=planGroups(pl).map(r=>{const p=PBY[r.sku],qty=r.n*c,cc=calc(p,r.opts,qty);total+=cc.total;seats+=seatsOf(p,r.opts)*qty;cbm+=p.cbm*cc.size[1]*qty;pieces+=qty;return Object.assign(r,{p,qty,cc})});return{rows,total,seats,cbm,pieces}}
+function mkPlan(s,kind,coll,o,name,venue,copies){const L=kind==='empty'?{w:10,d:8,items:[]}:layout(kind,coll,o);const pl={id:uid(),no:'FP-'+String(++s.seq.p).padStart(4,'0'),name,venue:venue||'',kind,w:L.w,d:L.d,coll,o:Object.assign({finish:0,fabric:0,colour:0},o),copies:copies||1,items:L.items,quoteId:null,created:Date.now()};s.plans.unshift(pl);return pl}
+function linkPlan(pl,q,quiet){const c=Math.max(1,pl.copies||1);q.lines=q.lines.filter(l=>l.fromPlan!==pl.id&&!(quiet&&l.kind==='std'));planGroups(pl).forEach(r=>q.lines.push({id:uid(),kind:'std',sku:r.sku,qty:r.n*c,opts:r.opts,fromPlan:pl.id}));q.planId=pl.id;pl.quoteId=q.id;if(!q.venue&&pl.venue)q.venue=pl.venue;if(!pl.venue&&q.venue)pl.venue=q.venue}
+function seedPlans(s){if(s.plans.length)return;const v=s.quotes.find(q=>q.status==='Viewed');
+  const a=mkPlan(s,'restaurant','Taal',{finish:1,fabric:0,colour:2},'Main dining room','The Harbour Room',1);
+  const b=mkPlan(s,'room','Marikina',{finish:2,fabric:2,colour:3},'King guest room','Heritage Hall Hotel',48);
+  const c=mkPlan(s,'rooftop','Zambales',{finish:0,fabric:0,colour:7},'Rooftop bar','Saltwater Beach Club',1);
+  const d=mkPlan(s,'lobby','Ilocos',{finish:1,fabric:1,colour:1},'Lobby lounge','',1);
+  if(v){linkPlan(d,v,true);v.log.push({t:v.created+3600e3,m:'Quote built from 3D plan '+d.no})}
+  [a,b,c,d].forEach((p,i)=>p.created=Date.now()-(i+2)*DAY)}
+
+function vPlans(){
+  $('#main').innerHTML=`<div class="pagehead"><div><h1>Venue planner 3D</h1><p>Lay the venue out with real catalogue pieces and options. The plan counts every piece, prices it and turns into a quote in one tap.</p></div></div>
+  <h2>Start a new plan</h2><div class="kinds mt1">${PLAN_KINDS.map(k=>`<button class="kind" onclick="startPlan('${k[0]}')"><b>${esc(k[1])}</b><span>${esc(k[2])}</span></button>`).join('')}</div>
+  <h2 class="mt2">Saved plans</h2><div class="qcards mt1">${S.plans.length?S.plans.map(pl=>{const b=planBom(pl),q=pl.quoteId&&getQ(pl.quoteId);return`<a class="card qc" href="#planner/${pl.id}" style="text-decoration:none;color:inherit;display:block"><div class="row between"><b>${esc(pl.name)}</b><span class="tiny muted">${esc(pl.no)}</span></div><div class="small muted">${esc(pl.venue||'No venue yet')} · ${pl.w} x ${pl.d} m${pl.copies>1?' · '+pl.copies+' rooms':''}</div><div class="small mt1">${b.pieces} pieces · ${b.seats} seats · ${b.cbm.toFixed(1)} cbm</div><div class="row between mt1"><span class="amt">${money(b.total)}</span>${q?chip(q.status)+' <span class="tiny muted">'+esc(q.no)+'</span>':'<span class="tiny muted">No quote yet</span>'}</div></a>`}).join(''):'<div class="empty">No plans yet. Pick a layout above.</div>'}</div>`;
+}
+function startPlan(k){const kk=PLAN_KINDS.find(x=>x[0]===k);const pl=mkPlan(S,k,k==='rooftop'?'Zambales':'Taal',{finish:0,fabric:0,colour:0},kk?kk[1].split(',')[0]:'Venue plan','',k==='room'?24:1);save();location.hash='#planner/'+pl.id}
+function vPlan(id){
+  const pl=S.plans.find(x=>x.id===id);if(!pl){location.hash='#planner';return}PL=pl;PU=[];const q=pl.quoteId&&getQ(pl.quoteId);
+  const sel=(id,arr,cur)=>`<select id="${id}">${arr.map((a,i)=>`<option value="${i}" ${cur==i?'selected':''}>${esc(a[0])}</option>`).join('')}</select>`;
+  $('#main').innerHTML=`<div class="pagehead"><div><div class="row"><h1 id="plh">${esc(pl.name)}</h1><span class="chip">${esc(pl.no)}</span>${q?chip(q.status):''}</div><p>${esc(pl.venue||'Add the venue on the right')}. Drag a piece to move it. Tap one to turn, copy or change it.</p></div>
+   <div class="row"><a class="btn" href="#planner">All plans</a>${q?`<a class="btn" href="#quote/${q.id}">Open ${esc(q.no)}</a>`:''}<button class="btn pri" onclick="planToQuote('${pl.id}')">${q&&EDITABLE.includes(q.status)?'Update '+esc(q.no):'Create quote'}</button></div></div>
+  <div class="planwrap">
+   <div class="sticky3d"><div class="card" style="padding:10px">
+     <div class="v3d plan3d" id="pl3"><div class="fallback small muted">3D needs a browser with graphics turned on. The piece list and quote on the right still work.</div><div class="vhint">Drag pieces to move · drag the floor to turn</div>
+      <div class="vbar"><button class="on" data-vw="3d" onclick="plView('3d',this)">3D</button><button data-vw="top" onclick="plView('top',this)">Top</button><button data-vw="eye" onclick="plView('eye',this)">Eye level</button><button onclick="plUndo()">Undo</button><button onclick="plShot()">Picture</button><button onclick="plGlb()">3D file</button></div></div>
+     <div id="selbar" class="selbar"></div></div></div>
+   <div>
+    <div class="card"><h2>Room</h2><div class="fg mt1">
+      <div style="grid-column:1/-1"><label class="f" for="p_n">Plan name</label><input id="p_n" value="${esc(pl.name)}" onchange="plSet('name',this.value.trim()||'Venue plan')"></div>
+      <div style="grid-column:1/-1"><label class="f" for="p_v">Venue</label><input id="p_v" value="${esc(pl.venue)}" placeholder="Venue or group name" onchange="plSet('venue',this.value.trim())"></div>
+      <div><label class="f" for="p_w">Width, m</label><input id="p_w" type="number" min="3" max="40" step=".5" inputmode="decimal" value="${pl.w}" onchange="plSize()"></div>
+      <div><label class="f" for="p_d">Depth, m</label><input id="p_d" type="number" min="3" max="40" step=".5" inputmode="decimal" value="${pl.d}" onchange="plSize()"></div>
+      <div style="grid-column:1/-1"><label class="f" for="p_c">Identical rooms or floors</label><input id="p_c" type="number" min="1" max="999" inputmode="numeric" value="${pl.copies||1}" onchange="plCopies(this)"><div class="tiny muted" style="margin-top:3px">Plan one hotel room, quote all of them. Volume pricing follows the full count.</div></div>
+    </div></div>
+    <div class="card mt"><h2>Style the whole room</h2><div class="fg mt1">
+      <div style="grid-column:1/-1"><label class="f" for="p_coll">Collection</label><select id="p_coll">${COLLECTIONS.map(c=>`<option ${pl.coll===c[0]?'selected':''}>${c[0]}</option>`).join('')}</select></div>
+      <div><label class="f" for="p_fin">Timber finish</label>${sel('p_fin',FINISHES,pl.o.finish)}</div>
+      <div><label class="f" for="p_col">Fabric colour</label>${sel('p_col',FAB_COLOURS,pl.o.colour)}</div>
+      <div style="grid-column:1/-1"><label class="f" for="p_fab">Fabric</label>${sel('p_fab',FABRICS,pl.o.fabric)}</div>
+    </div><button class="btn mt" style="width:100%" onclick="plRestyle()">Apply to every piece</button></div>
+    <div class="card mt"><h2>Add pieces</h2><input id="p_q" class="mt1" placeholder="Search all ${P.length} pieces" oninput="drawPal()" aria-label="Search pieces"><div class="pal mt1" id="pal"></div></div>
+    <div class="card mt"><div class="row between"><h2>Piece list</h2><span class="tiny muted">Updates as you plan</span></div><div id="bom" class="mt1"></div></div>
+    <div class="card mt"><h2>Start over from a layout</h2><div class="row mt1" style="gap:6px">${PLAN_KINDS.map(k=>`<button class="btn sm" onclick="plReplace('${k[0]}')">${esc(k[1].split(',')[0])}</button>`).join('')}</div></div>
+   </div></div>`;
+  drawPal();drawBom();drawSel();
+  when3D(F=>{const el=$('#pl3');if(!el||PL!==pl)return;PLV=F.planner(el,pl,{onselect:()=>drawSel(),onbegin:()=>plPush(),onmove:()=>{save();drawSel()}});drawSel()});
+}
+function plView(v,b){if(PLV)PLV.view(v);document.querySelectorAll('#pl3 [data-vw]').forEach(x=>x.classList.toggle('on',x===b))}
+function plShot(){if(PLV)dl(PLV.shot(),(PL.name||'plan').replace(/[^a-z0-9]+/gi,'-')+'.png')}
+function plGlb(){if(PLV)PLV.glb((PL.name||'plan').replace(/[^a-z0-9]+/gi,'-')).then(()=>toast('3D file of the room saved')).catch(e=>{console.error(e);toast('Could not make the 3D file')})}
+function plSet(k,v){PL[k]=v;save();if(k==='name'){$('#plh').textContent=v}}
+function plCopies(inp){const v=Math.max(1,Math.min(999,Math.round(+inp.value)||1));inp.value=v;PL.copies=v;save();drawBom()}
+function plPush(){PU.push(JSON.stringify({w:PL.w,d:PL.d,items:PL.items}));if(PU.length>60)PU.shift()}
+function plUndo(){const s=PU.pop();if(!s){toast('Nothing to undo');return}Object.assign(PL,JSON.parse(s));const w=$('#p_w'),d=$('#p_d');if(w){w.value=PL.w;d.value=PL.d}save();plRefresh();toast('Undone')}
+function plRefresh(){if(PLV)PLV.sync(PL);drawBom();drawSel()}
+function plSize(){const w=Math.max(3,Math.min(40,+$('#p_w').value||PL.w)),d=Math.max(3,Math.min(40,+$('#p_d').value||PL.d));$('#p_w').value=w;$('#p_d').value=d;if(w===PL.w&&d===PL.d)return;plPush();PL.w=w;PL.d=d;save();plRefresh()}
+function plRestyle(){plPush();PL.coll=$('#p_coll').value;PL.o={finish:+$('#p_fin').value,colour:+$('#p_col').value,fabric:+$('#p_fab').value};
+  PL.items.forEach(it=>{let p=PBY[it.sku];if(!p.sig){const ns=skuIn(PL.coll,p.c);if(PBY[ns]){it.sku=ns;p=PBY[ns]}}it.opts=styleOpts(p,PL.o,it.opts.size)});save();plRefresh();drawPal();toast('Every piece restyled to '+PL.coll,'Undo',plUndo)}
+function plReplace(k){if(PL.items.length&&!confirm('Replace this room with a new layout? Undo brings it back.'))return;plPush();const L=k==='empty'?{w:10,d:8,items:[]}:layout(k,PL.coll,PL.o);PL.w=L.w;PL.d=L.d;PL.items=L.items;PL.kind=k;$('#p_w').value=PL.w;$('#p_d').value=PL.d;save();plRefresh()}
+function drawPal(){const el=$('#pal');if(!el)return;const q=($('#p_q').value||'').trim().toLowerCase();
+  const list=P.filter(p=>q?(p.name+' '+p.cat+' '+p.sku).toLowerCase().includes(q):(p.coll===PL.coll||p.sig)).slice(0,40);
+  el.innerHTML=list.map(p=>`<div class="it"><div class="th">${artFor(p,styleOpts(p,PL.o,0))}</div><div class="grow" style="min-width:0"><div class="small ell"><b>${esc(p.name)}</b></div><div class="tiny muted">${esc(p.cat)} · from ${money(calc(p,{},1).unit)}</div></div><button class="btn sm" onclick="plAdd('${p.sku}')">Add</button></div>`).join('')||'<div class="empty small">No pieces match.</div>'}
+function plSelItem(){const id=PLV&&PLV.sel;return id?PL.items.find(i=>i.id===id):null}
+function plAdd(sku){const p=PBY[sku];if(!p)return;plPush();const it={id:uid(),sku,opts:styleOpts(p,PL.o,0),x:Math.round((Math.random()-.5)*Math.min(3,PL.w/2)*20)/20,z:Math.round((Math.random()-.5)*Math.min(3,PL.d/2)*20)/20,r:0};PL.items.push(it);save();plRefresh();if(PLV)PLV.select(it.id);drawSel();toast(p.name+' added. Drag it into place.')}
+function plRot(dir){const it=plSelItem();if(!it)return;plPush();it.r=Math.round(((it.r||0)+dir*Math.PI/4)*1e4)/1e4;save();plRefresh()}
+function plDup(){const it=plSelItem();if(!it)return;plPush();const n=Object.assign({},it,{id:uid(),opts:Object.assign({},it.opts),x:it.x+.6,z:it.z+.3});PL.items.push(n);save();plRefresh();PLV.select(n.id);drawSel()}
+function plDel(){const it=plSelItem();if(!it)return;plPush();PL.items=PL.items.filter(i=>i.id!==it.id);PLV.select(null);save();plRefresh();toast('Piece removed','Undo',plUndo)}
+function plOpt(k,v){const it=plSelItem();if(!it)return;plPush();const all=$('#p_all')&&$('#p_all').checked;const key=ikey(it);(all?PL.items.filter(i=>ikey(i)===key):[it]).forEach(i=>{i.opts[k]=v});save();plRefresh()}
+function drawSel(){const el=$('#selbar');if(!el)return;const it=plSelItem();
+  if(!it){el.innerHTML=`<div class="small muted">${PL.items.length} pieces in the room. Tap a piece to turn, copy, remove or change it.<span class="hide-m"> Keys: R turns, Delete removes, Ctrl Z undoes.</span></div>`;return}
+  const p=PBY[it.sku],o=it.opts,same=PL.items.filter(i=>ikey(i)===ikey(it)).length,c=calc(p,o,1);
+  const sel=(k,arr)=>`<select onchange="plOpt('${k}',+this.value)">${arr.map((a,i)=>`<option value="${i}" ${(o[k]||0)==i?'selected':''}>${esc(a[0])}</option>`).join('')}</select>`;
+  el.innerHTML=`<div class="row between"><div style="min-width:0"><b>${esc(p.name)}</b> <span class="tiny muted">${esc(p.sku)} · ${money(c.unit)} list</span></div><div class="row" style="gap:6px"><button class="btn sm" onclick="plRot(-1)">Turn left</button><button class="btn sm" onclick="plRot(1)">Turn right</button><button class="btn sm" onclick="plDup()">Copy</button><button class="btn sm ghost danger" onclick="plDel()">Remove</button></div></div>
+  <div class="fg4 mt1">${p.sizes.length>1?`<label>Size${sel('size',p.sizes)}</label>`:''}<label>Finish${sel('finish',FINISHES)}</label>${p.uph?`<label>Fabric${sel('fabric',fabricsFor(p))}</label>`:''}<label>${p.uph?'Fabric colour':'Hardware'}${sel('colour',colsFor(p))}</label></div>
+  ${same>1?`<label class="small row mt1" style="gap:8px"><input type="checkbox" id="p_all" style="width:auto" checked> Change all ${same} of these together</label>`:''}`}
+function drawBom(){const el=$('#bom');if(!el)return;const b=planBom(PL),cont=b.cbm?Math.ceil(b.cbm/(S.landed.containerCbm||60)):0;
+  el.innerHTML=`<div class="mini3"><div><div class="k">Pieces</div><div class="v">${b.pieces}</div></div><div><div class="k">Seats</div><div class="v">${b.seats}</div></div><div><div class="k">Volume</div><div class="v">${b.cbm.toFixed(1)}<small> cbm</small></div></div></div>
+  ${b.rows.length?`<table class="bomt mt1">${b.rows.sort((x,y)=>y.cc.total-x.cc.total).map(r=>`<tr><td><b>${r.qty}</b> x ${esc(r.p.name)}<div class="tiny muted">${esc(optText(r.p,r.opts))}</div></td><td class="r">${money(r.cc.total)}${r.cc.tier[1]?`<div class="tiny" style="color:var(--ok)">${Math.round(r.cc.tier[1]*100)}% volume price</div>`:''}</td></tr>`).join('')}</table>
+  <div class="row between mt1"><span>Total ex GST${PL.copies>1?', '+PL.copies+' rooms':''}</span><b style="font-family:var(--serif);font-size:20px;color:var(--wood)">${money(b.total)}</b></div><p class="tiny muted" style="margin:4px 0 0">About ${cont} x 40ft container${cont===1?'':'s'} by packed volume.</p>`:'<div class="empty small">Add pieces to see the count and price.</div>'}`}
+function planToQuote(id){const pl=S.plans.find(x=>x.id===id);if(!pl||!pl.items.length){toast('Add some pieces to the plan first');return}
+  let q=pl.quoteId&&getQ(pl.quoteId);const was=q;if(q&&!EDITABLE.includes(q.status))q=null;const isNew=!q;
+  if(!q){q=newQuoteObj(S,null);q.rep=REPS[0];q.venue=pl.venue||'';S.quotes.unshift(q)}
+  linkPlan(pl,q,false);revise(q);const b=planBom(pl);log(q,(isNew?'Quote created from 3D plan ':'Updated from 3D plan ')+pl.no+', '+b.pieces+' pieces');save();location.hash='#quote/'+q.id;
+  toast(isNew?(was?'Quote '+was.no+' is closed, so '+q.no+' was made from the plan':q.no+' created from the plan'):q.no+' updated from the plan')}
+function planFromQuote(qid){const q=getQ(qid);const std=q.lines.filter(l=>l.kind==='std');if(!std.length){toast('Add catalogue pieces first');return}
+  const total=std.reduce((a,l)=>a+l.qty,0);if(total>400){toast('This quote has '+total+' pieces. The 3D plan takes up to 400, try planning one room and setting the room count.');return}
+  const items=[];const W=Math.max(8,Math.min(30,Math.ceil(Math.sqrt(total)*1.7)));let x=0,z=0,rowD=0;
+  std.forEach(l=>{const p=PBY[l.sku];const dm=window.F3D&&F3D.ok?F3D.dims(p,l.opts):{w:120,d:120};const sw=dm.w/100+.45,sd=dm.d/100+.55;
+    for(let i=0;i<l.qty;i++){if(x+sw>W){x=0;z+=rowD;rowD=0}items.push({id:uid(),sku:l.sku,opts:Object.assign({},l.opts),x:x+sw/2-W/2,z:z+sd/2,r:0});x+=sw;rowD=Math.max(rowD,sd)}x=0;z+=rowD+.4;rowD=0});
+  const D=Math.max(6,Math.ceil(z+.6));items.forEach(i=>{i.z=Math.round((i.z-D/2+.3)*100)/100;i.x=Math.round(i.x*100)/100});
+  const pl=mkPlan(S,'empty',PBY[std[0].sku].coll==='Signature'?'Taal':PBY[std[0].sku].coll,{},'Plan for '+(q.venue||q.no),q.venue,1);pl.w=W;pl.d=D;pl.items=items;
+  q.lines.forEach(l=>{if(l.kind==='std')l.fromPlan=pl.id});q.planId=pl.id;pl.quoteId=q.id;log(q,'3D plan '+pl.no+' made from this quote');save();location.hash='#planner/'+pl.id;toast('Pieces laid out in rows. Drag them into place.')}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#ov').innerHTML){closeSheet();return}
+  if(!location.hash.startsWith('#planner/')||!PLV)return;const tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();plUndo()}
+  else if(mod&&e.key.toLowerCase()==='d'){e.preventDefault();plDup()}
+  else if(e.key==='Delete'||e.key==='Backspace'){if(plSelItem()){e.preventDefault();plDel()}}
+  else if(e.key==='r'||e.key==='R'){plRot(e.shiftKey?-1:1)}
+  else if(e.key==='Escape'){PLV.select(null);drawSel()}});
+
+/* ---------- quote: 3D plan and shipping cards ---------- */
+function shipLines(q){const out=[];q.lines.forEach(l=>{if(l.kind==='std'){const p=PBY[l.sku];if(p)out.push({sku:l.sku,opts:l.opts,qty:l.qty,label:p.name,cbm:p.cbm*(p.sizes[l.opts.size||0]||p.sizes[0])[1]})}else{const r=getR(l.reqId);if(r&&r.reply&&r.reply.cbm){const a=Math.cbrt(r.reply.cbm);out.push({sku:'custom',box:{l:a*1.3,w:a,h:a/1.3,cbm:r.reply.cbm},qty:l.qty,label:r.title,cbm:r.reply.cbm})}}});return out}
+function shipInfo(q){const L=shipLines(q),cbm=L.reduce((a,l)=>a+l.cbm*l.qty,0);return{cbm,cartons:L.reduce((a,l)=>a+l.qty,0),cont:cbm?Math.ceil(cbm/(S.landed.containerCbm||60)):0,pending:q.lines.length-L.length}}
+function quote3dCards(q){const pl=q.planId&&S.plans.find(x=>x.id===q.planId),sh=shipInfo(q);
+  return`<div class="card"><h2>Room plan in 3D</h2>${pl?`<p class="small muted" style="margin:4px 0 10px">${esc(pl.name)} · ${pl.w} x ${pl.d} m · ${pl.items.length} pieces placed${pl.copies>1?' · '+pl.copies+' rooms':''}. The venue can turn it around on their quote.</p><div class="row"><a class="btn" href="#planner/${pl.id}">Open the 3D plan</a></div>`:`<p class="small muted" style="margin:4px 0 10px">Lay these pieces out in the venue so they see the room before they sign.</p><button class="btn" onclick="planFromQuote('${q.id}')" ${q.lines.some(l=>l.kind==='std')?'':'disabled'}>Lay out in 3D</button>`}</div>
+  <div class="card mt"><h2>Shipping</h2><table class="kv mt1"><tr><td>Packed volume</td><td>${sh.cbm.toFixed(1)} cbm</td></tr><tr><td>Cartons</td><td>${sh.cartons}</td></tr><tr><td>40ft high cube containers</td><td>${sh.cont}</td></tr></table>${sh.pending?`<p class="tiny muted" style="margin:6px 0 0">${sh.pending} custom piece${sh.pending>1?'s':''} added once the factory gives a carton size.</p>`:''}${sh.cartons?`<button class="btn mt1" onclick="showLoad('${q.id}')">3D load plan</button>`:''}</div>`}
+function showLoad(qid){const q=getQ(qid);const L=shipLines(q);
+  sheet('Container load plan · '+esc(q.no),`<div class="v3d cont3d" id="ct3"><div class="fallback small muted">3D needs a browser with graphics turned on.</div><div class="vhint">Drag to turn, pinch to zoom</div></div><div class="row between mt1" id="ctnav"></div><div class="legend mt1">${L.map((l,i)=>`<span><i style="background:${PAL3[i%PAL3.length]}"></i>${l.qty} x ${esc(l.label)}</span>`).join('')}</div><p class="tiny muted">Each carton is sized from the piece's packed volume and stacked from the back wall of a 40ft high cube. A planning guide. The forwarder confirms the final load.</p>`);
+  when3D(F=>{const el=$('#ct3');if(!el)return;const C=F.container(el,L);const nav=i=>{const n=$('#ctnav');if(!n)return;n.innerHTML=`<span class="small"><b>Container ${i+1} of ${C.count}</b> · ${C.info[i].cartons} cartons · ${C.info[i].cbm.toFixed(1)} cbm</span>${C.count>1?`<span class="row" style="gap:6px"><button class="btn sm" id="cp" ${i?'':'disabled'}>Previous</button><button class="btn sm" id="cn" ${i<C.count-1?'':'disabled'}>Next</button></span>`:''}`;const p=$('#cp'),nx=$('#cn');if(p)p.onclick=()=>{C.show(i-1);nav(i-1)};if(nx)nx.onclick=()=>{C.show(i+1);nav(i+1)}};nav(0)})}
+
+S=load();
 route();
+</script>
+<script type="module" id="f3d">
+/* Creazione Quote Studio 3D: furniture models, product viewer, venue planner, container load plan.
+   Every model is drawn in code from the SKU options, so a finish, fabric, colour or size change shows at once. */
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const hasGL=(()=>{try{const c=document.createElement('canvas');return!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const tone=(h,a,d)=>{const f=v=>Math.max(0,Math.min(255,Math.round(d<0?v*(1+d):v+(255-v)*d)));const[r,g,b]=hexRGB(h);return`rgba(${f(r)},${f(g)},${f(b)},${a})`};
+
+/* ---------- textures ---------- */
+const TX=new Map();
+function ctex(key,size,draw){if(TX.has(key))return TX.get(key);const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');draw(g,size);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;TX.set(key,t);return t}
+function woodTex(hex){return ctex('w'+hex,512,(g,s)=>{g.fillStyle=hex;g.fillRect(0,0,s,s);const R=rnd(hex.length*97+parseInt(hex.slice(1),16)%997);
+  for(let i=0;i<170;i++){const y=R()*s,amp=1+R()*7,ph=R()*7,fr=.003+R()*.012;g.strokeStyle=tone(hex,.06+R()*.2,R()>.45?-.32:.22);g.lineWidth=.5+R()*2.4;g.beginPath();for(let x=-8;x<=s+8;x+=8){const yy=y+Math.sin(x*fr+ph)*amp+Math.sin(x*.05+i)*.6;x<0?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}
+  for(let k=0;k<2;k++){const x=R()*s,y=R()*s;for(let r=14;r>2;r-=3){g.strokeStyle=tone(hex,.18,-.35);g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,r*2.2,r*.7,0,0,7);g.stroke()}}})}
+function fabTex(hex,kind){return ctex('f'+hex+kind,256,(g,s)=>{g.fillStyle=hex;g.fillRect(0,0,s,s);const R=rnd(31+kind);
+  if(kind===1){for(let i=0;i<1300;i++){g.strokeStyle=tone(hex,.35,R()>.5?.25:-.2);g.lineWidth=1.3;g.beginPath();g.arc(R()*s,R()*s,1.2+R()*2.4,0,7);g.stroke()}}
+  else if(kind===2){for(let i=0;i<90;i++){g.fillStyle=tone(hex,.07,R()>.5?.15:-.15);g.beginPath();g.arc(R()*s,R()*s,8+R()*26,0,7);g.fill()}for(let i=0;i<1600;i++){g.fillStyle=tone(hex,.12,-.25);g.fillRect(R()*s,R()*s,1,1)}}
+  else if(kind===3){for(let y=0;y<s;y+=4){g.fillStyle=tone(hex,.16,y%8?-.15:.12);g.fillRect(0,y,s,2)}for(let x=0;x<s;x+=4){g.fillStyle=tone(hex,.1,x%8?.1:-.1);g.fillRect(x,0,2,s)}}
+  else{for(let i=0;i<5000;i++){g.fillStyle=tone(hex,.16,R()>.5?.18:-.18);g.fillRect(R()*s,R()*s,1.4,1.4)}}})}
+function weaveTex(hex){return ctex('wv'+hex,256,(g,s)=>{g.fillStyle=tone(hex,1,-.55);g.fillRect(0,0,s,s);const c=16;for(let y=0;y<s;y+=c)for(let x=0;x<s;x+=c){const h=((x+y)/c)%2;g.fillStyle=tone(hex,1,h?.12:-.04);g.beginPath();if(h)g.roundRect(x+1,y+3,c-2,c-6,5);else g.roundRect(x+3,y+1,c-6,c-2,5);g.fill();g.strokeStyle=tone(hex,.35,-.3);g.lineWidth=1;g.stroke()}})}
+function plankTex(){return ctex('plank',1024,(g,s)=>{const R=rnd(5),cols=['#c79d6f','#bf9465','#caa478','#b98d5f','#c49a6b'];const pw=s/6;for(let i=0;i<6;i++){let y=-R()*200;while(y<s){const len=180+R()*360;g.fillStyle=cols[Math.floor(R()*cols.length)];g.fillRect(i*pw,y,pw-3,len-3);for(let k=0;k<14;k++){g.strokeStyle='rgba(90,55,25,'+(.05+R()*.1)+')';g.lineWidth=1+R()*2;g.beginPath();const x=i*pw+R()*pw;g.moveTo(x,y);g.bezierCurveTo(x+R()*8-4,y+len*.3,x+R()*8-4,y+len*.6,x,y+len-3);g.stroke()}y+=len}}g.fillStyle='rgba(60,35,15,.35)';for(let i=1;i<6;i++)g.fillRect(i*pw-3,0,3,s)})}
+function cartonTex(){return ctex('carton',256,(g,s)=>{g.fillStyle='#e0bf8f';g.fillRect(0,0,s,s);const R=rnd(9);for(let i=0;i<2500;i++){g.fillStyle='rgba(120,80,40,'+R()*.12+')';g.fillRect(R()*s,R()*s,2,1)}g.fillStyle='rgba(255,245,225,.55)';g.fillRect(s*.42,0,s*.16,s);g.strokeStyle='rgba(74,38,22,.55)';g.lineWidth=5;g.strokeRect(s*.12,s*.14,s*.22,s*.22);g.fillStyle='rgba(74,38,22,.6)';g.font='bold 34px Georgia';g.fillText('FC',s*.14,s*.31);g.font='bold 16px Arial';g.fillText('THIS WAY UP',s*.62,s*.86)})}
+
+/* ---------- materials ---------- */
+const MC=new Map();
+const mc=(k,f)=>{if(!MC.has(k))MC.set(k,f());return MC.get(k)};
+function mats(p,o){
+  const fi=Math.min(o.finish||0,FINISHES.length-1),woodHex=FINISHES[fi][2],inlay=fi===5;
+  const cols=p.uph?FAB_COLOURS:HW_COLOURS,colHex=(cols[o.colour||0]||cols[0])[2];
+  const kind=p.out?3:Math.min(o.fabric||0,3);
+  const rattan=/rattan|cane|abaca/i.test(p.mat||'');
+  const teak=/teak|acacia/i.test(p.mat||'');
+  const wood=mc('wood'+woodHex+teak,()=>new THREE.MeshStandardMaterial({map:woodTex(woodHex),roughness:teak?.72:.5,metalness:0}));
+  const wood2=mc('woodD'+woodHex,()=>new THREE.MeshStandardMaterial({map:woodTex(woodHex),color:'#b9aaa0',roughness:.55}));
+  const brass=mc('brass',()=>new THREE.MeshStandardMaterial({color:'#c9a062',metalness:.92,roughness:.28}));
+  const hw=p.uph?brass:mc('hw'+colHex,()=>new THREE.MeshStandardMaterial({color:colHex,metalness:colHex==='#2b2b2b'?.45:.88,roughness:colHex==='#2b2b2b'?.55:.3}));
+  const fab=p.uph?mc('fab'+colHex+kind,()=>{const map=fabTex(colHex,kind);
+     if(kind===2)return new THREE.MeshPhysicalMaterial({map,roughness:.42,clearcoat:.25,clearcoatRoughness:.5});
+     if(kind===0)return new THREE.MeshPhysicalMaterial({map,roughness:.88,sheen:1,sheenRoughness:.45,sheenColor:new THREE.Color(colHex).lerp(new THREE.Color('#ffffff'),.45)});
+     return new THREE.MeshStandardMaterial({map,roughness:.97})}):mc('linen',()=>new THREE.MeshStandardMaterial({map:fabTex('#efe6d4',3),roughness:.95}));
+  const weave=rattan?mc('wv'+woodHex,()=>new THREE.MeshStandardMaterial({map:weaveTex(FINISHES[fi][2]==='#211a16'?'#6b4a33':tone2(woodHex)),roughness:.8})):null;
+  const linen=mc('linen',()=>new THREE.MeshStandardMaterial({map:fabTex('#efe6d4',3),roughness:.95}));
+  const white=mc('white',()=>new THREE.MeshStandardMaterial({color:'#f7f3ec',roughness:.9}));
+  const glass=mc('mirror',()=>new THREE.MeshStandardMaterial({color:'#e6eef0',metalness:1,roughness:.04}));
+  const glow=mc('glow',()=>new THREE.MeshBasicMaterial({color:'#ffe9b0'}));
+  const plant=mc('plant',()=>new THREE.MeshStandardMaterial({color:'#4d7a3c',roughness:.75,flatShading:true}));
+  const plant2=mc('plant2',()=>new THREE.MeshStandardMaterial({color:'#6b9a4a',roughness:.75,flatShading:true}));
+  const soil=mc('soil',()=>new THREE.MeshStandardMaterial({color:'#3b2a1e',roughness:1}));
+  const sheer=mc('sheer',()=>new THREE.MeshStandardMaterial({color:'#fbf8f1',roughness:1,transparent:true,opacity:.55,side:THREE.DoubleSide}));
+  return{wood,wood2,brass,hw,fab,weave,linen,white,glass,glow,plant,plant2,soil,sheer,inlay,rattan};
+}
+function tone2(h){const[r,g,b]=hexRGB(h);const f=v=>Math.min(255,Math.round(v+(255-v)*.28));return'#'+[r,g,b].map(v=>f(v).toString(16).padStart(2,'0')).join('')}
+
+/* ---------- geometry helpers ---------- */
+const GC=new Map();
+function rbox(w,h,d,r){const k=[w,h,d,r].map(v=>(+v).toFixed(3)).join();if(!GC.has(k)){const rr=Math.min(r,w/2-.002,h/2-.002,d/2-.002);GC.set(k,rr>.003?new RoundedBoxGeometry(w,h,d,3,rr):new THREE.BoxGeometry(w,h,d))}return GC.get(k)}
+function B(g,m,w,h,d,x,y,z,r=0,rx=0,ry=0,rz=0){const me=new THREE.Mesh(rbox(w,h,d,r),m);me.position.set(x,y,z);me.rotation.set(rx,ry,rz);g.add(me);return me}
+function Cy(g,m,rt,rb,h,x,y,z,seg=40){const me=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);me.position.set(x,y,z);g.add(me);return me}
+function Rod(g,m,a,b,r0,r1=r0,seg=14){const L=a.distanceTo(b);const me=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,L,seg),m);me.position.copy(a).add(b).multiplyScalar(.5);me.quaternion.setFromUnitVectors(V3(0,1,0),b.clone().sub(a).normalize());g.add(me);return me}
+function Lathe(g,m,pts,x,y,z,seg=48){const me=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),m);me.position.set(x,y,z);g.add(me);return me}
+function Tor(g,m,R,r,x,y,z,rx=Math.PI/2){const me=new THREE.Mesh(new THREE.TorusGeometry(R,r,10,56),m);me.position.set(x,y,z);me.rotation.x=rx;g.add(me);return me}
+function sizeOf(p,o){const s=p.sizes[o.size||0]||p.sizes[0];return{label:s[0],n:(s[0].match(/\d+(\.\d+)?/g)||[]).map(Number),mult:s[1]}}
+function legs4(g,m,w,d,h,inset,t,taper){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const x=a*(w/2-inset),z=b*(d/2-inset);if(taper)Rod(g,m,V3(x+a*.012,0,z+b*.012),V3(x,h,z),t*.55,t);else B(g,m,t,h,t,x,h/2,z,.004)})}
+
+/* ---------- furniture builders (metres, front faces +z, floor at y 0) ---------- */
+const BUILD={
+ chair(g,M,S,p){const tall=p.c==='BQ',w=tall?.44:.46,d=tall?.52:.55,h=tall?.9:.86,sh=.46;
+  legs4(g,M.wood,w,d,sh-.05,.03,.036);
+  [-1,1].forEach(a=>B(g,M.wood,.036,h-sh+.06,.036,a*(w/2-.03),sh+(h-sh)/2-.02,-d/2+.035,.004,-.06));
+  B(g,M.wood,w,.05,d-.02,0,sh-.07,0,.01);B(g,M.fab,w-.01,.075,d-.05,0,sh-.01,.015,.03);
+  B(g,M.weave||M.fab,w-.1,h-sh-.16,.04,0,sh+(h-sh)/2+.02,-d/2+.05,M.weave?.01:.018,-.07);
+  B(g,M.wood,w-.02,.045,.035,0,h-.03,-d/2+.028,.008,-.06);
+  B(g,M.wood,w-.07,.025,.02,0,.16,-d/2+.035);B(g,M.wood,w-.07,.025,.02,0,.16,d/2-.035)},
+ armchair(g,M,S,p){const w=.6,d=.6,h=.84,sh=.45;
+  legs4(g,M.wood,w,d,.22,.04,.04,true);B(g,M.wood,w,.08,d,0,.26,0,.012);
+  B(g,M.fab,w-.16,.13,d-.1,0,.36,.03,.04);
+  B(g,M.weave||M.fab,w-.1,h-.32,.13,0,.31+(h-.32)/2,-d/2+.08,.05,-.12);
+  [-1,1].forEach(a=>{B(g,M.weave||M.fab,.08,.28,d-.06,a*(w/2-.04),.44,0,.03);B(g,M.wood,.09,.03,d-.04,a*(w/2-.04),.595,.01,.012)});
+  if(M.inlay)B(g,M.brass,w-.02,.01,.01,0,.3,d/2)},
+ stool(g,M,S){const sh=(S.n[0]||65)/100;
+  Cy(g,M.fab,.2,.19,.065,0,sh,0);Cy(g,M.wood,.19,.19,.03,0,sh-.045,0);
+  const pts=[[1,1],[-1,1],[1,-1],[-1,-1]];pts.forEach(([a,b])=>Rod(g,M.wood,V3(a*.2,0,b*.2),V3(a*.12,sh-.05,b*.12),.016,.02));
+  const rr=.12+(.2-.12)*(1-.32/sh);B(g,M.wood,rr*2,.02,.02,0,.32,rr,.005);B(g,M.wood,rr*2,.02,.02,0,.32,-rr,.005);B(g,M.wood,.02,.02,rr*2,rr,.32,0,.005);B(g,M.wood,.02,.02,rr*2,-rr,.32,0,.005);
+  if(M.inlay)Tor(g,M.brass,.19,.006,0,sh-.03,0);
+  if(S.label.includes('Bar')||sh>.7)B(g,M.weave||M.fab,.34,.16,.03,0,sh+.15,-.17,.012,-.15)},
+ lounge(g,M,S,p){const w=(S.n[0]||78)/100,d=(S.n[1]||82)/100,h=(S.n[2]||76)/100;
+  legs4(g,M.wood,w-.04,d-.06,.15,.06,.032,true);
+  B(g,M.wood,w-.02,.08,d-.04,0,.19,0,.02);
+  B(g,M.fab,w-.2,.15,d-.2,0,.3,.06,.06);
+  const back=B(g,M.weave||M.fab,w-.04,h-.22,.17,0,.21+(h-.22)/2,-d/2+.1,.07,-.2);
+  [-1,1].forEach(a=>B(g,M.weave||M.fab,.11,.34,d-.1,a*(w/2-.07),.38,.02,.05));
+  if(p.sig&&p.name.startsWith('Palm')){for(let i=-2;i<=2;i++)B(g,M.wood,.022,h-.24,.02,i*(w-.16)/5,.21+(h-.24)/2,-d/2+.012,.006,-.2)}
+  if(M.inlay)B(g,M.brass,w-.04,.012,.012,0,.19,d/2-.02)},
+ sofa(g,M,S){const seats=S.n.length>1?S.n[0]:2,w=(S.n[S.n.length-1]||160)/100,d=.92,h=.8;
+  legs4(g,M.wood,w-.06,d-.06,.12,.06,.036,true);
+  B(g,M.wood,w,.06,d,0,.15,0,.015);B(g,M.fab,w,.14,d,0,.25,0,.03);
+  const aw=.17,iw=w-aw*2,cw=iw/seats;
+  for(let i=0;i<seats;i++){const x=-iw/2+cw*(i+.5);B(g,M.fab,cw-.012,.13,d-.26,x,.385,.09,.05);B(g,M.fab,cw-.03,h-.38,.2,x,.36+(h-.38)/2,-d/2+.22,.07,-.16)}
+  B(g,M.fab,w,h-.24,.2,0,.24+(h-.24)/2,-d/2+.1,.05);
+  [-1,1].forEach(a=>B(g,M.fab,aw,.36,d,a*(w/2-aw/2),.44,0,.06));
+  if(M.inlay)B(g,M.brass,w,.012,.012,0,.12,d/2)},
+ banquette(g,M,S){const kind=S.label.startsWith('Corner')?1:S.label.startsWith('Curved')?2:0;
+  const seg=(w,x,z,ry)=>{const s=new THREE.Group();s.position.set(x,0,z);s.rotation.y=ry;g.add(s);const d=.66,h=1.05;
+    B(s,M.wood,w,.15,d-.04,0,.075,0,.01);B(s,M.fab,w,.11,d-.16,0,.205,.06,.03);
+    const n=Math.max(2,Math.round(w/.18));for(let i=0;i<n;i++)B(s,M.fab,w/n-.01,h-.32,.11,-w/2+(i+.5)*w/n,.27+(h-.32)/2,-d/2+.1,.045,-.06);
+    B(s,M.wood,w,.04,.16,0,h,-d/2+.08,.01);if(M.inlay)B(s,M.brass,w,.012,.012,0,.15,d/2-.02)};
+  if(kind===0)seg(1,0,0,0);
+  else if(kind===1){seg(.9,.12,.12,0);seg(.9,-.21,-.21+.66,Math.PI/2)}
+  else{const R=1.5,n=6,arc=1/R;for(let i=0;i<n;i++){const a=-arc/2+(i+.5)*arc/n;seg(R*arc/n+.02,Math.sin(a)*R,R-Math.cos(a)*R,-a)}}},
+ ottoman(g,M,S){const w=(S.n[0]||60)/100;legs4(g,M.wood,w-.04,w-.04,.08,.05,.03,true);B(g,M.fab,w,.34,w,0,.25,0,.07);Cy(g,M.fab,.018,.018,.01,0,.42,0,10);if(M.inlay)B(g,M.brass,w,.012,.012,0,.09,w/2)},
+ roundtable(g,M,S){const D=(S.n[0]||120)/100,h=.75;Cy(g,M.wood,D/2,D/2-.005,.04,0,h-.02,0,64);if(M.inlay)Tor(g,M.brass,D/2-.06,.006,0,h,0);
+  Cy(g,M.wood,.05,.07,h-.1,0,(h-.1)/2+.04,0);Cy(g,M.wood2,.26,.29,.045,0,.022,0,48);Cy(g,M.wood,.14,.17,.04,0,h-.06,0)},
+ table(g,M,S){const w=(S.n[0]||160)/100,d=(S.n[1]||90)/100,h=.75;B(g,M.wood,w,.045,d,0,h-.022,0,.012);B(g,M.wood2,w-.16,.08,d-.16,0,h-.085,0);legs4(g,M.wood,w-.06,d-.06,h-.045,.06,.07,false);
+  if(M.inlay){B(g,M.brass,w-.1,.004,.012,0,h+.001,d/2-.05);B(g,M.brass,w-.1,.004,.012,0,h+.001,-d/2+.05)}},
+ bartable(g,M,S){const h=1.05;if(S.label.includes('round')){const D=(S.n[0]||70)/100;Cy(g,M.wood,D/2,D/2,.04,0,h-.02,0,56);Cy(g,M.hw,.035,.045,h-.06,0,(h-.06)/2+.02,0);Cy(g,M.hw,.24,.26,.03,0,.015,0,48);if(M.inlay)Tor(g,M.brass,D/2,.008,0,h-.02,0)}
+  else{const w=(S.n[0]||120)/100,d=(S.n[1]||60)/100;B(g,M.wood,w,.04,d,0,h-.02,0,.01);[-1,1].forEach(a=>{B(g,M.hw,.05,h-.06,.05,a*(w/2-.15),(h-.06)/2+.02,0);B(g,M.hw,.06,.03,d-.08,a*(w/2-.15),.015,0)});B(g,M.hw,w-.3,.03,.03,0,.3,0)}},
+ lowtable(g,M,S){const D=(S.n[0]||90)/100,h=.42;Cy(g,M.wood,D/2,D/2,.05,0,h-.025,0,64);Cy(g,M.weave||M.wood2,D/2-.06,D/2-.06,.03,0,.12,0,48);
+  [0,1,2,3].forEach(i=>{const a=i*Math.PI/2+Math.PI/4,r=D/2-.08;Rod(g,M.wood,V3(Math.cos(a)*(r+.01),0,Math.sin(a)*(r+.01)),V3(Math.cos(a)*r,h-.05,Math.sin(a)*r),.018,.024)});if(M.inlay)Tor(g,M.brass,D/2,.007,0,h-.025,0)},
+ sidetable(g,M,S){const D=(S.n[0]||45)/100,h=.56;Cy(g,M.wood,D/2,D/2,.035,0,h-.018,0,48);[0,1,2].forEach(i=>{const a=i*Math.PI*2/3;Rod(g,M.wood,V3(Math.cos(a)*D*.48,0,Math.sin(a)*D*.48),V3(Math.cos(a)*D*.25,h-.035,Math.sin(a)*D*.25),.012,.02)});Cy(g,M.hw,D*.3,D*.3,.012,0,.24,0,32);if(M.inlay)Tor(g,M.brass,D/2,.006,0,h-.018,0)},
+ console(g,M,S){const w=(S.n[0]||140)/100,d=.4,h=.8;B(g,M.wood,w,.04,d,0,h-.02,0,.008);B(g,M.wood2,w-.08,.13,d-.04,0,h-.105,0);
+  [-1,1].forEach(a=>{B(g,M.wood,(w-.12)/2-.01,.1,.012,a*(w-.12)/4,h-.105,d/2-.015,.004);B(g,M.hw,.08,.012,.018,a*(w-.12)/4,h-.105,d/2+.004,.004)});
+  legs4(g,M.wood,w-.02,d-.02,h-.04,.03,.045,false);B(g,M.weave||M.wood,w-.1,.03,d-.08,0,.14,0);if(M.inlay)B(g,M.brass,w,.006,.012,0,h-.04,d/2)},
+ cabinet(g,M,S){const w=(S.n[0]||180)/100,d=.48,h=.82,lh=.14;legs4(g,M.wood,w-.04,d-.04,lh,.05,.05,true);B(g,M.wood,w,h-lh,d,0,lh+(h-lh)/2,0,.012);
+  const n=w>2?4:3,dw=(w-.06)/n;for(let i=0;i<n;i++){const x=-w/2+.03+dw*(i+.5);B(g,M.weave||M.wood2,dw-.014,h-lh-.07,.016,x,lh+(h-lh)/2,d/2+.003,.004);B(g,M.hw,.012,.1,.022,x+(i<n/2?dw/2-.05:-dw/2+.05),lh+(h-lh)/2,d/2+.018,.005);if(M.inlay)B(g,M.brass,dw-.06,.006,.004,x,lh+(h-lh)*.82,d/2+.012)}},
+ bedside(g,M,S){const w=(S.n[0]||50)/100,d=.42,h=.56,lh=.12;legs4(g,M.wood,w-.03,d-.03,lh,.04,.035,true);B(g,M.wood,w,h-lh,d,0,lh+(h-lh)/2,0,.01);
+  [0,1].forEach(i=>{const y=lh+.03+(h-lh-.06)*(i+.5)/2;B(g,M.weave||M.wood2,w-.04,(h-lh-.08)/2,.014,0,y,d/2+.003,.004);B(g,M.hw,.1,.014,.02,0,y,d/2+.016,.006)});if(M.inlay)B(g,M.brass,w,.006,.012,0,h-.002,d/2)},
+ bed(g,M,S){const w=S.label.startsWith('King')?1.93:1.63,L=2.13;B(g,M.wood,w,.1,L,0,.05,0,.01);B(g,M.fab,w,.24,L-.04,0,.22,.02,.04);B(g,M.white,w-.06,.24,L-.16,0,.45,.06,.08);
+  const n=7;for(let i=0;i<n;i++)B(g,M.fab,(w+.1)/n-.01,1.18,.12,-(w+.1)/2+(i+.5)*(w+.1)/n,.6,-L/2-.02,.05);
+  B(g,M.wood,w+.12,.05,.14,0,1.2,-L/2-.02,.01);
+  [-1,1].forEach(a=>B(g,M.white,w/2-.12,.13,.36,a*w/4,.64,-L/2+.3,.06,-.35));
+  B(g,M.fab,w+.02,.06,.55,0,.59,L/2-.42,.025)},
+ mirror(g,M,S,p,mode){const H=(S.n[0]||80)/100*1.25,W=(S.n[0]||80)/100*.82,y=mode==='plan'?1.45:H/2+.04;
+  const fr=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.05,72),M.wood);fr.rotation.x=Math.PI/2;fr.scale.set(W,1,H);fr.position.set(0,y,0);g.add(fr);
+  const gl=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.052,72),M.glass);gl.rotation.x=Math.PI/2;gl.scale.set(W-.1,1,H-.1);gl.position.set(0,y,.004);g.add(gl);
+  if(M.inlay){const t=Tor(g,M.brass,.5,.012,0,y,.03,0);t.scale.set(W-.05,H-.05,1)}
+  if(mode!=='plan')g.rotation.x=-.06},
+ pendant(g,M,S,p,mode){const D=(S.n[0]||40)/100,top=mode==='plan'?2.7:D*.62+.55,yb=top-.55-D*.62*0+(mode==='plan'?-.15:0);const y0=mode==='plan'?2.0:.06;
+  const sh=Lathe(g,M.hw,[[.012,D*.62],[D*.18,D*.6],[D*.38,D*.48],[D*.48,D*.22],[D*.5,0],[D*.485,0]],0,y0,0,64);sh.material=M.hw.clone();sh.material.side=THREE.DoubleSide;
+  const inn=Lathe(g,M.white,[[D*.47,0.005],[D*.46,D*.2],[D*.36,D*.45],[.012,D*.58]],0,y0,0,64);inn.material.side=THREE.DoubleSide;
+  const b=new THREE.Mesh(new THREE.SphereGeometry(D*.09,20,14),M.glow);b.position.set(0,y0+D*.12,0);b.castShadow=false;g.add(b);
+  Cy(g,M.hw,.004,.004,top-(y0+D*.62),0,(top+y0+D*.62)/2,0,8);Cy(g,M.hw,.05,.05,.03,0,top-.015,0,24)},
+ floorlamp(g,M){Cy(g,M.hw,.16,.17,.03,0,.015,0,48);Cy(g,M.wood,.014,.014,1.3,0,.68,0,12);Cy(g,M.hw,.025,.025,.06,0,1.3,0,16);
+  const s=Cy(g,M.linen,.17,.23,.3,0,1.43,0,48);s.material.side=THREE.DoubleSide;const b=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),M.glow);b.position.y=1.38;b.castShadow=false;g.add(b)},
+ daybed(g,M,S){const w=S.label.startsWith('Double')?1.6:1.1,L=2.05,H=2.1;B(g,M.wood,w,.28,L,0,.14,0,.015);B(g,M.fab,w-.08,.16,L-.08,0,.36,0,.05);
+  [-1,1].forEach(a=>[-1,1].forEach(b=>B(g,M.wood,.07,H,.07,a*(w/2-.035),H/2,b*(L/2-.035),.008)));
+  [-1,1].forEach(b=>B(g,M.wood,w,.07,.07,0,H-.035,b*(L/2-.035),.008));[-1,1].forEach(a=>B(g,M.wood,.07,.07,L,a*(w/2-.035),H-.035,0,.008));
+  [-1,1].forEach(a=>[-1,1].forEach(b=>{const c=new THREE.Mesh(new THREE.PlaneGeometry(.34,H-.12,1,1),M.sheer);c.position.set(a*(w/2-.02),(H-.12)/2+.04,b*(L/2-.2));c.rotation.y=Math.PI/2;g.add(c)}));
+  B(g,M.fab,w-.2,.32,.16,0,.6,-L/2+.16,.07,-.25);if(w>1.2){B(g,M.fab,.45,.3,.14,-w/4,.6,-L/2+.32,.06,-.25);B(g,M.fab,.45,.3,.14,w/4,.6,-L/2+.32,.06,-.25)}},
+ bowl(g,M,S,p){const D=(S.n[0]||(p.sig?40:50))/100,planter=p.c==='PB',h=planter?D*.8:D*.42;
+  const pts=planter?[[0,0],[D*.24,0],[D*.26,.03],[D*.3,.06],[D*.47,h*.55],[D*.5,h*.95],[D*.5,h],[D*.46,h],[D*.44,h*.6],[0,h*.6]]:[[0,0],[D*.18,0],[D*.2,.03],[D*.36,h*.4],[D*.48,h*.9],[D*.5,h],[D*.47,h],[D*.34,h*.5],[0,h*.25]];
+  Lathe(g,M.wood,pts,0,0,0,56);if(M.inlay)Tor(g,M.brass,D*.5,.008,0,h,0);
+  if(planter){Cy(g,M.soil,D*.44,D*.44,.02,0,h*.85,0,32);const R=rnd(3);for(let i=0;i<9;i++){const a=R()*7,r=R()*D*.25,s=D*(.12+R()*.12);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(s,0),i%2?M.plant:M.plant2);m.position.set(Math.cos(a)*r,h*.85+s*.8+R()*D*.25,Math.sin(a)*r);g.add(m)}
+    const t=new THREE.Mesh(new THREE.ConeGeometry(D*.18,D*.9,7),M.plant);t.position.set(0,h+D*.4,0);g.add(t)}},
+ fish(g,M){const s=new THREE.Shape();s.moveTo(-.3,0);s.quadraticCurveTo(-.08,.3,.14,.06);s.lineTo(.3,.18);s.lineTo(.25,0);s.lineTo(.3,-.18);s.lineTo(.14,-.06);s.quadraticCurveTo(-.08,-.3,-.3,0);
+  const f=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:4,curveSegments:24}),M.wood);f.position.set(0,.55,-.025);g.add(f);
+  const fin=new THREE.Shape();fin.moveTo(-.1,.12);fin.lineTo(0,.42);fin.lineTo(.08,.1);const f2=new THREE.Mesh(new THREE.ExtrudeGeometry(fin,{depth:.02,bevelEnabled:false}),M.wood2);f2.position.set(0,.55,-.01);g.add(f2);const f3=f2.clone();f3.scale.y=-1;g.add(f3);
+  const e=new THREE.Mesh(new THREE.SphereGeometry(.018,12,10),M.hw);e.position.set(-.2,.6,.045);g.add(e);
+  B(g,M.wood2,.3,.06,.18,0,.03,0,.01);Cy(g,M.hw,.01,.01,.36,0,.24,0,10)},
+ box(g,M){B(g,M.wood,.6,.6,.6,0,.3,0,.02)}
+};
+
+function build(p,o,mode){o=o||{};const M=mats(p,o),S=sizeOf(p,o),g=new THREE.Group();(BUILD[p.shape]||BUILD.box)(g,M,S,p,mode);
+  if(!S.n.length&&S.mult!==1)g.scale.setScalar(1+(S.mult-1)*.6);
+  g.traverse(m=>{if(m.isMesh&&m.material!==M.glow){m.castShadow=true;m.receiveShadow=true}});g.userData.sku=p.sku;return g}
+const okey=(sku,o)=>sku+'|'+[o.size||0,o.finish||0,o.fabric||0,o.colour||0].join('.');
+const TPL=new Map();
+function template(p,o,mode){const k=okey(p.sku,o||{})+mode;if(!TPL.has(k)){const g=build(p,o,mode);const b=new THREE.Box3().setFromObject(g);g.userData.box=b;TPL.set(k,g)}return TPL.get(k)}
+function dims(p,o){const b=template(p,o||{},'product').userData.box,s=b.getSize(V3());return{w:Math.round(s.x*100),d:Math.round(s.z*100),h:Math.round(s.y*100)}}
+
+/* ---------- stage: renderer, camera, lights, lifecycle ---------- */
+const LIVE=new Set();
+class Stage{
+  constructor(el,o={}){
+    this.el=el;el.classList.add('v3d-on');this.o=o;
+    const r=this.r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!o.shot,powerPreference:'high-performance'});
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1,o.dpr||2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+    r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+    r.domElement.className='v3d-c';el.appendChild(r.domElement);
+    const sc=this.scene=new THREE.Scene();
+    const pm=new THREE.PMREMGenerator(r);this.envT=pm.fromScene(new RoomEnvironment(r),.04).texture;sc.environment=this.envT;pm.dispose();
+    this.cam=new THREE.PerspectiveCamera(o.fov||32,1,.02,200);
+    const c=this.ctl=new OrbitControls(this.cam,r.domElement);c.enableDamping=true;c.dampingFactor=.08;c.maxPolarAngle=o.maxPolar||1.48;c.screenSpacePanning=true;
+    sc.add(new THREE.HemisphereLight(0xfff4e6,0x7a6450,.55));
+    const sun=this.sun=new THREE.DirectionalLight(0xfff1df,1.7);sun.position.set(3,7,5);sun.castShadow=true;sun.shadow.mapSize.set(o.shadow||1024,o.shadow||1024);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sc.add(sun);sc.add(sun.target);
+    this.vis=true;this.io=new IntersectionObserver(e=>{this.vis=e[0].isIntersecting});this.io.observe(el);
+    this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(el);this.resize();
+    r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();this.lost=true;el.classList.add('v3d-lost')});
+    r.setAnimationLoop(()=>{if(!this.vis||this.lost||document.hidden)return;c.update();this.tick&&this.tick();r.render(sc,this.cam)});
+    LIVE.add(this);
+  }
+  resize(){const w=Math.max(10,this.el.clientWidth),h=Math.max(10,this.el.clientHeight);this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
+  shadowFit(box){const s=box.getSize(V3()),c=box.getCenter(V3()),R=Math.max(s.x,s.z,s.y)*.8+.6,cam=this.sun.shadow.camera;cam.left=-R;cam.right=R;cam.top=R;cam.bottom=-R;cam.near=.1;cam.far=40;cam.updateProjectionMatrix();this.sun.target.position.copy(c);this.sun.position.copy(c).add(V3(R*.6,R*1.8+3,R*.9))}
+  frame(box,dir=V3(1,.62,1.5),pad=1.15){const s=box.getSize(V3()),c=box.getCenter(V3()),rad=Math.max(.25,s.length()/2),fov=this.cam.fov*Math.PI/180,fit=rad/Math.sin(Math.min(fov,fov*this.cam.aspect)/2)*pad;this.ctl.target.copy(c);this.cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(fit));this.ctl.minDistance=rad*.6;this.ctl.maxDistance=fit*3.2;this.cam.near=Math.max(.01,fit/100);this.cam.far=fit*20;this.cam.updateProjectionMatrix();this.ctl.update()}
+  shot(){this.r.render(this.scene,this.cam);return this.r.domElement.toDataURL('image/png')}
+  dispose(){if(this.dead)return;this.dead=true;LIVE.delete(this);this.r.setAnimationLoop(null);this.io.disconnect();this.ro.disconnect();this.ctl.dispose();this.envT.dispose();this.scene.traverse(m=>{if(m.isMesh&&m.userData.own){m.geometry.dispose()}});this.r.dispose();try{this.r.forceContextLoss()}catch(e){}this.r.domElement.remove();this.el.classList.remove('v3d-on')}
+}
+function gc(){LIVE.forEach(s=>{if(!document.body.contains(s.el))s.dispose()})}
+function glb(obj,name){return new Promise((res,rej)=>{new GLTFExporter().parse(obj,b=>{const u=URL.createObjectURL(new Blob([b],{type:'model/gltf-binary'}));const a=document.createElement('a');a.href=u;a.download=name+'.glb';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);res()},rej,{binary:true})})}
+function label(text,sz){const c=document.createElement('canvas');c.width=256;c.height=80;const g=c.getContext('2d');g.fillStyle='rgba(255,253,249,.94)';g.beginPath();g.roundRect(4,8,248,64,30);g.fill();g.strokeStyle='#b8894a';g.lineWidth=3;g.stroke();g.fillStyle='#4a2616';g.font='600 36px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText(text,128,42);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(sz,sz*80/256,1);s.renderOrder=9;return s}
+function dimLines(box){const g=new THREE.Group(),m=new THREE.LineBasicMaterial({color:'#6b3a22',depthTest:false,transparent:true,opacity:.85});const mn=box.min,mx=box.max,s=box.getSize(V3()),o=.07,sz=Math.max(.16,Math.max(s.x,s.y,s.z)*.2);
+  const seg=(a,b)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),m);l.renderOrder=8;g.add(l)};
+  const run=(a,b,tick,txt,at)=>{seg(a,b);seg(a.clone().sub(tick),a.clone().add(tick));seg(b.clone().sub(tick),b.clone().add(tick));const L=label(txt,sz);L.position.copy(at);g.add(L)};
+  run(V3(mn.x,.004,mx.z+o),V3(mx.x,.004,mx.z+o),V3(0,0,.03),'W '+Math.round(s.x*100)+' cm',V3((mn.x+mx.x)/2,.02,mx.z+o+sz*.25));
+  run(V3(mx.x+o,.004,mn.z),V3(mx.x+o,.004,mx.z),V3(.03,0,0),'D '+Math.round(s.z*100)+' cm',V3(mx.x+o+sz*.55,.02,(mn.z+mx.z)/2));
+  run(V3(mx.x+o,0,mn.z),V3(mx.x+o,mx.y,mn.z),V3(.03,0,0),'H '+Math.round(s.y*100)+' cm',V3(mx.x+o+sz*.55,mx.y/2,mn.z));return g}
+
+/* ---------- product viewer ---------- */
+function viewer(el,opts={}){
+  const st=new Stage(el,{shot:true,shadow:1024});const sc=st.scene;
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.ShadowMaterial({opacity:.2}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.userData.own=1;sc.add(floor);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:'#efe3d0',roughness:1}));disc.rotation.x=-Math.PI/2;disc.position.y=-.002;disc.receiveShadow=true;disc.userData.own=1;sc.add(disc);
+  let model=null,dl=null,showDims=!!opts.dims,cur=null,lastKey='';
+  st.ctl.autoRotate=opts.auto!==false;st.ctl.autoRotateSpeed=1.1;st.ctl.addEventListener('start',()=>{if(st.ctl.autoRotate){st.ctl.autoRotate=false;api.onauto&&api.onauto(false)}});
+  const api={
+    set(p,o){cur={p,o:Object.assign({},o)};if(model)sc.remove(model);model=build(p,o,'product');model.traverse(m=>{if(m.isMesh)m.userData.own=1});sc.add(model);
+      const b=new THREE.Box3().setFromObject(model),s=b.getSize(V3());const k=p.sku+(o.size||0);disc.scale.setScalar(Math.max(s.x,s.z)*.8+.2);st.shadowFit(b);
+      if(k!==lastKey){st.frame(b);lastKey=k}if(dl){sc.remove(dl);dl=null}if(showDims){dl=dimLines(b);sc.add(dl)}return{w:Math.round(s.x*100),d:Math.round(s.z*100),h:Math.round(s.y*100)}},
+    dims(on){showDims=on;if(cur)api.set(cur.p,cur.o)},
+    auto(on){st.ctl.autoRotate=on},
+    reset(){lastKey='';if(cur)api.set(cur.p,cur.o)},
+    shot:()=>st.shot(),
+    glb:name=>glb(model,name),
+    dispose:()=>st.dispose()};
+  return api;
+}
+
+/* ---------- venue planner ---------- */
+const PRESETS={};
+function planner(el,plan,cb={}){
+  const ro=!!cb.readonly,st=new Stage(el,{shadow:window.innerWidth<820?1024:2048,maxPolar:1.45,fov:40,dpr:window.innerWidth<820?1.5:2});const sc=st.scene,cam=st.cam,ctl=st.ctl;
+  let room=new THREE.Group();sc.add(room);const items=new Map();let sel=null,selHelp=null,view='3d',W=plan.w,D=plan.d;
+  const plaster=new THREE.MeshStandardMaterial({color:'#efe6d8',roughness:1}),trim=new THREE.MeshStandardMaterial({color:'#d9cbb5',roughness:.8});
+  function buildRoom(){sc.remove(room);room.traverse(m=>{if(m.isMesh)m.geometry.dispose()});room=new THREE.Group();sc.add(room);W=plan.w;D=plan.d;
+    const t=plankTex().clone();t.needsUpdate=true;t.repeat.set(W/3,D/3);const fl=new THREE.Mesh(new THREE.BoxGeometry(W,.04,D),new THREE.MeshStandardMaterial({map:t,roughness:.62}));fl.position.y=-.02;fl.receiveShadow=true;room.add(fl);
+    const back=new THREE.Mesh(new THREE.BoxGeometry(W+.24,2.8,.12),plaster);back.position.set(0,1.4,-D/2-.06);back.receiveShadow=true;room.add(back);
+    const left=new THREE.Mesh(new THREE.BoxGeometry(.12,2.8,D),plaster);left.position.set(-W/2-.06,1.4,0);left.receiveShadow=true;room.add(left);
+    const sk1=new THREE.Mesh(new THREE.BoxGeometry(W,.1,.02),trim);sk1.position.set(0,.05,-D/2+.01);room.add(sk1);const sk2=new THREE.Mesh(new THREE.BoxGeometry(.02,.1,D),trim);sk2.position.set(-W/2+.01,.05,0);room.add(sk2);
+    const grid=new THREE.GridHelper(Math.max(W,D),Math.round(Math.max(W,D)),0x8a6a4a,0x8a6a4a);grid.material.transparent=true;grid.material.opacity=.13;grid.position.y=.002;grid.scale.set(W/Math.max(W,D),1,D/Math.max(W,D));room.add(grid);
+    const b=new THREE.Box3(V3(-W/2,0,-D/2),V3(W/2,2.8,D/2));st.shadowFit(b);setView(view,true)}
+  function ext(obj,r){const b=obj.userData.box,s=b.getSize(V3()),c=Math.abs(Math.cos(r)),n=Math.abs(Math.sin(r));return{x:(c*s.x+n*s.z)/2,z:(n*s.x+c*s.z)/2}}
+  function clamp(it,obj){const e=ext(obj,it.r||0);it.x=Math.max(-W/2+e.x,Math.min(W/2-e.x,it.x));it.z=Math.max(-D/2+e.z,Math.min(D/2-e.z,it.z))}
+  function sync(p){plan=p;if(p.w!==W||p.d!==D)buildRoom();const seen=new Set();
+    p.items.forEach(it=>{const pr=PBY[it.sku];if(!pr)return;seen.add(it.id);const k=okey(it.sku,it.opts||{});let o=items.get(it.id);
+      if(!o||o.userData.key!==k){if(o)sc.remove(o);const tp=template(pr,it.opts||{},'plan');o=tp.clone();o.userData={key:k,itemId:it.id,box:tp.userData.box};items.set(it.id,o);sc.add(o)}
+      clamp(it,o);o.position.set(it.x,0,it.z);o.rotation.y=it.r||0});
+    [...items.keys()].forEach(id=>{if(!seen.has(id)){sc.remove(items.get(id));items.delete(id)}});
+    if(sel&&!items.has(sel))select(null,true);else if(sel)hl()}
+  function hl(){if(selHelp){sc.remove(selHelp);selHelp=null}if(!sel)return;const o=items.get(sel);if(!o)return;selHelp=new THREE.BoxHelper(o,0xd9a54a);selHelp.material.depthTest=false;selHelp.renderOrder=7;sc.add(selHelp)}
+  function select(id,quiet){sel=id;hl();if(!quiet&&cb.onselect)cb.onselect(id)}
+  function setView(v,instant){view=v;const M=Math.max(W,D),k=Math.max(1,1.3/Math.max(.3,cam.aspect));ctl.enableRotate=v!=='top';
+    if(v==='top'){cam.position.set(0,(M*1.55+2)*k,.001);ctl.target.set(0,0,0)}
+    else if(v==='eye'){cam.position.set(W*.32,1.6,D/2-.3);ctl.target.set(-W*.1,1.0,-D*.25)}
+    else{ctl.target.set(0,0,D*.05);cam.position.set(W*.48,M*.58+1,D*.78+1).sub(ctl.target).multiplyScalar(k).add(ctl.target)}
+    ctl.minDistance=.4;ctl.maxDistance=M*4;cam.near=.05;cam.far=M*12;cam.updateProjectionMatrix();ctl.update()}
+  /* pointer: tap selects, drag moves on the floor */
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),floorPl=new THREE.Plane(V3(0,1,0),0),hit=V3();let drag=null;
+  const toNdc=e=>{const r=st.r.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam)};
+  const pick=()=>{const hits=ray.intersectObjects([...items.values()],true);for(const h of hits){let o=h.object;while(o&&!o.userData.itemId)o=o.parent;if(o)return o}return null};
+  const cv=st.r.domElement;
+  if(!ro){
+    cv.addEventListener('pointerdown',e=>{if(e.button>0)return;toNdc(e);const o=pick();if(!o){drag={none:true,x:e.clientX,y:e.clientY};return}ctl.enabled=false;ray.ray.intersectPlane(floorPl,hit);drag={o,id:o.userData.itemId,off:o.position.clone().sub(hit),x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId);select(drag.id)},{capture:true});
+    cv.addEventListener('pointermove',e=>{if(!drag||drag.none)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;if(!drag.moved){drag.moved=true;cb.onbegin&&cb.onbegin()}toNdc(e);if(!ray.ray.intersectPlane(floorPl,hit))return;const it=plan.items.find(i=>i.id===drag.id);if(!it)return;it.x=Math.round((hit.x+drag.off.x)*20)/20;it.z=Math.round((hit.z+drag.off.z)*20)/20;clamp(it,drag.o);drag.o.position.set(it.x,0,it.z);selHelp&&selHelp.update()});
+    const up=e=>{if(!drag)return;if(drag.none){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)select(null)}else if(drag.moved&&cb.onmove)cb.onmove(drag.id);ctl.enabled=true;drag=null};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  }
+  buildRoom();sync(plan);
+  return{sync,select:id=>select(id,true),view:setView,shot:()=>st.shot(),glb:name=>{const g=new THREE.Group();items.forEach(o=>g.add(o.clone()));return glb(g,name)},dispose:()=>st.dispose(),get sel(){return sel}};
+}
+
+/* ---------- container load plan ---------- */
+const CL=12.03,CW=2.35,CH=2.69;
+function carton(p,o){const b=template(p,o||{},'product').userData.box,s=b.getSize(V3()).addScalar(.05);const target=p.cbm*((p.sizes[(o||{}).size||0]||p.sizes[0])[1]);const k=Math.cbrt(target/(s.x*s.y*s.z));let x=s.x*k,y=s.y*k,z=s.z*k;
+  if(y>CH-.05){const f=(CH-.05)/y;y*=f;x/=Math.sqrt(f);z/=Math.sqrt(f)}if(x<z)[x,z]=[z,x];if(z>CW){[x,z]=[z,x]}return{l:Math.min(x,CL),w:Math.min(z,CW),h:y,cbm:target}}
+function pack(lines){const boxes=[];lines.forEach((ln,li)=>{const p=PBY[ln.sku];if(!p&&!ln.box)return;const c=ln.box||carton(p,ln.opts);for(let i=0;i<ln.qty;i++)boxes.push({l:c.l,w:c.w,h:c.h,cbm:c.cbm,li})});
+  boxes.sort((a,b)=>b.h*b.l*b.w-a.h*a.l*a.w);
+  const ctns=[];let cur=null,wx,wl,rz,rw,sy;const open=()=>{cur={boxes:[],cbm:0};ctns.push(cur);wx=0;wl=0;rz=0;rw=0;sy=0};open();
+  boxes.forEach(b=>{for(let guard=0;guard<6;guard++){
+      if(sy+b.h>CH+1e-6){rz+=rw;rw=0;sy=0}
+      if(rz+b.w>CW+1e-6){wx+=wl;wl=0;rz=0;rw=0;sy=0}
+      if(wx+b.l>CL+1e-6){if(cur.boxes.length===0){break}open();continue}
+      cur.boxes.push({x:wx+b.l/2,y:sy+b.h/2,z:rz+b.w/2-CW/2,l:b.l,w:b.w,h:b.h,li:b.li});cur.cbm+=b.cbm;sy+=b.h;wl=Math.max(wl,b.l);rw=Math.max(rw,b.w);break}});
+  return ctns.filter(c=>c.boxes.length)}
+const PAL=['#e7c08a','#a9c7de','#c9dfb0','#e9b1a0','#cbb7e0','#f0dc8e','#b5d9d1','#e3c4d9','#d6c9a8'];
+function container(el,lines,cb={}){
+  const st=new Stage(el,{shadow:2048,fov:34});const sc=st.scene;const ctns=pack(lines);let idx=0,mesh=null,t0=0;
+  const shell=new THREE.Group();sc.add(shell);
+  const steel=new THREE.MeshStandardMaterial({color:'#8c4a2f',roughness:.6,metalness:.35});
+  const flr=new THREE.Mesh(new THREE.BoxGeometry(CL,.06,CW),new THREE.MeshStandardMaterial({map:(()=>{const t=plankTex().clone();t.needsUpdate=true;t.repeat.set(4,1);return t})(),roughness:.8}));flr.position.set(CL/2,-.03,0);flr.receiveShadow=true;shell.add(flr);
+  const glassy=new THREE.MeshStandardMaterial({color:'#9d5a3a',transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false});
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(CL,CH),glassy);back.position.set(CL/2,CH/2,-CW/2);shell.add(back);
+  const front=back.clone();front.position.z=CW/2;shell.add(front);const end=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),glassy);end.rotation.y=Math.PI/2;end.position.set(0,CH/2,0);shell.add(end);
+  const ribs=new THREE.Group();for(let x=0;x<=CL+.01;x+=CL/12){[-1,1].forEach(a=>{const r=new THREE.Mesh(new THREE.BoxGeometry(.04,CH,.03),steel);r.position.set(x,CH/2,a*CW/2);ribs.add(r)})}shell.add(ribs);
+  [[CL/2,CH,-CW/2,CL,.06,.06],[CL/2,CH,CW/2,CL,.06,.06],[CL/2,0,-CW/2,CL,.08,.08],[CL/2,0,CW/2,CL,.08,.08],[0,CH,0,.06,.06,CW],[CL,CH,0,.06,.06,CW],[CL,CH/2,-CW/2,.08,CH,.08],[CL,CH/2,CW/2,.08,CH,.08],[0,CH/2,-CW/2,.08,CH,.08],[0,CH/2,CW/2,.08,CH,.08]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],a[5]),steel);m.position.set(a[0],a[1],a[2]);m.castShadow=true;shell.add(m)});
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.ShadowMaterial({opacity:.18}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;sc.add(ground);
+  const cmat=new THREE.MeshStandardMaterial({map:cartonTex(),roughness:.9});const unit=new THREE.BoxGeometry(1,1,1);
+  const bx=new THREE.Box3(V3(0,0,-CW/2),V3(CL,CH,CW/2));st.shadowFit(bx);st.frame(bx,V3(.5,.62,1),.62);
+  const mtx=new THREE.Matrix4(),q=new THREE.Quaternion(),col=new THREE.Color();
+  function show(i){idx=Math.max(0,Math.min(ctns.length-1,i));if(mesh){sc.remove(mesh);mesh.dispose()}const c=ctns[idx];if(!c)return;
+    mesh=new THREE.InstancedMesh(unit,cmat,c.boxes.length);mesh.castShadow=true;mesh.receiveShadow=true;
+    c.boxes.forEach((b,j)=>{col.set(PAL[b.li%PAL.length]);mesh.setColorAt(j,col)});mesh.instanceColor.needsUpdate=true;sc.add(mesh);t0=performance.now();place(0)}
+  function place(now){const c=ctns[idx];let done=true;c.boxes.forEach((b,j)=>{const t=Math.max(0,Math.min(1,(now-j*Math.min(25,1400/c.boxes.length))/380));if(t<1)done=false;const e=1-Math.pow(1-t,3);mtx.compose(V3(b.x,b.y+(1-e)*1.6,b.z),q,V3(b.l-.012,b.h-.012,b.w-.012).multiplyScalar(t>0?1:0.0001));mesh.setMatrixAt(j,mtx)});mesh.instanceMatrix.needsUpdate=true;return done}
+  let anim=true;st.tick=()=>{if(anim&&mesh){anim=!place(performance.now()-t0)}};
+  show(0);
+  return{count:ctns.length,info:ctns.map(c=>({cartons:c.boxes.length,cbm:c.cbm})),show:i=>{anim=true;show(i)},dispose:()=>st.dispose()};
+}
+
+window.F3D={ok:hasGL,viewer,planner,container,dims,carton,gc,okey,packInfo:lines=>{const c=pack(lines);return{count:c.length,info:c.map(x=>({cartons:x.boxes.length,cbm:x.cbm}))}}};
+window.dispatchEvent(new Event('f3d'));
+
 </script>
 </body>
 </html>
