@@ -91,6 +91,10 @@ textarea{min-height:84px;resize:vertical}
 .pc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(74,38,22,.1)}
 .pc .art{background:linear-gradient(180deg,#fbf6ee,#f1e7d8);aspect-ratio:1.15;display:grid;place-items:center;position:relative}
 .pc .art svg{width:78%;height:78%}
+.pc .art .tag,.pc .art .tag3{z-index:2}
+.pc .art img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
+.pv .pimg{position:absolute;left:10px;top:44px;width:120px;height:120px;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:3;padding:4px}
+@media (max-width:820px){.pv .pimg{width:84px;height:84px}}
 .pc .b{padding:10px 12px 12px}
 .pc .nm{font-weight:600;font-size:14px;line-height:1.25}
 .pc .sku{font-size:11.5px;color:var(--muted);margin-top:3px;font-family:ui-monospace,Consolas,monospace}
@@ -228,7 +232,7 @@ body.solo main{max-width:900px;padding-top:28px}
 .rp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rp a{background:#f8f3ea;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;color:inherit;text-decoration:none;font-size:13px}.rp a b{font-size:14.5px}.rp a em{font-style:normal;font-family:var(--serif);font-size:20px;color:var(--wood);margin-top:2px}
 @media (max-width:1250px){.bkinds{grid-template-columns:repeat(4,1fr)}.bkinds button span{display:none}}
 @media (max-width:980px){.bgrid{grid-template-columns:1fr}.bleft{position:static}.bkpi,.rp{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:820px){.bkinds{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}.bkinds button{flex:none;padding:8px 14px}.bkinds button b{white-space:nowrap}.bstage{height:340px}.rgrid{grid-template-columns:1fr}}
+@media (max-width:820px){.bkinds{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 0 4px}.bkinds button{flex:none;padding:8px 14px}.bkinds button b{white-space:nowrap}.bstage{height:340px}.rgrid{grid-template-columns:1fr}}
 /* brand and demo */
 .brand .blogo{max-width:170px;max-height:60px;object-fit:contain;background:#fff;border-radius:8px;padding:5px 8px;margin-bottom:8px;display:block}
 .doch .blogo{max-width:180px;max-height:56px;object-fit:contain;background:#fff;border-radius:8px;padding:5px 8px;margin-bottom:6px;display:block}
@@ -336,7 +340,8 @@ body.phone .fg{grid-template-columns:1fr}
 <div id="ov"></div>
 
 <script>
-/* Creazione Quote Studio: sample quoting app. All data is sample data kept in this browser. */
+/* Quote Studio: sample quoting app. All data is sample data kept in this browser. */
+const TENANT=window.TENANT_ID||'';
 const DAY=864e5;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -399,10 +404,12 @@ const tierFor=q=>{let t=TIERS[0];TIERS.forEach(x=>{if(q>=x[0])t=x});return t};
 const fabricsFor=p=>p.out?OUT_FABRICS:FABRICS;
 const colsFor=p=>p.uph?FAB_COLOURS:HW_COLOURS;
 
+const TD={colls:[],real:{},logo:'',img:''};
+const collPre=c=>(c.pre||c[0].slice(0,3)).toUpperCase();
 const P=[];const PBY={};
 COLLECTIONS.forEach((c,ci)=>TYPES.forEach((t,ti)=>{
   const base=Math.round(t.base*c[2]*(0.94+((ci*7+ti*13)%13)/100)/5)*5;
-  P.push(Object.assign({},t,{sku:`${c[0].slice(0,3).toUpperCase()}-${t.c}${String(ci+1).padStart(2,'0')}`,name:`${c[0]} ${t.name}`,coll:c[0],mat:c[1],base}));
+  P.push(Object.assign({},t,{sku:`${collPre(c)}-${t.c}${String(ci+1).padStart(2,'0')}`,name:`${c[0]} ${t.name}`,coll:c[0],mat:c[1],base}));
 }));
 SIGNATURE.forEach(s=>P.unshift({sku:s[0],name:s[1],cat:s[2],shape:s[3],base:s[4],uph:s[5],fab:s[6],cbm:s[7],coll:'Signature',mat:'Kiln dried Philippine mahogany',sig:1,sizes:[['Standard',1],['Oversized',1.2]]}));
 P.forEach(p=>PBY[p.sku]=p);
@@ -455,7 +462,7 @@ function art(shape,wood,fab){
 function artFor(p,o){o=o||{};const w=(FINISHES[o.finish||0]||FINISHES[0])[2];const c=(colsFor(p)[o.colour||0]||colsFor(p)[0])[2];return art(p.shape,w,p.uph?c:(p.shape==='pendant'||p.shape==='floorlamp'?c:w))}
 
 /* ---------- state ---------- */
-const S_KEY='fcq-demo-v6';
+const S_KEY='fcq-demo-v6';const BRAND_KEY='fcq-brand';
 const STAGES=['Draft','Waiting on factory','Sent','Viewed','Changes requested','Approved','Ordered','Lost'];
 const OPEN=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
 const EDITABLE=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
@@ -553,7 +560,7 @@ function sheet(title,body){$('#ov').innerHTML=`<div class="overlay" onclick="if(
 function closeSheet(){$('#ov').innerHTML='';document.body.style.overflow='';PV=null;gc3d()}
 function link(hash){return location.origin+location.pathname+hash}
 function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Link copied')).catch(()=>{const i=document.createElement('textarea');i.value=txt;document.body.appendChild(i);i.select();try{document.execCommand('copy');toast('Link copied')}catch(e){toast('Copy the link from the box')}i.remove()})}
-function thumbFor(l){if(l.kind==='std'){const p=PBY[l.sku];return artFor(p,l.opts)}const r=getR(l.reqId);if(r&&r.photo)return`<img src="${r.photo}" alt="">`;const t=TYPES.find(t=>t.name===(r&&r.type));return art(t?t.shape:'chair','#8a6a4a','#cdb892')}
+function thumbFor(l){if(l.kind==='std'){const p=PBY[l.sku];if(!p)return art('chair');return p.img?`<img src="${p.img}" alt="" style="background:#fff;object-fit:contain">`:artFor(p,l.opts)}const r=getR(l.reqId);if(r&&r.photo)return`<img src="${r.photo}" alt="">`;const t=TYPES.find(t=>t.name===(r&&r.type));return art(t?t.shape:'chair','#8a6a4a','#cdb892')}
 function lineTitle(l){if(l.kind==='std'){const p=PBY[l.sku];return{t:p.name,s:p.sku+' · '+optText(p,l.opts)}}const r=getR(l.reqId);return{t:'Custom: '+(r?r.title:'piece'),s:r?(r.no+' · '+[r.dims,r.material,r.finish,r.fabric].filter(Boolean).join(' · ')):''}}
 function badges(){const n=S.reqs.filter(r=>r.status==='Waiting on factory').length;const o=S.quotes.filter(q=>OPEN.includes(q.status)).length;$('#nr').textContent=n||'';$('#nr2').textContent=n||'';$('#nq').textContent=o||'';['#nr','#nr2','#nq'].forEach(s=>$(s).style.display=$(s).textContent?'':'none')}
 
@@ -634,7 +641,7 @@ function drawGrid(){
   const q=CF.q.trim().toLowerCase();
   const list=P.filter(p=>(!CF.cat||p.cat===CF.cat)&&(!CF.coll||p.coll===CF.coll)&&(!q||(p.name+' '+p.sku+' '+p.coll+' '+p.mat).toLowerCase().includes(q)));
   $('#ccount').textContent=list.length+' of '+P.length+' SKUs';
-  $('#grid').innerHTML=list.slice(0,CF.shown).map(p=>`<div class="pc" onclick="openProduct('${p.sku}')" onkeydown="if(event.key==='Enter')openProduct('${p.sku}')" role="button" tabindex="0"><div class="art">${p.sig?'<span class="tag">Signature</span>':''}<span class="tag3">3D</span>${artFor(p,{})}</div><div class="b"><div class="nm">${esc(p.name)}</div><div class="sku">${p.sku}</div><div class="pr small muted">${esc(p.mat)}</div><div class="pr">from <b>${money(calc(p,{},1).unit)}</b></div></div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No pieces match. Try another search, or request a custom piece from a quote.</div>';
+  $('#grid').innerHTML=list.slice(0,CF.shown).map(p=>`<div class="pc" onclick="openProduct('${p.sku}')" onkeydown="if(event.key==='Enter')openProduct('${p.sku}')" role="button" tabindex="0"><div class="art">${p.sig?'<span class="tag">Signature</span>':''}<span class="tag3">3D</span>${artFor(p,{})}${p.img?`<img class="ph" src="${p.img}" loading="lazy" alt="" onerror="this.remove()">`:''}</div><div class="b"><div class="nm">${esc(p.name)}</div><div class="sku">${p.sku}</div><div class="pr small muted">${esc(p.mat)}</div><div class="pr">from <b>${money(calc(p,{},1).unit)}</b></div></div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No pieces match. Try another search, or request a custom piece from a quote.</div>';
   $('#more').style.display=list.length>CF.shown?'':'none';
 }
 
@@ -646,7 +653,7 @@ function openProduct(sku,lineId){
   ED={sku,o,qty,lineId,qid:q?q.id:(S.active&&getQ(S.active)&&EDITABLE.includes(getQ(S.active).status)?S.active:'')};
   const sel=(k,arr,lbl)=>`<div><label class="f" for="o_${k}">${lbl}</label><select id="o_${k}" onchange="ED.o.${k}=+this.value;drawP()">${arr.map((a,i)=>`<option value="${i}" ${o[k]==i?'selected':''}>${esc(a[0])}${a[1]&&k!=='size'?(k==='fabric'?(a[1]>0?' (+'+money(a[1])+'/m)':' ('+money(a[1])+'/m)'):' (+'+Math.round(a[1]*100)+'%)'):''}${k==='size'&&a[1]!==1?' (x'+a[1]+')':''}</option>`).join('')}</select></div>`;
   const qsel=EDITABLE.length?S.quotes.filter(x=>EDITABLE.includes(x.status)):[];
-  sheet(esc(p.name),`<div class="pgrid"><div><div class="v3d pv" id="pa"><div class="fallback" id="pafb"></div><div class="vhint">Drag to turn, pinch to zoom</div><div class="vdim" id="pdim"></div><div class="vbar"><button class="on" onclick="PV&&PV.auto(this.classList.toggle('on'))">Turn</button><button onclick="PV&&PV.dims(this.classList.toggle('on'))">Sizes</button><button onclick="PV&&PV.reset()">Reset</button><button onclick="pvShot()">Picture</button><button onclick="pvGlb()">3D file</button></div></div><p class="small muted" style="margin:10px 2px 0">${p.sku} · ${esc(p.mat)} · ${esc(p.cat)}${p.sig?'<br>'+(BR.preset==='creazione'?'Piece from the Creazione trade catalogue. ':'Signature piece. ')+'Price is a sample.':''}</p></div>
+  sheet(esc(p.name),`<div class="pgrid"><div><div class="v3d pv" id="pa"><div class="fallback" id="pafb"></div>${p.img?`<img class="pimg" src="${p.img}" alt="Catalogue photo" onerror="this.remove()">`:''}<div class="vhint">Drag to turn, pinch to zoom</div><div class="vdim" id="pdim"></div><div class="vbar"><button class="on" onclick="PV&&PV.auto(this.classList.toggle('on'))">Turn</button><button onclick="PV&&PV.dims(this.classList.toggle('on'))">Sizes</button><button onclick="PV&&PV.reset()">Reset</button><button onclick="pvShot()">Picture</button><button onclick="pvGlb()">3D file</button></div></div><p class="small muted" style="margin:10px 2px 0">${p.sku} · ${esc(p.mat)} · ${esc(p.cat)}${p.sig?'<br>'+(BR.preset==='creazione'?'Piece from the Creazione trade catalogue. ':'Signature piece. ')+'Price is a sample.':''}</p></div>
   <div><div class="fg">${sel('size',p.sizes,'Size')}${sel('finish',FINISHES,'Timber finish')}${p.uph?sel('fabric',fabricsFor(p),'Fabric'):''}${sel('colour',colsFor(p),p.uph?'Fabric colour':'Hardware colour')}
    <div><label class="f" for="o_qty">Quantity</label><input id="o_qty" type="number" min="1" inputmode="numeric" value="${qty}" oninput="ED.qty=Math.max(1,+this.value||1);drawP()"></div>
    ${lineId?'':`<div><label class="f" for="o_q">Add to quote</label><select id="o_q" onchange="ED.qid=this.value"><option value="">New quote</option>${qsel.map(x=>`<option value="${x.id}" ${ED.qid===x.id?'selected':''}>${esc(x.no)} · ${esc(x.venue||'New venue')}</option>`).join('')}</select></div>`}
@@ -947,7 +954,7 @@ const PLAN_KINDS=[['restaurant','Restaurant, about 60 covers','Round tables for 
 function seatsOf(p,o){const s=(p.sizes[(o||{}).size||0]||p.sizes[0])[0];switch(p.shape){case'chair':case'armchair':case'stool':case'lounge':return 1;case'sofa':return +((s.match(/\d+/)||[2])[0]);case'banquette':return 2;case'daybed':return 2;default:return 0}}
 function styleOpts(p,o,size){o=o||{};return{size:Math.min(size||0,p.sizes.length-1),finish:o.finish||0,fabric:p.uph?Math.min(o.fabric||0,fabricsFor(p).length-1):0,colour:p.uph?Math.min(o.colour||0,FAB_COLOURS.length-1):0}}
 const ikey=i=>i.sku+'|'+[i.opts.size||0,i.opts.finish||0,i.opts.fabric||0,i.opts.colour||0].join('.');
-function skuIn(coll,code){const ci=Math.max(0,COLLECTIONS.findIndex(c=>c[0]===coll));const c=COLLECTIONS[ci];return`${c[0].slice(0,3).toUpperCase()}-${code}${String(ci+1).padStart(2,'0')}`}
+function skuIn(coll,code){const ci=Math.max(0,COLLECTIONS.findIndex(c=>c[0]===coll||c.old===coll));const c=COLLECTIONS[ci];return`${collPre(c)}-${code}${String(ci+1).padStart(2,'0')}`}
 function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
   let w=12,d=9;const PI=Math.PI;
   if(kind==='restaurant'){w=14;d=10;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=-w/2+3.1+i*2.7,z=-d/2+3.6+j*2.3;add('RT',x,z);[0,1,2,3].forEach(k=>{const a=k*PI/2;add('DC',x+Math.sin(a)*.74,z+Math.cos(a)*.74,a+PI)});add('PL',x,z)}
@@ -1079,8 +1086,8 @@ const BRAND_PRESETS={
   creazione:{preset:'creazione',name:'Filipino Creazione de Mano',l1:'Filipino Creazione',l2:'de Mano',tag:'Handcrafted furniture for hospitality venues',colour:'#4a2616',footer:'Factory and showroom, Mabalacat, Pampanga, Philippines',logo:null}};
 const SIG_NAMES={creazione:['Zakaree Accent Chair','Palm Lounge Chair','Mamoth Lounge Chair','Josef Chair','Feleti Bowl','Angel Fish'],other:['Arc Accent Chair','Palm Lounge Chair','Grand Lounge Chair','Classic Side Chair','Carved Bowl','Fish Sculpture']};
 let BR=loadBrand();
-function loadBrand(){try{const b=JSON.parse(localStorage.getItem('fcq-brand'));if(b&&b.name&&/^#[0-9a-f]{6}$/i.test(b.colour))return b}catch(e){}return Object.assign({},BRAND_PRESETS.neutral)}
-function saveBrand(){try{localStorage.setItem('fcq-brand',JSON.stringify(BR))}catch(e){toast('That logo is too big to save. Try a smaller file.')}applyBrand()}
+function loadBrand(){try{const b=JSON.parse(localStorage.getItem(BRAND_KEY));if(b&&b.name&&/^#[0-9a-f]{6}$/i.test(b.colour))return b}catch(e){}return Object.assign({},BRAND_PRESETS.neutral)}
+function saveBrand(){try{localStorage.setItem(BRAND_KEY,JSON.stringify(BR))}catch(e){toast('That logo is too big to save. Try a smaller file.')}applyBrand()}
 function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255}
 function darkOf(h){let c=h,i=0;while(lum(c)>.3&&i<30){c=shade(c,-10);i++}return c}
 function applyBrand(){const d=darkOf(BR.colour),r=document.documentElement.style;r.setProperty('--wood',d);r.setProperty('--wood2',shade(d,16));r.setProperty('--wood3',shade(d,-28));
@@ -1090,14 +1097,14 @@ function applyBrand(){const d=darkOf(BR.colour),r=document.documentElement.style
   const names=BR.preset==='creazione'?SIG_NAMES.creazione:SIG_NAMES.other;SIGNATURE.forEach((sg,i)=>{const p=PBY[sg[0]];if(p)p.name=names[i]})}
 function brandHead(){return`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}`}
 function brandSheet(){sheet('Brand the app',`<p class="small muted" style="margin-top:0">Show the app as the supplier's own. Saved in this browser and kept when you reset the demo.</p>
-  <div class="seg">${[['neutral','Neutral sample'],['creazione','Filipino Creazione'],['custom','Prospect brand']].map(b=>`<button class="${BR.preset===b[0]?'on':''}" onclick="brandPreset('${b[0]}')">${b[1]}</button>`).join('')}</div>
+  <div class="seg">${([['neutral','Neutral sample'],['creazione','Filipino Creazione'],['custom','Prospect brand']]).map(b=>`<button class="${BR.preset===b[0]?'on':''}" onclick="brandPreset('${b[0]}')">${b[1]}</button>`).join('')}</div>
   <div class="fg mt"><div style="grid-column:1/-1"><label class="f" for="b_n">Company name</label><input id="b_n" value="${esc(BR.name)}" oninput="brandEdit()"></div>
   <div style="grid-column:1/-1"><label class="f" for="b_t">Line under the name on quotes</label><input id="b_t" value="${esc(BR.tag)}" oninput="brandEdit()"></div>
   <div><label class="f" for="b_c">Brand colour</label><input id="b_c" type="color" value="${BR.colour}" oninput="brandEdit()" style="height:44px;padding:4px"></div>
   <div><label class="f">Logo</label><label class="btn" for="b_l" style="width:100%;cursor:pointer">${BR.logo?'Change logo':'Upload logo'}</label><input id="b_l" type="file" accept="image/*" style="display:none" onchange="brandLogo(this)">${BR.logo?`<button class="btn sm ghost mt1" onclick="BR.logo=null;saveBrand();brandSheet()">Remove logo</button>`:''}</div></div>
   <div class="doch mt" id="bprev" style="border-radius:12px"><div>${brandHead()}<div class="small" style="color:#e6e0d6;margin-top:8px">${esc(BR.tag)}</div></div><div class="meta"><b style="color:#fff">Quote preview</b></div></div>
   <div class="row mt" style="justify-content:flex-end"><button class="btn pri" onclick="closeSheet();route()">Done</button></div>`)}
-function brandPreset(k){if(k==='custom'){BR=Object.assign({},BR,{preset:'custom',l1:BR.name,l2:''})}else BR=Object.assign({},BRAND_PRESETS[k],{logo:BR.preset===k?BR.logo:null});saveBrand();brandSheet()}
+function brandPreset(k){if(k==='custom'){BR=Object.assign({},BR,{preset:'custom',l1:BR.name,l2:''})}else BR=Object.assign({},BRAND_PRESETS[k],{logo:BR.preset===k&&BR.logo?BR.logo:(BRAND_PRESETS[k].logo||null)});saveBrand();brandSheet()}
 function brandEdit(){const n=$('#b_n').value.trim()||'Your company';BR=Object.assign({},BR,{preset:'custom',name:n,l1:n,l2:'',tag:$('#b_t').value.trim(),colour:$('#b_c').value,footer:''});saveBrand();const pv=$('#bprev');if(pv)pv.firstElementChild.innerHTML=`${brandHead()}<div class="small" style="color:#e6e0d6;margin-top:8px">${esc(BR.tag)}</div>`;document.querySelectorAll('#ov .seg button').forEach((b,i)=>b.classList.toggle('on',i===2))}
 function brandLogo(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>8e6){toast('Pick a logo under 8 MB');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/im.width,140/im.height);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);BR=Object.assign({},BR,{logo:c.toDataURL('image/png')});if(BR.preset!=='custom')BR.preset='custom';saveBrand();brandSheet()};im.onerror=()=>toast('That file is not a picture we can read');im.src=rd.result};rd.readAsDataURL(f)}
 
@@ -1118,7 +1125,7 @@ function showcase(s,mkReq){
     cust:{title:'Full height upholstered wall panel behind the bed',type:'Hotel Bed Frame',dims:'2400 x 1300 mm, wall mounted',material:'Plywood panel, upholstered',finish:'',fabric:'Grade A velvet, Charcoal',qty:120,needBy:'April',notes:'Reading lights both sides, cable channel at the back.',factory:FACTORIES[0]},reply:{unitUsd:265,moq:50,lead:40,cbm:.35,notes:'Light fittings priced in. Packed two per carton.'}},
    {k:'Restaurant',v:['Laneway Kitchen','Melbourne VIC','Tom Riley'],st:'Waiting on factory',ago:2,rep:0,del:1800,disc:0,lines:[['DC','Taal',96,{finish:1,fabric:1,colour:2}],['RT','Taal',24,{size:1,finish:1}],['BN','Taal',18,{finish:2,fabric:2,colour:2}],['PL','Taal',24,{size:1,colour:0}]],
     cust:{title:'Curved booth for six, fluted back',type:'Booth Seating',dims:'Radius 1600, H 1150, seat depth 560 mm',material:'Mahogany frame, plywood seat base',finish:'Espresso plinth',fabric:'Grade C leather, Terracotta',qty:6,needBy:'Late March',notes:'Commercial foam, fire rated fabric, removable seat pads for cleaning.',factory:FACTORIES[0]},reply:null}];
-  proj.forEach(pr=>{const t=Date.now()-pr.ago*DAY;const q=newQuoteObj(s,pr.v,t);q.rep=REPS[pr.rep];q.delivery=pr.del;q.disc=pr.disc;q.project=pr.k;
+  proj.forEach(pr=>{if(!pr.lines.length)return;const t=Date.now()-pr.ago*DAY;const q=newQuoteObj(s,pr.v,t);q.rep=REPS[pr.rep];q.delivery=pr.del;q.disc=pr.disc;q.project=pr.k;
     pr.lines.forEach(([code,coll,qty,o])=>{const p=PBY[skuIn(coll,code)];if(p)q.lines.push({id:uid(),kind:'std',sku:p.sku,qty,opts:Object.assign({size:0,finish:0,fabric:0,colour:0},o)})});
     s.quotes.unshift(q);const rq=mkReq(q,pr.cust,pr.ago-.1,pr.reply,pr.reply?'Added to quote':'Waiting on factory');
     if(pr.reply)q.lead=Math.max(q.lead,Math.ceil((pr.reply.lead+28)/7));stageQuote(s,q,pr.st,t,pr.reply?3:.8)})}
@@ -1126,6 +1133,7 @@ function showcase(s,mkReq){
 /* ---------- guided demo ---------- */
 const DM={on:false,step:0,qid:null,rid:null,busy:false};
 const STORY_V=['The Grand Pavilion','Sydney NSW','Sophie Laurent'];
+const STORY_T={email:'sophie@grandpavilion.com.au',proj:'Restaurant',pieces:'booths',title:'Curved booth for four, fluted back',type:'Booth Seating',material:'Mahogany frame, plywood seat base, commercial foam',finish:'Walnut stain plinth',fabric:'Grade B boucle, Olive to match the chairs'};
 const STEPS=[
  {t:'A venue asks for 120 chairs and 4 custom booths',b:'The Grand Pavilion is fitting out a new dining room. Watch the enquiry become a signed sales order in about seven clicks.',l:'One system, enquiry to order.',go:'Start'},
  {t:'Pick the piece, pick the options',b:'Banquet chair in woven boucle, Olive, walnut stain. The 3D model and the price follow every option you change. One pricing rule covers every fabric, finish and colour.',l:'No price list row for every colour.',go:'Add 120 to a quote'},
@@ -1153,9 +1161,9 @@ async function demoNext(){if(DM.busy)return;DM.busy=true;const btn=document.quer
 const CHAIR=()=>skuIn('Vigan','BQ');
 const STEP_GO=[
  async()=>{location.hash='#catalogue';await wait(120);openProduct(CHAIR());ED.qty=120;ED.o={size:0,finish:1,fabric:1,colour:1};ED.qid='';['finish','fabric','colour'].forEach(k=>{const e=$('#o_'+k);if(e)e.value=ED.o[k]});$('#o_qty').value=120;const oq=$('#o_q');if(oq)oq.value='';drawP();demoCard(1);await wait(300);flash('#pp')},
- async()=>{if(!ED||ED.sku!==CHAIR()){STEP_GO[0]();return}const p=PBY[CHAIR()];const q=newQuoteObj(S,STORY_V,Date.now());q.rep=REPS[0];q.email='sophie@grandpavilion.com.au';q.delivery=1450;q.project='Restaurant';S.quotes.unshift(q);
-   q.lines.push({id:uid(),kind:'std',sku:p.sku,qty:120,opts:Object.assign({},ED.o)});log(q,'Enquiry from '+q.contact+': 120 chairs and 4 custom booths');log(q,'Added 120 x '+p.name);S.active=q.id;DM.qid=q.id;save();closeSheet();location.hash='#quote/'+q.id;await wait(250);demoCard(2);flash('#qlines .qline:last-child',1);fitView('#qlines .qline:last-child','#qtot');await wait(500);flash('#qtot',1)},
- async()=>{const q=getQ(DM.qid);const n=++S.seq.r;const r={id:uid(),no:'FR-'+String(n).padStart(4,'0'),quoteId:q.id,title:'Curved booth for four, fluted back',type:'Booth Seating',dims:'Radius 1400, H 1150, seat depth 560 mm',material:'Mahogany frame, plywood seat base, commercial foam',finish:'Walnut stain plinth',fabric:'Grade B boucle, Olive to match the chairs',qty:4,needBy:'End of March',notes:'Fire rated fabric and foam. Removable seat pads. Matches the chairs on this quote.',photo:null,factory:FACTORIES[0],status:'Waiting on factory',sentAt:Date.now(),reply:null,sellUnit:null};
+ async()=>{if(!ED||ED.sku!==CHAIR()){STEP_GO[0]();return}const p=PBY[CHAIR()];const q=newQuoteObj(S,STORY_V,Date.now());q.rep=REPS[0];q.email=STORY_T.email;q.delivery=1450;q.project=STORY_T.proj;S.quotes.unshift(q);
+   q.lines.push({id:uid(),kind:'std',sku:p.sku,qty:120,opts:Object.assign({},ED.o)});log(q,'Enquiry from '+q.contact+': 120 chairs and 4 custom '+STORY_T.pieces);log(q,'Added 120 x '+p.name);S.active=q.id;DM.qid=q.id;save();closeSheet();location.hash='#quote/'+q.id;await wait(250);demoCard(2);flash('#qlines .qline:last-child',1);fitView('#qlines .qline:last-child','#qtot');await wait(500);flash('#qtot',1)},
+ async()=>{const q=getQ(DM.qid);const n=++S.seq.r;const r={id:uid(),no:'FR-'+String(n).padStart(4,'0'),quoteId:q.id,title:STORY_T.title,type:STORY_T.type,dims:'Radius 1400, H 1150, seat depth 560 mm',material:STORY_T.material,finish:STORY_T.finish,fabric:STORY_T.fabric,qty:4,needBy:'End of March',notes:'Fire rated fabric and foam. Removable seat pads. Matches the chairs on this quote.',photo:null,factory:FACTORIES[0],status:'Waiting on factory',sentAt:Date.now(),reply:null,sellUnit:null};
    S.reqs.push(r);q.lines.push({id:uid(),kind:'custom',reqId:r.id,qty:4});q.status='Waiting on factory';log(q,'Custom piece '+r.no+' sent to '+r.factory);DM.rid=r.id;save();location.hash='#factory/'+r.id;await wait(250);demoCard(3);
    await wait(500);await typeInto('#f_u','612.00');await typeInto('#f_m','4');await typeInto('#f_l','42');await typeInto('#f_c','1.45');await typeInto('#f_n','Price includes export crate. Fabric cuttings sent for sign off before upholstery.')},
  async()=>{const r=getR(DM.rid);if(!r.reply){if(!$('#f_u')||!$('#f_u').value){$('#f_u')&&($('#f_u').value='612.00',$('#f_m').value='4',$('#f_l').value='42',$('#f_c').value='1.45')}factorySubmit(r.id)}await wait(500);location.hash='#quote/'+DM.qid;await wait(250);demoCard(4);const rows=document.querySelectorAll('#qlines .qline');flash('#qlines .qline:last-child',1);fitView('#qlines .qline:last-child','#qtot');await wait(700);flash('#qtot',1)},
@@ -1163,7 +1171,7 @@ const STEP_GO=[
  async()=>{if(LRID===DM.rid&&$('#l_fx'))useLanded();const q=getQ(DM.qid);await wait(200);q.status='Sent';q.sentAt=Date.now();q.viewedAt=null;q.followups=mkFollowups(q.sentAt);log(q,'Sent to '+q.contact+' by email and SMS');save();location.hash='#approve/'+q.id;await wait(250);document.body.classList.add('phone');demoCard(6);const m=document.querySelector('main');
    await wait(400);const sig=$('#sig');if(!sig)return;sig.scrollIntoView({block:'center',behavior:'smooth'});await wait(700);if(!SIGPAD)SIGPAD=sigPad(sig);await typeInto('#a_r','Venue Manager');await new Promise(res=>SIGPAD.auto(res,($('#a_n')||{}).value));await wait(200);$('#a_ok').checked=true},
  async()=>{const q=getQ(DM.qid);if(['Sent','Viewed'].includes(q.status)){if(!SIGPAD||!SIGPAD.isDirty()){toast('Sign in the box first');return}if(!$('#a_ok').checked)$('#a_ok').checked=true;approve(q.id);await wait(900)}if(q.status==='Approved'){const n=++S.seq.o;q.orderNo='SO-'+String(n).padStart(4,'0');q.status='Ordered';q.orderedAt=Date.now();log(q,'Converted to sales order '+q.orderNo+', 50% deposit invoice raised');save()}
-   document.body.classList.remove('phone');location.hash='#dash';await wait(300);demoCard(7);flash('.kpis .kpi:nth-child(3)');await wait(300);const a=[...document.querySelectorAll('.list .it')].find(x=>x.textContent.includes('Grand Pavilion'));if(a){a.classList.add('flash');}},
+   document.body.classList.remove('phone');location.hash='#dash';await wait(300);demoCard(7);flash('.kpis .kpi:nth-child(3)');await wait(300);const a=[...document.querySelectorAll('.list .it')].find(x=>x.textContent.includes(STORY_V[0]));if(a){a.classList.add('flash');}},
  async()=>{demoStart()}];
 document.addEventListener('keydown',e=>{if(!DM.on||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();demoNext()}});
 applyBrand();
@@ -1375,11 +1383,12 @@ function ratesReset(){const old=S.rates;S.rates={};save();vRates();toast('Sample
 function drawRatePrev(){const el=$('#rprev');if(!el)return;const ex=[[0,60],[5,1],[9,10],[12,12]];el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">What your rates do to a price</h2><span class="tiny muted">Updates as you type</span></div><div class="rp mt1">${ex.map(([i,q])=>{const d=BPRESETS[i][1],c=bcost(d,q),L=landedCalc(Object.assign({},S.landed,{unitUsd:c.factory,qty:q,cbm:c.cbm}));return`<a href="javascript:void 0" onclick="BD=Object.assign(JSON.parse(JSON.stringify(BPRESETS[${i}][1])),{name:BPRESETS[${i}][0],qty:${q}});location.hash='#builder'"><b>${BPRESETS[i][0]}</b><span>${q} units</span><span>Factory ${usd(c.factory)}</span><em>Sell ${money(L.sell)}</em></a>`}).join('')}</div>`}
 function bOpenReq(rid){location.hash='#builder/r-'+rid}
 
+
 S=load();
 route();
 </script>
 <script type="module" id="f3d">
-/* Creazione Quote Studio 3D: furniture models, product viewer, venue planner, container load plan.
+/* Quote Studio 3D: furniture models, product viewer, venue planner, container load plan.
    Every model is drawn in code from the SKU options, so a finish, fabric, colour or size change shows at once. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';

@@ -34,6 +34,7 @@ const HASHES: Record<string, string> = {
   "regal-homes": "a7145e2c14ae0a85cd6c16dd64930a88696ee3bd1e8303a4180f086d92feaf67",
   vcta: "08adc4cdbc8b80f37bba31521980d9bce7b05b66f034580d1fc5aecb9031cda3",
   "creazione-de-mano": "6034a5f20d70013ca87429df5b1f5067dee8700bc2ee29c73b1291159fc506b6",
+  "mint-furniture": "86dd96eaa760bdb93cfb5b813c977a5cb3ed443e3aa1c94b7afeef148e1c7d17",
   demos: "8b38c0be8fa79c3e52e3a5fc40b029a4ea86aaa860a2409ea50e31e5738abcfe",
 };
 
