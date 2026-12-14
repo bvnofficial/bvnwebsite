@@ -504,7 +504,7 @@ function art(shape,wood,fab){
 function artFor(p,o){o=o||{};const w=(FINISHES[o.finish||0]||FINISHES[0])[2];const c=(colsFor(p)[o.colour||0]||colsFor(p)[0])[2];return art(p.shape,w,p.uph?c:(p.shape==='pendant'||p.shape==='floorlamp'?c:w))}
 
 /* ---------- state ---------- */
-const S_KEY=TENANT==='mint'?'mint-demo-v2':'fcq-demo-v6';const BRAND_KEY=TENANT==='mint'?'mint-brand':'fcq-brand';
+const S_KEY=TENANT==='mint'?'mint-demo-v3':'fcq-demo-v6';const BRAND_KEY=TENANT==='mint'?'mint-brand':'fcq-brand';
 const STAGES=['Draft','Waiting on factory','Sent','Viewed','Changes requested','Approved','Ordered','Lost'];
 const OPEN=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
 const EDITABLE=['Draft','Waiting on factory','Sent','Viewed','Changes requested'];
@@ -599,11 +599,12 @@ function landedCalc(i){
 /* ---------- quote package: options, areas, payments, PDF ---------- */
 const QP={pre:'Q-',pad:4,del:'Delivery and install',delNote:'Delivered, assembled and placed, with all packaging taken away.',foot:'',contact:'',full:0,
  pay:[['50% deposit on order',.5],['50% balance before dispatch',.5]],
- terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null};
+ terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null,hero:null};
 /* mq-start */
 if(TENANT==='mint'){Object.assign(QP,{pre:'MFQ2612',pad:3,del:'White Glove Delivery',foot:"Mint FFE Pty Ltd | Unit 7/69 O'Riordan St, Alexandria NSW 2015 | ABN 15126589964",contact:'hello@mintffe.com.au | (02) 9669 6775 | mintffe.com.au | Showroom: Unit 7, 69 O\'Riordan St, Alexandria NSW 2015',full:5000,
  pay:[['50% deposit on order',.5],['30% on shipment from suppliers',.3],['20% before delivery and install',.2]],
  terms:'Valid for 30 days. Lead times start once finishes are confirmed and run 12+ weeks unless stated. The deposit confirms the order and acceptance of these terms. Orders under $5,000, or with a lead time under 3 weeks, are paid in full at order. Card payments carry a merchant fee. Photos and finishes are a guide, so check physical samples.',
+ hero(code){const pref={DC:'Manubrio Chair',LC:'Jam Lounge Chair',CT:'Bloom Central Coffee Table'},alias={RT:'DT',ST:'CT'};const c=alias[code]||code;const ok=p=>p.c===c&&p.img;const named=P.find(p=>ok(p)&&p.name===pref[c]);if(named)return named.sku;const L=P.filter(ok);const good=L.find(p=>p.lk&&p.lk.k!=='other'&&(code!=='RT'||/round/i.test(p.name)))||L.find(p=>p.lk)||L[0];return good?good.sku:''},
  seedX(s){const pk=c=>P.filter(p=>p.c===c&&p.img);const lc=pk('LC'),ct=pk('CT'),dc=pk('DC'),rt=P.filter(p=>['RT','ST','DT'].includes(p.c)&&p.img);if(lc.length<3||dc.length<2)return;
   const t=Date.now()-3*DAY;const q=newQuoteObj(s,['Hillside Leagues Club','Penrith NSW','Sophie Grant'],t);q.rep=REPS[0];q.delivery=440;q.lead=14;
   const L=(p,qty,area,grp)=>{const l={id:uid(),kind:'std',sku:p.sku,qty,opts:{size:0,finish:0,fabric:0,colour:0},area};if(grp)l.grp=grp;q.lines.push(l)};
@@ -1079,7 +1080,7 @@ function seatsOf(p,o){const s=(p.sizes[(o||{}).size||0]||p.sizes[0])[0];switch(p
 function styleOpts(p,o,size){o=o||{};return{size:Math.min(size||0,p.sizes.length-1),finish:o.finish||0,fabric:p.uph?Math.min(o.fabric||0,fabricsFor(p).length-1):0,colour:p.uph?Math.min(o.colour||0,FAB_COLOURS.length-1):0}}
 const ikey=i=>i.sku+'|'+[i.opts.size||0,i.opts.finish||0,i.opts.fabric||0,i.opts.colour||0].join('.');
 function skuIn(coll,code){const ci=Math.max(0,COLLECTIONS.findIndex(c=>c[0]===coll||c.old===coll));const c=COLLECTIONS[ci];if(TENANT==='mint'){const k=c[0]+'|'+code;return MINT_KEY[k]||MINT_ANY[code]||MINT_ANY.DC}return`${collPre(c)}-${code}${String(ci+1).padStart(2,'0')}`}
-function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
+function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=QP.hero?QP.hero(code):skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
   let w=12,d=9;const PI=Math.PI;
   if(kind==='restaurant'){w=14;d=10;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=-w/2+3.1+i*2.7,z=-d/2+3.6+j*2.3;add('RT',x,z);[0,1,2,3].forEach(k=>{const a=k*PI/2;add('DC',x+Math.sin(a)*.74,z+Math.cos(a)*.74,a+PI)});add('PL',x,z)}
     for(let i=0;i<10;i++)add('BN',-w/2+1.6+i,-d/2+.34);for(let i=0;i<5;i++){const x=-w/2+2.1+i*2;add('RT',x,-d/2+1.2);add('DC',x,-d/2+1.92,PI)}

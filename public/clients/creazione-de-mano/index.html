@@ -585,7 +585,7 @@ function landedCalc(i){
 /* ---------- quote package: options, areas, payments, PDF ---------- */
 const QP={pre:'Q-',pad:4,del:'Delivery and install',delNote:'Delivered, assembled and placed, with all packaging taken away.',foot:'',contact:'',full:0,
  pay:[['50% deposit on order',.5],['50% balance before dispatch',.5]],
- terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null};
+ terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null,hero:null};
 
 function grpLines(q,g){return q.lines.filter(l=>l.grp===g)}
 function isOpt(q,l){return !!l.grp&&grpLines(q,l.grp).length>1}
@@ -1055,7 +1055,7 @@ function seatsOf(p,o){const s=(p.sizes[(o||{}).size||0]||p.sizes[0])[0];switch(p
 function styleOpts(p,o,size){o=o||{};return{size:Math.min(size||0,p.sizes.length-1),finish:o.finish||0,fabric:p.uph?Math.min(o.fabric||0,fabricsFor(p).length-1):0,colour:p.uph?Math.min(o.colour||0,FAB_COLOURS.length-1):0}}
 const ikey=i=>i.sku+'|'+[i.opts.size||0,i.opts.finish||0,i.opts.fabric||0,i.opts.colour||0].join('.');
 function skuIn(coll,code){const ci=Math.max(0,COLLECTIONS.findIndex(c=>c[0]===coll||c.old===coll));const c=COLLECTIONS[ci];return`${collPre(c)}-${code}${String(ci+1).padStart(2,'0')}`}
-function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
+function layout(kind,coll,o){const it=[];const add=(code,x,z,r=0,size=0)=>{const sku=QP.hero?QP.hero(code):skuIn(coll,code),p=PBY[sku];if(!p)return;it.push({id:uid(),sku,opts:styleOpts(p,o,size),x:Math.round(x*100)/100,z:Math.round(z*100)/100,r})};
   let w=12,d=9;const PI=Math.PI;
   if(kind==='restaurant'){w=14;d=10;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=-w/2+3.1+i*2.7,z=-d/2+3.6+j*2.3;add('RT',x,z);[0,1,2,3].forEach(k=>{const a=k*PI/2;add('DC',x+Math.sin(a)*.74,z+Math.cos(a)*.74,a+PI)});add('PL',x,z)}
     for(let i=0;i<10;i++)add('BN',-w/2+1.6+i,-d/2+.34);for(let i=0;i<5;i++){const x=-w/2+2.1+i*2;add('RT',x,-d/2+1.2);add('DC',x,-d/2+1.92,PI)}
