@@ -896,12 +896,15 @@ function submitReq(qid){
 }
 
 /* ---------- factory portal ---------- */
+function reqProduct(r){const t=TYPES.find(t=>t.name===r.type)||TYPES[0];return Object.assign({},t,{sku:'REQ-'+r.id,name:r.title,coll:'',mat:r.material||'',sizes:t.sizes||[]})}
+function reqOpts(r){const fi=(arr,txt)=>{txt=String(txt||'').toLowerCase();const i=(arr||[]).findIndex((x,ix)=>ix>0&&txt.includes(String(Array.isArray(x)?x[0]:(x&&x.name)||x).toLowerCase().split(' ')[0]));return i<0?1:i};
+  return{size:0,finish:fi(FINISHES,r.finish),fabric:/grade 2/i.test(r.fabric||'')?1:0,colour:fi(FAB_COLOURS,r.fabric)}}
 function vFactory(id){
   const r=getR(id);if(!r){$('#main').innerHTML='<div class="card empty">This request link is no longer active.</div>';return}
   const q=getQ(r.quoteId);
   $('#main').innerHTML=`<div class="doc"><div class="doch"><div>${brandHead()}<div class="l2">Price request 询价单</div></div><div class="meta">${esc(r.no)}<br>${fdate2(r.sentAt)}<br>To: ${esc(r.factory)}</div></div>
   <div class="docb"><div class="cols">
-   <div>${r.photo?`<img class="photo" src="${r.photo}" alt="Reference photo">`:`<div class="bigart" style="max-width:260px">${art((TYPES.find(t=>t.name===r.type)||{shape:'chair'}).shape,'#8a6a4a','#cdb892')}</div><p class="tiny muted">Reference drawing</p>`}</div>
+   <div>${r.photo?`<img class="photo" src="${r.photo}" alt="Reference photo">`:`<div class="v3d" id="fr3" style="height:320px;max-width:380px"><div class="fallback"><div class="bigart" style="max-width:260px">${art((TYPES.find(t=>t.name===r.type)||{shape:'chair'}).shape,'#8a6a4a','#cdb892')}</div></div><div class="vhint">Drag to turn 拖动旋转</div></div><p class="tiny muted">Reference model 参考模型, built from the size, finish and fabric above. The final shape follows the drawing.</p>`}</div>
    <div><h2>${esc(r.title)}</h2><div class="calc mt1"><table>
     <tr><td>Type 类型</td><td>${esc(r.type)}</td></tr><tr><td>Quantity 数量</td><td>${r.qty}</td></tr><tr><td>Size 尺寸</td><td>${esc(r.dims||'See notes')}</td></tr><tr><td>Material 材料</td><td>${esc(r.material||'See notes')}</td></tr><tr><td>Finish 表面处理</td><td>${esc(r.finish)}</td></tr>${r.fabric?`<tr><td>Fabric 面料</td><td>${esc(r.fabric)}</td></tr>`:''}<tr><td>Needed by 交货期</td><td>${esc(r.needBy||'Please advise')}</td></tr></table></div>
     ${r.notes?`<p class="small" style="background:#faf5ec;border-radius:10px;padding:10px 12px">${esc(r.notes)}</p>`:''}</div></div>
@@ -917,6 +920,7 @@ function vFactory(id){
   <div class="row mt" style="justify-content:space-between"><button class="btn ghost noprint" onclick="fillSample()">Fill sample reply</button><button class="btn pri" onclick="factorySubmit('${r.id}')">Send price 提交报价</button></div>`}
   </div></div>
   <div class="demo-back"><a href="#quote/${q?q.id:''}">Demo only: back to the rep's quote</a></div>`;
+  if(!r.photo)when3D(F=>{const el=$('#fr3');if(!el)return;try{RV=F.viewer(el);RV.set(reqProduct(r),reqOpts(r))}catch(e){console.error(e)}});
 }
 function fillSample(){$('#f_u').value=(180+Math.round(Math.random()*220))+'.00';$('#f_m').value=[6,10,12,20][Math.floor(Math.random()*4)];$('#f_l').value=[35,40,45,50][Math.floor(Math.random()*4)];$('#f_c').value=(.3+Math.random()*.5).toFixed(2);$('#f_n').value='Price includes export carton and corner protection. Pre production sample in 10 days.'}
 function factorySubmit(id){
