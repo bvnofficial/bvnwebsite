@@ -1555,7 +1555,112 @@ const BUILD={
  box(g,M){B(g,M.wood,.6,.6,.6,0,.3,0,.02)}
 };
 
-function build(p,o,mode){o=o||{};const M=mats(p,o),S=sizeOf(p,o),g=new THREE.Group();(BUILD[p.shape]||BUILD.box)(g,M,S,p,mode);
+/* photo matched models: a short description per product (frame, shell, back, colours) drives these builders */
+const METALF=new Set(['metal4','sled','cantilever','pedestal','star','cross','trumpet','frame','twin']);
+function lmat(kind,hex){const m=lmat0(kind,hex);m.side=THREE.DoubleSide;return m}
+function lmat0(kind,hex){hex=/^#[0-9a-f]{6}$/i.test(hex||'')?hex:'#8a8580';return mc('lk'+kind+hex,()=>{
+  if(kind==='wood')return new THREE.MeshStandardMaterial({map:woodTex(hex),roughness:.5});
+  if(kind==='metal'){const[r,g,b]=hexRGB(hex),l=(r+g+b)/3,sat=Math.max(r,g,b)-Math.min(r,g,b);const bright=l>150&&sat<40,brass=r>150&&g>110&&b<110&&r-b>50;
+    return new THREE.MeshStandardMaterial({color:hex,metalness:bright||brass?.9:.35,roughness:bright?.22:brass?.3:.5})}
+  if(kind==='fabric')return new THREE.MeshPhysicalMaterial({map:fabTex(hex,0),roughness:.9,sheen:.6,sheenRoughness:.5,sheenColor:new THREE.Color(hex).lerp(new THREE.Color('#ffffff'),.35)});
+  if(kind==='leather')return new THREE.MeshPhysicalMaterial({map:fabTex(hex,2),roughness:.45,clearcoat:.25,clearcoatRoughness:.5});
+  if(kind==='weave'){const t=weaveTex(hex);t.repeat.set(2,2);return new THREE.MeshStandardMaterial({map:t,roughness:.8,side:THREE.DoubleSide})}
+  if(kind==='cane'){const t=caneTex(hex);t.repeat.set(3,3);return new THREE.MeshStandardMaterial({map:t,transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.7})}
+  if(kind==='marble'){const[r,g,b]=hexRGB(hex);const dark=(r+g+b)/3<110;return new THREE.MeshPhysicalMaterial({map:marbleTex(hex,dark?'#d8d2c8':'#8e8a86'),roughness:.2,clearcoat:.6})}
+  if(kind==='glass')return new THREE.MeshPhysicalMaterial({color:hex,roughness:.05,transmission:.6,transparent:true,opacity:.55,metalness:0});
+  return new THREE.MeshStandardMaterial({color:hex,roughness:kind==='plastic'?.42:.6,side:THREE.DoubleSide})})}
+function lookMats(p,o){const L=p.lk;o=o||{};
+  const fi=o.finish|0,co=o.colour|0;
+  let fc=L.fc||'#2a2a2a';const woodF=L.f==='wood4'||(!METALF.has(L.f)&&L.f!=='plinth');
+  if(fi>0&&woodF)fc=FINISHES[fi][2];
+  const frame=lmat(woodF?'wood':'metal',fc);
+  let sc=L.sc||'#c9c2b6',bc=L.bc||sc;
+  if(co>0){const cols=p.uph?FAB_COLOURS:HW_COLOURS;const h=(cols[co]||cols[0])[2];if(L.up||/fabric|leather|plastic/.test(L.m||'')){sc=h;bc=h}}
+  const m=L.m||(L.up?'fabric':'plastic');
+  const kind=m==='leather'?'leather':(m==='fabric'||L.up)?'fabric':m==='wood'?'wood':(m==='rope'||m==='rattan')?'weave':m==='cane'?'cane':m==='metal'?'metal':m==='marble'||m==='stone'?'marble':m==='glass'?'glass':'plastic';
+  const seat=lmat(kind,sc),back=bc===sc?seat:lmat(kind,bc);
+  const tk=L.tm==='marble'||L.tm==='stone'?'marble':L.tm==='metal'?'metal':L.tm==='glass'?'glass':L.tm==='laminate'?'plastic':'wood';
+  let tc=L.tc||(tk==='wood'?'#b98a5a':'#e9e6e0');if(fi>0&&tk==='wood')tc=FINISHES[fi][2];
+  return{frame,seat,back,top:lmat(tk,tc),woodF,kind,soft:kind==='fabric'||kind==='leather'}}
+function arcRail(g,m,R,r,y,z,a0,a1){const t=new THREE.Mesh(new THREE.TorusGeometry(R,r,8,40,a1-a0),m);t.rotation.set(Math.PI/2,0,a0);t.position.set(0,y,z);own(t);g.add(t);return t}
+function slope(geo,h,arc,lo){if(lo>=1)return geo;const p=geo.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)>0){const a=Math.atan2(p.getX(i),p.getZ(i)),dev=Math.abs(Math.abs(a)-Math.PI)/(arc/2),f=lo+(1-lo)*Math.cos(Math.min(1,dev)*Math.PI/2);p.setY(i,-h/2+h*f)}}p.needsUpdate=true;geo.computeVertexNormals();return geo}
+function shellWall(g,m,R,h,y,z,arc,th,lo=1){const t0=Math.PI-arc/2;const geo=slope(new THREE.CylinderGeometry(R,R,h,40,1,true,t0,arc),h,arc,lo);const me=new THREE.Mesh(geo,m);me.position.set(0,y+h/2,z);own(me);g.add(me);
+  if(th>.012){const i=new THREE.Mesh(slope(new THREE.CylinderGeometry(R-th,R-th,h,40,1,true,t0,arc),h,arc,lo),m);i.position.copy(me.position);own(i);g.add(i);
+    if(lo>=1){const cap=new THREE.Mesh(new THREE.RingGeometry(R-th,R,40,1,t0-Math.PI/2,arc),m);cap.rotation.x=-Math.PI/2;cap.position.set(0,y+h,z);own(cap);g.add(cap)}}}
+function lbase(g,M,f,W,D,H,mt,round,stool){const m=M.frame,metal=!M.woodF,t=metal?.011:.019;
+  const leg=(x,z,sx,sz)=>Rod(g,m,V3(x+sx*(metal?.02:.03),0,z+sz*(metal?.02:.03)),V3(x,H,z),metal?t:t*.75,t,12);
+  if(f==='wood4'||f==='metal4'||!f){const ins=metal?.03:.035,x=W/2-ins,z=D/2-ins;
+    if(round){[[0,1],[1,0],[0,-1],[-1,0]].map(([a,b])=>[a*.7071-b*.7071,a*.7071+b*.7071]).forEach(([a,b])=>leg(a*W*.36,b*D*.36,a,b))}
+    else[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*x,b*z,a,b));
+    if(stool){const fy=H*.38;if(metal)own(Tor(g,m,W*.42,.008,0,fy,0));else{[[0,1],[0,-1]].forEach(([q,b])=>B(g,m,W*.72,.022,.022,0,fy,b*D*.37,.004))}}
+    return}
+  if(f==='sled'){[-1,1].forEach(a=>{const x=a*(W/2-.03);Rod(g,m,V3(x,.008,D/2-.02),V3(x,.008,-D/2+.02),.009,.009,10);Rod(g,m,V3(x,0,D/2-.02),V3(x,H,D/2-.05),.009,.009,10);Rod(g,m,V3(x,0,-D/2+.02),V3(x,H,-D/2+.06),.009,.009,10)});return}
+  if(f==='cantilever'){[-1,1].forEach(a=>{const x=a*(W/2-.03);Rod(g,m,V3(x,.008,D/2),V3(x,.008,-D/2+.04),.01,.01,10);const c=new THREE.CatmullRomCurve3([V3(x,.008,D/2),V3(x,H*.25,D/2+.04),V3(x,H*.8,D/2+.02),V3(x,H,D/2-.06)]);const tb=new THREE.Mesh(new THREE.TubeGeometry(c,16,.011,8,false),m);own(tb);g.add(tb)});return}
+  if(f==='plinth'){const me=round?own(Cy(g,M.seat,W/2,W/2,H,0,H/2,0,40)):B(g,M.seat,W,H,D,0,H/2,0,.02);return}
+  const col=stool?.028:.04;
+  if(f==='trumpet'){own(Lathe(g,m,[[0,0],[Math.min(W,D)*.42,0],[Math.min(W,D)*.42,.015],[col*1.2,H*.75],[col,H],[0,H]],0,0,0,40));return}
+  Cy(g,m,col,col,H,0,H/2,0,24);
+  const fr=Math.min(W,D)*(stool?.5:.45);
+  if(f==='pedestal'||f==='twin'){own(Cy(g,m,fr,fr*1.02,.018,0,.009,0,48));if(stool&&f==='pedestal')own(Tor(g,m,W*.4,.009,0,H*.38,0))}
+  else if(f==='star'){const n=stool?4:4;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.PI/4;Rod(g,m,V3(0,.05,0),V3(Math.cos(a)*fr,.012,Math.sin(a)*fr),.014,.012,10)}if(stool)own(Tor(g,m,W*.4,.009,0,H*.38,0))}
+  else if(f==='cross'){B(g,m,fr*2,.03,.06,0,.015,0,.006);B(g,m,.06,.03,fr*2,0,.015,0,.006)}
+  else if(f==='frame'){}}
+function lookSeat(g,M,L,W,D,SH,round,lounge){const soft=M.soft,th=soft?(lounge?.15:.07):.03;if(round){own(Cy(g,M.seat,W/2,W/2-.006,th,0,SH-th/2,0,40))}else B(g,M.seat,W,th,D,0,SH-th/2,0,soft?.034:.014);return th}
+const LOOK={
+ seatpiece(g,M,L0,p){let L=L0;const k=L.k,stool=k==='stool',lounge=k==='lounge';const arms=!!L.arms;
+  let H=(L.h||(stool?100:lounge?78:82))/100;let SH=stool?Math.max(.45,Math.min(.82,H-(L.back==='none'?0:.3))):lounge?.4:.46;if(stool&&L.back==='none')H=SH;
+  const W=(L.w?Math.max(stool?36:42,Math.min(L.w,lounge?95:62)):(lounge?76:stool?44:arms?56:47))/100,D=lounge?W*1.02:stool?W*.95:W*1.04,round=(stool&&L.seat!=='square')||(L.back==='hoop'&&L.seat==='round');
+  if(L.f==='plinth'&&!(lounge&&M.soft))L=Object.assign({},L,{f:M.woodF?'wood4':'metal4'});
+  lbase(g,M,L.f,W*(round?.9:1),D*(round?.9:1),SH-(M.soft?(lounge?.15:.07):.03)+.005,L.m,round,stool);
+  lookSeat(g,M,L,W,D,SH,round||L.back==='tub',lounge);
+  const bk=L.back||'panel',bh=Math.max(.08,H-SH),bz=-D/2+.03,R=W/2;
+  if(bk==='none')return;
+  if(bk==='low'){shellWall(g,M.back,R*.98,.16,SH,0,Math.PI*.9,M.soft?.05:.012);return}
+  if(bk==='shell'||bk==='tub'){const arc=bk==='tub'||arms?Math.PI*1.35:Math.PI*.95,hh=bk==='tub'?bh:bh;{const th=bk==='tub'?(M.soft?(lounge?.15:.07):.03):.03;shellWall(g,M.back,R,hh+th,SH-th,0,arc,M.soft?.06:.012,bk==='tub'||arms?.42:.82)}
+    if(bk==='tub'&&M.soft){}return}
+  const post=(x)=>{if(!M.woodF&&L.f!=='plinth')Rod(g,M.frame,V3(x,SH-.03,bz+.01),V3(x,H-.02,bz-.04),.01,.01,10);else B(g,M.frame,.03,bh+.02,.03,x,SH+bh/2-.02,bz-.01,.004,-.08)};
+  if(bk==='spindle'||bk==='hoop'){const top=H-.03,n=bk==='hoop'?0:Math.max(5,Math.round(W/.06));
+    const arc=arms?Math.PI*1.25:Math.PI*.9;if(bk!=='hoop')arcRail(g,M.frame,R*.95,.014,top,0,Math.PI*1.5-arc/2,Math.PI*1.5+arc/2);
+    if(bk==='hoop'){const r1=W*.4,r2=W*.28;[[r1,.014,0],[r2,.011,.006]].forEach(([r,t,dz])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,40,Math.PI),M.frame);m.scale.y=(bh-.03-(r===r2?.08:0))/r;m.position.set(0,SH-.02,bz+dz);m.rotation.x=-.1;own(m);g.add(m)});return}
+    for(let i=0;i<n;i++){const a=Math.PI*1.5-arc/2+arc*(i+.5)/n,x=Math.cos(a)*R*.95,z=Math.sin(a)*R*.95;Rod(g,M.frame,V3(x*.98,SH,z*.98),V3(x,top,z),.007,.007,8)}return}
+  if(bk==='slats'){post(-W/2+.03);post(W/2-.03);[0,1,2].forEach(i=>B(g,M.back,W-.05,.06,.018,0,SH+.1+(bh-.14)*i/2,bz-.02-i*.008,.006,-.08));return}
+  if(bk==='weave'){shellWall(g,M.back,R,bh,SH-.02,0,arms?Math.PI*1.3:Math.PI*.9,.02);arcRail(g,M.frame,R,.012,SH-.02+bh,0,Math.PI*1.5-(arms?Math.PI*.65:Math.PI*.45),Math.PI*1.5+(arms?Math.PI*.65:Math.PI*.45));return}
+  // panel and tall: posts plus a curved pad
+  if(M.soft){shellWall(g,M.back,R*1.02,bh+.03,SH-.03,0,arms?Math.PI*1.2:Math.PI*.8,.05,arms?.5:.9);if(arms&&!lounge)[-1,1].forEach(a=>{const x=a*(W/2-.02);B(g,M.frame,.03,.03,D-.08,x,SH+.21,-.02,.008);Rod(g,M.frame,V3(x,SH,D/2-.06),V3(x,SH+.21,D/2-.08),.009,.009,8)});return}
+  const ph=bk==='tall'?bh*.92:Math.min(bh*.6,.34),py=H-ph-.01;
+  if(!(M.soft&&L.f==='plinth')){post(-W/2+.03);post(W/2-.03)}
+  shellWall(g,M.back,R*1.15,ph,py,bz+R*1.1,Math.PI*.42,M.soft?.05:.016);
+  if(arms){[-1,1].forEach(a=>{const x=a*(W/2-.02);if(M.soft&&lounge)B(g,M.back,.1,.24,D-.06,a*(W/2-.05),SH+.06,0,.03);else{B(g,M.frame,.03,.03,D-.08,x,SH+.21,-.02,.008);Rod(g,M.frame,V3(x,SH,D/2-.06),V3(x,SH+.21,D/2-.08),.009,.009,8)}})}
+ },
+ sofa(g,M,L,p){const n=Math.max(1,L.n||(L.k==='bench'?2:p.c==='SF'?3:2)),W=Math.min(3.2,(L.w||n*62+(L.arms?30:0))/100),D=L.k==='bench'?.55:.86,H=(L.h||(L.k==='bench'?(L.back==='none'?46:105):80))/100,lift=L.f==='plinth'?0:.12,SH=L.k==='bench'?.46:.42;
+  if(L.f==='plinth')B(g,M.frame.color?M.seat:M.seat,W-.02,SH-.12,D-.04,0,(SH-.12)/2,0,.02);else{[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>Rod(g,M.frame,V3(a*(W/2-.06),0,b*(D/2-.06)),V3(a*(W/2-.07),lift,b*(D/2-.07)),M.woodF?.016:.01,M.woodF?.02:.01,10));B(g,M.seat,W,SH-.12-lift,D,0,lift+(SH-.12-lift)/2,0,.02)}
+  const aw=L.arms?.14:0,iw=W-aw*2,cw=iw/n;for(let i=0;i<n;i++)B(g,M.seat,cw-.008,.12,D-.2,-iw/2+cw*(i+.5),SH-.06,.08,.04);
+  if(L.back!=='none'){B(g,M.back,W,H-SH+.1,.18,0,SH-.1+(H-SH+.1)/2,-D/2+.09,.04,0);if(L.k==='bench'&&H>.9){const k=Math.max(3,Math.round(iw/.2));for(let i=0;i<k;i++)B(g,M.back,iw/k-.01,H-SH-.08,.06,-iw/2+iw/k*(i+.5),SH+(H-SH)/2,-D/2+.2,.025,-.05)}}
+  if(aw)[-1,1].forEach(a=>B(g,M.seat,aw,SH+.16,D,a*(W/2-aw/2),(SH+.16)/2,0,.03))},
+ ottoman(g,M,L,p){const W=(L.w||55)/100,H=(L.h||45)/100,round=L.seat!=='square';if(L.f&&L.f!=='plinth'){lbase(g,M,L.f,W*.9,W*.9,H-.12,L.m,round,1);round?own(Cy(g,M.seat,W/2,W/2,.12,0,H-.06,0,40)):B(g,M.seat,W,.12,W,0,H-.06,0,.03)}else round?own(Cy(g,M.seat,W/2,W/2,H,0,H/2,0,40)):B(g,M.seat,W,H,W,0,H/2,0,.03)},
+ table(g,M,L,p){const k=L.k;let H=(L.h||(p.c==='BT'?105:p.c==='CT'?42:75))/100;const shp=L.seat||(p.shape==='roundtable'?'round':'square');
+  const W=Math.min(2.6,(L.w||(shp==='rect'?180:shp==='round'?80:75))/100),D=shp==='rect'?Math.min(1.1,Math.max(.7,W*.5)):W,t=L.tm==='marble'||L.tm==='stone'?.025:.032;
+  if(k==='top'){H=t+.002}
+  if(k!=='top'){const bh=H-(k==='base'?0:t);const f=L.f||'pedestal';
+    if(f==='wood4'||f==='metal4'){const metal=!M.woodF,x=shp==='round'?W/2*.55:W/2-.06,z=shp==='round'?D/2*.55:D/2-.06,r=metal?.014:.025;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>Rod(g,M.frame,V3(a*x,0,b*z),V3(a*x,bh,b*z),r*.8,r,14));if(shp!=='round'){B(g,M.frame,W-.14,.06,.022,0,bh-.04,z,.004);B(g,M.frame,W-.14,.06,.022,0,bh-.04,-z,.004)}}
+    else if(f==='frame'){const x=W/2-.05,z=D/2-.05;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>B(g,M.frame,.03,bh,.03,a*x,bh/2,b*z,.003));[[0,1],[0,-1]].forEach(([q,b])=>B(g,M.frame,W-.1,.03,.03,0,bh-.015,b*z,.003));[-1,1].forEach(a=>B(g,M.frame,.03,.03,D-.1,a*x,bh-.015,0,.003))}
+    else if(f==='twin'&&shp==='rect'){[-1,1].forEach(a=>{const x=a*W*.28;Cy(g,M.frame,.035,.035,bh,x,bh/2,0,20);B(g,M.frame,.5,.02,Math.min(.6,D*.8),x,.01,0,.004)})}
+    else if(f==='trumpet'){own(Lathe(g,M.frame,[[0,0],[Math.min(.26,W*.3),0],[Math.min(.26,W*.3),.015],[.05,bh*.8],[.045,bh],[0,bh]],0,0,0,40))}
+    else if(f==='plinth'){shp==='round'?own(Cy(g,M.frame,W*.3,W*.33,bh,0,bh/2,0,40)):B(g,M.frame,W*.6,bh,D*.6,0,bh/2,0,.01)}
+    else{Cy(g,M.frame,.035,.035,bh,0,bh/2,0,24);const fr=Math.min(.36,Math.max(.22,Math.min(W,D)*.32));
+      if(f==='star'||f==='cross'){for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;B(g,M.frame,fr,.035,.06,Math.cos(a)*fr/2,.018,Math.sin(a)*fr/2,.006,0,-a,0)}}
+      else own(Cy(g,M.frame,fr,fr*1.03,.022,0,.011,0,48));
+      Cy(g,M.frame,.08,.08,.02,0,bh-.01,0,24)}}
+  if(k!=='base'){if(shp==='round')own(Cy(g,M.top,W/2,W/2,t,0,H-t/2,0,72));else B(g,M.top,W,t,D,0,H-t/2,0,.006)}
+ }
+};
+function buildLook(g,p,o){const L=p.lk,M=lookMats(p,o);const k=L.k;
+  if(k==='table'||k==='base'||k==='top')LOOK.table(g,M,L,p);
+  else if(k==='sofa'||k==='bench')LOOK.sofa(g,M,L,p);
+  else if(k==='ottoman')LOOK.ottoman(g,M,L,p);
+  else LOOK.seatpiece(g,M,L,p)}
+
+function build(p,o,mode){o=o||{};const M=mats(p,o),S=sizeOf(p,o),g=new THREE.Group();if(p.lk)buildLook(g,p,o);else(BUILD[p.shape]||BUILD.box)(g,M,S,p,mode);
   if(!S.n.length&&S.mult!==1)g.scale.setScalar(1+(S.mult-1)*.6);
   g.traverse(m=>{if(m.isMesh&&m.material!==M.glow){m.castShadow=true;m.receiveShadow=true}});g.userData.sku=p.sku;return g}
 const okey=(sku,o)=>sku+'|'+[o.size||0,o.finish||0,o.fabric||0,o.colour||0].join('.');
