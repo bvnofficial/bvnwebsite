@@ -1221,7 +1221,7 @@ function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&2
 function darkOf(h){let c=h,i=0;while(lum(c)>.3&&i<30){c=shade(c,-10);i++}return c}
 function applyBrand(){const d=darkOf(BR.colour),r=document.documentElement.style;r.setProperty('--wood',d);r.setProperty('--wood2',shade(d,16));r.setProperty('--wood3',shade(d,-28));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d;document.title=BR.name+' · Quote Studio';
-  const nb=$('#navbrand');if(nb)nb.innerHTML=`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}<div class="l3">${TENANT==='mint'?'Mint HQ':'Quote Studio'}</div>`;
+  const nb=$('#navbrand');if(nb)nb.innerHTML=`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}<div class="l3">${QP.l3||'Quote Studio'}</div>`;
   const tb=$('#tbname');if(tb)tb.textContent=BR.l1||BR.name;
   const names=BR.preset==='creazione'?SIG_NAMES.creazione:SIG_NAMES.other;SIGNATURE.forEach((sg,i)=>{const p=PBY[sg[0]];if(p)p.name=names[i]})}
 function brandHead(){return`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}`}

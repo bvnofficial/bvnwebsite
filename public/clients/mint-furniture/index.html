@@ -784,7 +784,7 @@ function vTracker(){vReqs();const w=S.reqs.filter(r=>r.status==='Waiting on fact
 function vConn(){vOdoo();const h=$('#main .pagehead');if(!h)return;h.querySelector('h1').textContent='Connections';h.querySelector('p').textContent='HubSpot and Odoo stay where your team works. Mint HQ reads from both and writes quotes, orders and factory prices back to Odoo, so nothing is typed twice.';
   const rows=[['Contacts and companies','Both ways','Venues and designers matched by email, never doubled'],['Deals and stages','From HubSpot','Pipeline, owners and values for the overview'],['Enquiry source','From HubSpot','Website cart, ads, email and referrals'],['Email and ads results','From HubSpot','Sends, opens, clicks and enquiries per campaign'],['Quote status','To HubSpot','A sent or signed Odoo quote moves the HubSpot deal']];
   h.insertAdjacentHTML('afterend',`<div class="card mt"><div class="row" style="gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:#3f9a63;display:inline-block"></span><b>Connected to HubSpot</b> <span class="tiny muted">(sample connection)</span></div><div class="mt1">${rows.map(r=>`<div class="orow"><div><b>${r[0]}</b></div><div><span class="chip ${r[1]==='To HubSpot'?'st-Sent':r[1]==='Both ways'?'st-Viewed':'st-Approved'}">${r[1]}</span></div><div class="small muted">${r[2]}</div></div>`).join('')}</div></div>`)}
-Object.assign(XV,{dash:vHQ,estimate:vEst,requests:vTracker,odoo:vConn,planner:vHQ,builder:vHQ,rates:vHQ});
+QP.l3='Mint HQ';Object.assign(XV,{dash:vHQ,estimate:vEst,requests:vTracker,odoo:vConn,planner:vHQ,builder:vHQ,rates:vHQ});
 document.querySelectorAll('[data-v=planner],[data-v=builder],[data-v=rates]').forEach(a=>a.style.display='none');
 const nl=(v,t)=>document.querySelectorAll('[data-v='+v+']').forEach(a=>{const n=[...a.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=t});
 nl('dash','CEO overview');nl('requests','Factory tracker');nl('odoo','Connections');
@@ -1335,7 +1335,7 @@ function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&2
 function darkOf(h){let c=h,i=0;while(lum(c)>.3&&i<30){c=shade(c,-10);i++}return c}
 function applyBrand(){const d=darkOf(BR.colour),r=document.documentElement.style;r.setProperty('--wood',d);r.setProperty('--wood2',shade(d,16));r.setProperty('--wood3',shade(d,-28));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d;document.title=BR.name+' · Quote Studio';
-  const nb=$('#navbrand');if(nb)nb.innerHTML=`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}<div class="l3">${TENANT==='mint'?'Mint HQ':'Quote Studio'}</div>`;
+  const nb=$('#navbrand');if(nb)nb.innerHTML=`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}<div class="l3">${QP.l3||'Quote Studio'}</div>`;
   const tb=$('#tbname');if(tb)tb.textContent=BR.l1||BR.name;
   const names=BR.preset==='alt'?SIG_NAMES.alt:SIG_NAMES.other;SIGNATURE.forEach((sg,i)=>{const p=PBY[sg[0]];if(p)p.name=names[i]})}
 function brandHead(){return`${BR.logo?`<img class="blogo" src="${BR.logo}" alt="${esc(BR.name)} logo">`:''}<div class="l1">${esc(BR.l1||BR.name)}</div>${BR.l2?`<div class="l2">${esc(BR.l2)}</div>`:''}`}
