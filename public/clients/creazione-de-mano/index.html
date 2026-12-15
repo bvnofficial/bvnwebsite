@@ -585,7 +585,7 @@ function landedCalc(i){
 /* ---------- quote package: options, areas, payments, PDF ---------- */
 const QP={pre:'Q-',pad:4,del:'Delivery and install',delNote:'Delivered, assembled and placed, with all packaging taken away.',foot:'',contact:'',full:0,
  pay:[['50% deposit on order',.5],['50% balance before dispatch',.5]],
- terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null,hero:null};
+ terms:'Valid for 30 days. Prices include export packing. Each piece is handmade, so timber grain and tone vary slightly. Fabric cuttings are sent for sign off before upholstery starts.',seedX:null,hero:null,restyle:null};
 
 function grpLines(q,g){return q.lines.filter(l=>l.grp===g)}
 function isOpt(q,l){return !!l.grp&&grpLines(q,l.grp).length>1}
@@ -1125,7 +1125,7 @@ function plUndo(){const s=PU.pop();if(!s){toast('Nothing to undo');return}Object
 function plRefresh(){if(PLV)PLV.sync(PL);drawBom();drawSel()}
 function plSize(){const w=Math.max(3,Math.min(40,+$('#p_w').value||PL.w)),d=Math.max(3,Math.min(40,+$('#p_d').value||PL.d));$('#p_w').value=w;$('#p_d').value=d;if(w===PL.w&&d===PL.d)return;plPush();PL.w=w;PL.d=d;save();plRefresh()}
 function plRestyle(){plPush();PL.coll=$('#p_coll').value;PL.o={finish:+$('#p_fin').value,colour:+$('#p_col').value,fabric:+$('#p_fab').value};
-  PL.items.forEach(it=>{let p=PBY[it.sku];if(!p.sig){const ns=skuIn(PL.coll,p.c);if(PBY[ns]){it.sku=ns;p=PBY[ns]}}it.opts=styleOpts(p,PL.o,it.opts.size)});save();plRefresh();drawPal();toast('Every piece restyled to '+PL.coll,'Undo',plUndo)}
+  let sw=0;PL.items.forEach(it=>{let p=PBY[it.sku];if(!p.sig){const ns=QP.restyle?QP.restyle(PL.coll,p):skuIn(PL.coll,p.c);if(PBY[ns]){if(ns!==it.sku)sw++;it.sku=ns;p=PBY[ns]}}it.opts=styleOpts(p,PL.o,it.opts.size)});save();plRefresh();drawPal();toast(QP.restyle?(sw?'Pieces swapped to '+PL.coll+' where the range has them, finishes applied to the rest':PL.coll+' has no matching pieces here, so finishes and colours were applied'):'Every piece restyled to '+PL.coll,'Undo',plUndo)}
 function plReplace(k){if(PL.items.length&&!confirm('Replace this room with a new layout? Undo brings it back.'))return;plPush();const L=k==='empty'?{w:10,d:8,items:[]}:layout(k,PL.coll,PL.o);PL.w=L.w;PL.d=L.d;PL.items=L.items;PL.kind=k;$('#p_w').value=PL.w;$('#p_d').value=PL.d;save();plRefresh()}
 function drawPal(){const el=$('#pal');if(!el)return;const q=($('#p_q').value||'').trim().toLowerCase();
   let list=P.filter(p=>q?(p.name+' '+p.cat+' '+p.sku+' '+(p.coll||'')).toLowerCase().includes(q):(p.coll===PL.coll||p.sig)).slice(0,40);if(!q&&!list.length)list=P.filter(p=>p.img).slice(0,40);
