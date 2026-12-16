@@ -27,7 +27,6 @@ const HASHES: Record<string, string> = {
   "tce-entertainment": "da5d7aafb7300d0807a1c340fe4d9c63cd1d21b504a8b9a78778bc4adf747eeb",
   blocktreasure: "048a386749cc995831e89ad511ba42835279cd255d54c77afbafcbfbada5673e",
   "rogalski-lawyers": "4f67d25e57e4d133132f2699b9653de9c7f3c7499b41ed82f6ebed3796741ee3",
-  "sell-in-style": "5e1e2b67da2bcc7e0d61ea3c9ab4f4f5626bb8c9b3f24fdadd1344b7f5d3bec8",
   "isafe-access": "a7d395e6dd6d7af1ce5a95b6f9cf1b8f4f296c2f436da6d077d8274aff852f3d",
   "gb-patios": "19c7a40fbab07fb53ba3d1242afebea359b944edd5082a433e84e746897f55d6",
   "strategic-brokers": "040a9eb32e634dafff3adf786427a546d24308273b7ba3ba19c7d8ce8696492a",
